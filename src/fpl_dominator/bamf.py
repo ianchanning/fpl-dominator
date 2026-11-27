@@ -2,6 +2,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from glob import glob
 
 import click
@@ -372,7 +373,12 @@ def rip(target):
     default=True,
     help="Run browser in headless (default) or headed visual mode.",
 )
-def fetch(gameweek_dir, headless):
+@click.option(
+    "--precheck/--no-precheck",
+    default=False,
+    help="Execute POM pre-check probe before harvesting data.",
+)
+def fetch(gameweek_dir, headless, precheck):
     """
     Automated Headless Ingestion via Playwright (RFC-012).
 
@@ -390,7 +396,52 @@ def fetch(gameweek_dir, headless):
         )
         return
 
+    if precheck:
+        from fpl_dominator.pom import run_pom_precheck
+
+        report = run_pom_precheck(headless=headless)
+        report.render_cli()
+        if not report.is_valid:
+            click.secho(
+                "[!] POM pre-check failed with critical locator drift. Aborting fetch.",
+                fg="red",
+                err=True,
+            )
+            sys.exit(1)
+
     execute_headless_ingestion(target_gw, headless=headless)
+
+
+@bamf.command(name="precheck")
+@click.option(
+    "--headless/--headed",
+    default=True,
+    help="Run browser in headless (default) or headed visual mode.",
+)
+@click.option("--fpl-only", is_flag=True, help="Only probe Premier League portal.")
+@click.option(
+    "--ffs-only", is_flag=True, help="Only probe Fantasy Football Scout portal."
+)
+def precheck(headless, fpl_only, ffs_only):
+    """
+    Executes a Page Object Model (POM) pre-flight probe against FPL and FFS.
+
+    Verifies selector health and DOM contract adherence to detect upstream
+    frontend changes before initiating full gameweek data harvest.
+    """
+    from fpl_dominator.pom import run_pom_precheck
+
+    check_fpl = not ffs_only
+    check_ffs = not fpl_only
+
+    report = run_pom_precheck(
+        headless=headless,
+        check_fpl=check_fpl,
+        check_ffs=check_ffs,
+    )
+    report.render_cli()
+    if not report.is_valid:
+        sys.exit(1)
 
 
 @bamf.command()
