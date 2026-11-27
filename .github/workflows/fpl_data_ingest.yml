@@ -1,9 +1,6 @@
 name: Automated Gameweek Data Ingest (RFC-012)
 
 on:
-  schedule:
-    # Trigger on a Wednesday
-    - cron: '0 12 * * 3'
   workflow_dispatch:
     inputs:
       gameweek:
@@ -54,7 +51,7 @@ jobs:
           fi
 
       - name: Execute Finalize Pipeline & Solver
-        if: ${{ github.event_name == 'schedule' || inputs.auto_finalize }}
+        if: ${{ inputs.auto_finalize }}
         run: |
           GW_ARG="${{ inputs.gameweek }}"
           if [ -z "$GW_ARG" ]; then
