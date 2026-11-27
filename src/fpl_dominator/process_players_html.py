@@ -19,6 +19,8 @@ def parse_players_html(file_path: str, position: str) -> pd.DataFrame:
 
     # Each player row has class '_1trl5ao0'
     rows = soup.select("tr._1trl5ao0")
+    if not rows:
+        rows = [tr for tr in soup.select("tbody tr") if tr.select("td")]
 
     for row in rows:
         # 1. Player Name
@@ -115,21 +117,74 @@ def parse_squad_html(file_path: str) -> pd.DataFrame:
 
     # Squad rows can have class 'rweppyb', 'rweppyc', or other table row variations
     rows = soup.select("tr.rweppyb, tr.rweppyc, tr._1trl5ao0")
+    if not rows:
+        rows = [
+            tr
+            for tr in soup.select("tbody tr")
+            if tr.select("td") and not tr.select_one("th[scope='rowgroup']")
+        ]
 
     for row in rows:
         # 1. Name, Team, Position
-        name_element = row.select_one("span.rfkqam4")
-        if not name_element:
+        name_element = row.select_one("span.rfkqam4, span[class*='rfkqam4']")
+        if name_element and name_element.text.strip():
+            name = name_element.text.strip()
+        else:
+            rem_btn = row.select_one(
+                "button[aria-label*='player'], button[aria-label*='Player']"
+            )
+            raw_aria = rem_btn.get("aria-label", "") if rem_btn else ""
+            aria_text = (
+                " ".join(raw_aria)
+                if isinstance(raw_aria, list)
+                else str(raw_aria or "")
+            )
+            m = (
+                re.search(r"player\s+(.*)", aria_text, re.IGNORECASE)
+                if aria_text
+                else None
+            )
+            if m:
+                name = m.group(1).strip()
+            else:
+                cand = None
+                for sp in row.select("th span"):
+                    if "," in sp.text:
+                        cand = sp.text.split(",")[0].strip()
+                        break
+                name = cand if cand else ""
+        if not name:
             continue
-        name = name_element.text.strip()
 
-        team_pos_element = row.select_one("span.rfkqam3")
-        if not team_pos_element:
-            continue
+        team = ""
+        pos = ""
+        team_pos_element = row.select_one("span.rfkqam3, span[class*='rfkqam3']")
+        if team_pos_element:
+            spans = team_pos_element.select("span")
+            team = spans[0].text.strip() if len(spans) > 0 else ""
+            pos = spans[1].text.strip() if len(spans) > 1 else ""
 
-        spans = team_pos_element.select("span")
-        team = spans[0].text.strip() if len(spans) > 0 else ""
-        pos = spans[1].text.strip() if len(spans) > 1 else ""
+        if not team or not pos:
+            for sp in row.select("th span"):
+                if "," in sp.text:
+                    parts = sp.text.split(",")
+                    if not team and len(parts) > 1:
+                        team = parts[1].strip()
+                    break
+            if not pos:
+                tbody = row.find_parent("tbody")
+                if tbody:
+                    header = tbody.select_one("th[scope='rowgroup']")
+                    if header:
+                        header_text = header.text.upper()
+                        if "GOALKEEPER" in header_text:
+                            pos = "GKP"
+                        elif "DEFENDER" in header_text:
+                            pos = "DEF"
+                        elif "MIDFIELDER" in header_text:
+                            pos = "MID"
+                        elif "FORWARD" in header_text:
+                            pos = "FWD"
 
         # 2. Prices: Extract CP, SP, PP if present
         def extract_price(text: str) -> float:

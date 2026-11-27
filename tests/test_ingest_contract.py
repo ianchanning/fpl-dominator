@@ -106,6 +106,8 @@ def independently_verify_vault_contract(
                 soup = BeautifulSoup(f, "lxml")
 
             rows = soup.select("tr._1trl5ao0")
+            if not rows:
+                rows = [tr for tr in soup.select("tbody tr") if tr.select("td")]
             if len(rows) < min_rows:
                 violations.append(
                     f"{filename}: Found only {len(rows)} player rows "
@@ -137,6 +139,12 @@ def independently_verify_vault_contract(
                 soup = BeautifulSoup(f, "lxml")
 
             squad_rows = soup.select("tr.rweppyb, tr.rweppyc, tr._1trl5ao0")
+            if not squad_rows:
+                squad_rows = [
+                    tr
+                    for tr in soup.select("tbody tr")
+                    if tr.select("td") and not tr.select_one("th[scope='rowgroup']")
+                ]
             if len(squad_rows) != 15:
                 violations.append(
                     f"squad.html: Found {len(squad_rows)} squad rows "
@@ -145,9 +153,18 @@ def independently_verify_vault_contract(
 
             valid_player_names = 0
             for row in squad_rows:
-                name_elem = row.select_one("span.rfkqam4")
+                name_elem = row.select_one("span.rfkqam4, span[class*='rfkqam4']")
                 if name_elem and name_elem.text.strip():
                     valid_player_names += 1
+                else:
+                    rem_btn = row.select_one(
+                        "button[aria-label*='player'], button[aria-label*='Player']"
+                    )
+                    th_elem = row.select_one("th")
+                    if rem_btn and rem_btn.get("aria-label"):
+                        valid_player_names += 1
+                    elif th_elem and th_elem.text.strip():
+                        valid_player_names += 1
 
             if valid_player_names < 15:
                 violations.append(
