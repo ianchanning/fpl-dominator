@@ -106,7 +106,9 @@ All operations are channeled through our master command-line interface, `bamf`.
 - `init <gwX>`: Creates a new, clean gameweek vault.
 - `fetch [gwX]`: Automated Headless Ingestion via Playwright & Ping SSO with Dan Luu Contract Oracle (RFC-012).
   - `--headed / --headless`: Toggle browser GUI for live visual inspection.
+  - `--precheck / --no-precheck`: Execute Page Object Model (POM) DOM probe before harvesting data.
   - `--storage-state <PATH>`: Load or persist browser session authentication state.
+- `precheck`: Executes a non-destructive Page Object Model (POM) pre-flight probe against FPL and FFS portals (`--headless / --headed`, `--fpl-only`, `--ffs-only`).
 - `rip <target>`: Manual clipboard fallback into latest vault (`fix`, `fix-a`, `fix-d`, `gkp`, `gkp2`, `def`, `def2`, `mid`, `mid2`, `fwd`, `fwd2`, `squad`).
 - `finalize [gwX]`: Executes the **full** end-to-end processing ritual (HTML -> CSV -> Audit -> Retrospective Lens -> MILP Solver).
 - `run-gauntlet [gwX]`: Executes the core data-to-squad optimization pipeline.
@@ -339,11 +341,12 @@ All core package sources reside within `src/fpl_dominator/`:
 - `tests/test_temporal_decay.py`: Functional decay weighting algorithms and mathematical clamping tests.
 - `tests/test_in_memory_solver.py`: Dan Luu independent mathematical oracle, 15-rule FPL verification, and SquadSolution structural domain properties.
 - `tests/test_wildcard_evaluator.py`: Dan Luu 3-path independent mathematical oracle and WildcardEvaluationResult contract invariants (RFC-004).
+- `tests/test_pom_precheck.py`: Unit tests for the Page Object Model (POM) pre-flight probe and diagnostic reporting.
 
 **CI/CD Automation:**
 
 - `.github/workflows/quality_gate.yml`: Push/PR quality gate enforcing ruff lint, ruff format, `uv check` (ty static types), and full test battery.
-- `.github/workflows/fpl_data_ingest.yml`: Scheduled GitHub Actions workflow running automated pre-deadline crawls on Wednesdays (12:00 UTC).
+- `.github/workflows/fpl_data_ingest.yml`: Manual `workflow_dispatch` GitHub Actions workflow for headless harvest & solver execution (e.g. `gh workflow run fpl_data_ingest.yml -f gameweek=gw13 -f auto_finalize=true`).
 - `.github/workflows/docker_publish.yml`: Automated container image build and publish to GHCR on Dockerfile or source changes.
 - `.pre-commit-config.yaml`: Local pre-commit hooks for ruff (lint + format) and ty (static type checking via `uv check`).
 
