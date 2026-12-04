@@ -54,11 +54,8 @@ jobs:
         if: ${{ inputs.auto_finalize }}
         run: |
           GW_ARG="${{ inputs.gameweek }}"
-          if [ -z "$GW_ARG" ]; then
-            python -c "from fpl_dominator.bamf import get_latest_gw; import subprocess; gw = get_latest_gw(); subprocess.run(['bamf', 'finalize', gw], check=True)"
-          else
-            bamf finalize "$GW_ARG"
-          fi
+          bamf finalize "$GW_ARG"
+          bamf forge "$GW_ARG" --model exponential --steps 5
 
       - name: Commit & Push Harvested Vault
         run: |
