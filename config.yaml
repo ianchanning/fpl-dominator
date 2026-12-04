@@ -1,28 +1,59 @@
+# ==============================================================================
+# FPL Dominator Master Configuration
+# ==============================================================================
+
+# Phase 2: Prophetic Enrichment (src/fpl_dominator/enrich_with_insight.py)
 enrich_insight:
-  form_lookback_weeks: 5
+  # Number of recent gameweeks used to compute rolling form metrics.
+  # Higher = smoother, slower-reacting form; lower = more reactive to recent spikes/dips.
+  form_lookback_weeks: 2
+
+  # Captaincy multiplier tiers applied to players' projected scores.
+  # Higher coefficient = stronger preference for captaining players in that tier.
   captaincy_tiers:
     Gods:
       players:
         - Haaland
-        - B.Fernandes
-        - Bruno Fernandes
+        - Enzo
       coefficient: 1.10
     Demigods:
       players:
-        - Semenyo
-        - "João Pedro"
         - Gabriel
-        - Saka
-        - Palmer
-        - Thiago
+        - surname: Palmer
+          team: Chelsea
       coefficient: 1.00
+
+# Phase 4: Chimera Pyomo MILP Solver (src/fpl_dominator/chimera_pyomo_v2.py)
 pyomo_solver:
+  # Penalty per £1m spent on bench players: -(in_squad - is_starter) * price * thrift_factor.
+  # Higher = pushes solver toward cheaper bench fodder to free budget for starters.
+  # Lower = allows pricier bench players.
   thrift_factor: 0.001
+
+  # Tiny tie-breaker reward for bench player quality: +(in_squad - is_starter) * final_score * epsilon.
+  # Higher = prefers stronger bench players among similar-priced options; keep small so it
+  # doesn't override starting XI optimization.
   bench_potency_epsilon: 1.0e-05
-  form_factor_weight: 0.7
+
+  # Multiplier on player form in Final_Score = PP + SPP + (form_metric * form_factor_weight).
+  # Higher = chases hot-form players more aggressively; 0.0 = ignores form completely.
+  form_factor_weight: 1.2
+
+  # Which form column to use in Final_Score:
+  # - "retrospective": uses Adjusted_Form (fixture-difficulty adjusted) if available.
+  # - "raw": uses unadjusted raw form.
   form_model: "retrospective"
+
+  # Fixture Difficulty Rating (FDR) threshold above which a player's upcoming run is
+  # considered "in the red zone" (tough fixtures).
   red_zone_threshold: 1150
+
+  # Maximum number of starting XI players allowed with FDR > red_zone_threshold.
+  # Lower = stricter fixture-risk cap; higher = allows more starters with tough fixtures.
   red_zone_limit: 3
+
+  # Set-Piece Potency (SPP) bonus points added to Final_Score based on taker priority.
+  # Higher = stronger preference for set-piece takers.
   spp_scores:
     Penalties:
       primary: 5.0
@@ -33,7 +64,12 @@ pyomo_solver:
     Corners & Indirect Free Kicks:
       primary: 1.5
       secondary: 0.75
+
+# Phase 3: Grand Synthesis (src/fpl_dominator/grand_synthesis.py)
 temporal_discounting:
+  # Weights for the next 5 gameweeks [GW+1 .. GW+5] when computing Effective_FDR_Horizon_5GW.
+  # Must contain exactly 5 values. Front-loaded (e.g. [1.0, 0.5, ...]) prioritizes
+  # immediate fixtures; flatter weights value the 5-GW horizon more evenly.
   fixture_weights:
   - 1.0
   - 0.5
