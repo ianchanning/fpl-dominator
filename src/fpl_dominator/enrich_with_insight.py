@@ -2,7 +2,7 @@ import os
 import re
 import sys
 import unicodedata
-from typing import Any, Dict, cast
+from typing import cast
 
 import pandas as pd
 import yaml
@@ -245,6 +245,7 @@ def enrich_with_insight(gameweek_dir: str):
     print("[+] All players initialized as Mortals (Coef 1.0).")
 
     # 2. Anoint the Gods and Demigods
+    chosen_mask = pd.Series(False, index=players.index)
     if CAPTAINCY_TIERS and isinstance(CAPTAINCY_TIERS, dict):
         for tier_name, tier_data in CAPTAINCY_TIERS.items():
             if not isinstance(tier_data, dict):
@@ -257,7 +258,17 @@ def enrich_with_insight(gameweek_dir: str):
 
             tier_mask = pd.Series(False, index=players.index)
             for p in player_list:
-                if p == "Palmer":
+                if isinstance(p, dict):
+                    surname = str(p.get("surname", "")).strip()
+                    mask = players["Surname"] == surname
+                    if p.get("team"):
+                        mask = mask & (players["Team"] == str(p["team"]).strip())
+                    if p.get("position"):
+                        mask = mask & (
+                            players["Position"] == str(p["position"]).strip()
+                        )
+                    tier_mask = tier_mask | mask
+                elif p == "Palmer":
                     # Disambiguate Cole Palmer (MID) from GKP Palmer
                     tier_mask = tier_mask | (
                         (players["Surname"] == "Palmer")
@@ -279,6 +290,7 @@ def enrich_with_insight(gameweek_dir: str):
                     )
 
             tier_indices = players[tier_mask].index
+            chosen_mask = chosen_mask | tier_mask
             players.loc[tier_indices, "Captaincy_Coef"] = coef
             print(
                 f"    - Anointing {len(tier_indices)} players as {tier_name} "
@@ -296,12 +308,7 @@ def enrich_with_insight(gameweek_dir: str):
     # 4. Verification: Show the results for our anointed heroes
     print("\n--- VERIFICATION: THE CHOSEN ONES ---")
     if CAPTAINCY_TIERS:
-        anointed_surnames = [
-            p
-            for t in CAPTAINCY_TIERS.values()
-            for p in cast(Dict[str, Any], t).get("players", [])
-        ]
-        verification_df = players[players["Surname"].isin(anointed_surnames)]
+        verification_df = players[chosen_mask]
         if not verification_df.empty:
             cols_to_show = [
                 "Surname",
