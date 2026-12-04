@@ -153,17 +153,20 @@ def harvest_fpl_squad(page: Page, staging_dir: str) -> None:
 
 
 def harvest_fpl_positions(page: Page, staging_dir: str) -> None:
-    """Extracts all position tables across Page 1 and Page 2."""
+    """Extracts all position tables across configured pages."""
     click.echo("[*] Harvesting Player Market position tables...")
 
     positions = [
-        ("Goalkeepers", "goalkeepers.html", "goalkeepers_2.html", True),
-        ("Defenders", "defenders.html", "defenders_2.html", True),
-        ("Midfielders", "midfielders.html", "midfielders_2.html", True),
-        ("Forwards", "forwards.html", "forwards_2.html", True),
+        ("Goalkeepers", ["goalkeepers.html", "goalkeepers_2.html"]),
+        ("Defenders", ["defenders.html", "defenders_2.html"]),
+        (
+            "Midfielders",
+            ["midfielders.html", "midfielders_2.html", "midfielders_3.html"],
+        ),
+        ("Forwards", ["forwards.html", "forwards_2.html"]),
     ]
 
-    for pos_label, page1_file, page2_file, has_page_2 in positions:
+    for pos_label, page_files in positions:
         click.echo(f"  [+] Selecting position: {pos_label}...")
 
         # Open position selection dropdown
@@ -185,37 +188,42 @@ def harvest_fpl_positions(page: Page, staging_dir: str) -> None:
         table_elem = page.locator(table_sel).first
         p1_html = table_elem.evaluate("el => el.outerHTML")
 
-        p1_path = os.path.join(staging_dir, page1_file)
+        p1_path = os.path.join(staging_dir, page_files[0])
         with open(p1_path, "w", encoding="utf-8") as f:
             f.write(p1_html)
         click.secho(f"    - Scribed {p1_path} ({len(p1_html)} bytes)", fg="cyan")
 
-        # Ingest Page 2 if present
-        if has_page_2:
+        # Ingest subsequent pages if present
+        navigated_pages = False
+        for page_num, page_file in enumerate(page_files[1:], start=2):
             next_btn = page.locator(
                 "div.vzix9s0 button[aria-label='Next'], button[aria-label='Next']"
             ).first
-            if next_btn.count() > 0 and next_btn.is_enabled():
-                click.echo(f"  [+] Navigating to {pos_label} Page 2...")
-                next_btn.click()
-                page.wait_for_timeout(1000)
-                page.wait_for_selector(table_sel, timeout=10000)
+            if next_btn.count() == 0 or not next_btn.is_enabled():
+                break
 
-                p2_html = table_elem.evaluate("el => el.outerHTML")
-                p2_path = os.path.join(staging_dir, page2_file)
-                with open(p2_path, "w", encoding="utf-8") as f:
-                    f.write(p2_html)
-                click.secho(
-                    f"    - Scribed {p2_path} ({len(p2_html)} bytes)", fg="cyan"
-                )
+            navigated_pages = True
+            click.echo(f"  [+] Navigating to {pos_label} Page {page_num}...")
+            next_btn.click()
+            page.wait_for_timeout(1000)
+            page.wait_for_selector(table_sel, timeout=10000)
 
-                # Reset back to Page 1 for next position
-                first_btn = page.locator(
-                    "div.vzix9s0 button[aria-label='First'], button[aria-label='First']"
-                ).first
-                if first_btn.count() > 0 and first_btn.is_enabled():
-                    first_btn.click()
-                    page.wait_for_timeout(500)
+            page_html = table_elem.evaluate("el => el.outerHTML")
+            page_path = os.path.join(staging_dir, page_file)
+            with open(page_path, "w", encoding="utf-8") as f:
+                f.write(page_html)
+            click.secho(
+                f"    - Scribed {page_path} ({len(page_html)} bytes)", fg="cyan"
+            )
+
+        if navigated_pages:
+            # Reset back to Page 1 for next position
+            first_btn = page.locator(
+                "div.vzix9s0 button[aria-label='First'], button[aria-label='First']"
+            ).first
+            if first_btn.count() > 0 and first_btn.is_enabled():
+                first_btn.click()
+                page.wait_for_timeout(500)
 
 
 def login_ffs(page: Page, username: str, password: str) -> None:
