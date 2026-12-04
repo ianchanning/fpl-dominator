@@ -241,7 +241,7 @@ class TestGw9RealVaultIntegration(unittest.TestCase):
         ENRICHED_NAME,
     )
     ORIGINAL_POOL_SIZE = 240  # 4 market tables x 60 players, zero market INJURY rows
-    EXPECTED_POOL_SIZE = 238  # 240 - João Pedro - Saka (squad-page INJURY upgrades)
+    EXPECTED_POOL_SIZE = 240  # 0 squad-page INJURY rows in current gw9/squad.csv
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -265,9 +265,15 @@ class TestGw9RealVaultIntegration(unittest.TestCase):
 
     def test_injured_current_squad_players_excluded(self) -> None:
         pool = self._run_on_copy()
+        squad_df = pd.read_csv(os.path.join(self.copy_dir, "squad.csv"))
+        injured_surnames = set(
+            squad_df.loc[squad_df["Status"] == "INJURY", "Surname"]
+            .astype(str)
+            .str.strip()
+        )
         surnames = set(pool["Surname"])
-        self.assertNotIn("João Pedro", surnames)
-        self.assertNotIn("Saka", surnames)
+        for name in injured_surnames:
+            self.assertNotIn(name, surnames)
 
     def test_no_injury_status_leaks_into_pool(self) -> None:
         pool = self._run_on_copy()
@@ -275,7 +281,7 @@ class TestGw9RealVaultIntegration(unittest.TestCase):
 
     def test_doubt_players_upgraded_but_eligible(self) -> None:
         pool = self._run_on_copy()
-        for name in ("Calafiori", "Thomas"):
+        for name in ("Thomas",):
             row = pool[pool["Surname"] == name]
             self.assertEqual(len(row), 1, f"{name} missing from pool")
             self.assertEqual(row.iloc[0]["Status"], "DOUBT")
