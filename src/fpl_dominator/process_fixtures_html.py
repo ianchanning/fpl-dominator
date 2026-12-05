@@ -7,22 +7,46 @@ import pandas as pd
 from bs4 import BeautifulSoup
 
 
-def rgb_to_fdr(rgb_string: str) -> int:
+def rgb_to_fdr(rgb_string: str, color_mode: bool | None = None) -> int:
+    """Converts an RGB color string to canonical FDR (higher = harder).
+
+    Supports both legacy dark-mode grayscale cells ``rgb(C, C, C)`` via
+    ``round(1429.6 - 1.8 * C)`` and FFS light-theme pastel cells ``rgb(R, G, B)``
+    projected onto the same ~1000-1400 difficulty scale.
     """
-    Converts an RGB color string to its corresponding FDR value based on the
-    reverse-engineered formula.
-    FDR = round(1429.6 - 1.8 * C)
-    """
-    # Extract the first number from rgb(147, 147, 147)
-    match = re.search(r"\d+", rgb_string)
-    if match:
-        try:
-            color_value = int(match.group())
-            fdr = round(1429.6 - 1.8 * color_value)
-            return int(fdr)
-        except ValueError:
-            return 0
-    return 0
+    channels = [int(v) for v in re.findall(r"\d+", rgb_string)]
+    if not channels:
+        return 0
+
+    if len(channels) >= 3:
+        r, g, b = channels[0], channels[1], channels[2]
+        use_color = (
+            color_mode if color_mode is not None else (r != g or g != b or r == 231)
+        )
+        if use_color:
+            return int(round(1.1727 * r - 0.3140 * g - 0.6973 * b + 1163.8446))
+
+    return int(round(1429.6 - 1.8 * channels[0]))
+
+
+def _detect_color_ticker(cells: List[Any]) -> bool:
+    """Detects whether fixture ticker cells use color RGB rather than grayscale."""
+    for cell in cells:
+        style_attr = cell.get("style", "")
+        style = (
+            " ".join(style_attr)
+            if isinstance(style_attr, list)
+            else str(style_attr or "")
+        )
+        rgb_match = re.search(r"background-color:\s*rgb\(([^)]+)\)", style)
+        if not rgb_match:
+            continue
+        channels = [int(v) for v in re.findall(r"\d+", rgb_match.group(1))]
+        if len(channels) >= 3 and (
+            channels[0] != channels[1] or channels[1] != channels[2]
+        ):
+            return True
+    return False
 
 
 def parse_fixture_html(file_path: str, fdr_col_name: str) -> pd.DataFrame:
@@ -39,8 +63,9 @@ def parse_fixture_html(file_path: str, fdr_col_name: str) -> pd.DataFrame:
         h.text.strip() for h in soup.select(".gw-header-btn") if h.text.strip()
     ]
 
-    # Find all team rows
+    # Find all team rows and detect grayscale vs light-color ticker theme
     team_rows = soup.select(".team-row")
+    has_color = _detect_color_ticker(soup.select(".fixture-cell"))
 
     for row in team_rows:
         team_name_element = row.select_one(".team-name")
@@ -77,7 +102,7 @@ def parse_fixture_html(file_path: str, fdr_col_name: str) -> pd.DataFrame:
             fdr_val = 0
             rgb_match = re.search(r"background-color: rgb\((.*?)\);", style)
             if rgb_match:
-                fdr_val = rgb_to_fdr(rgb_match.group(1))
+                fdr_val = rgb_to_fdr(rgb_match.group(1), color_mode=has_color)
 
             all_fixtures.append(
                 {

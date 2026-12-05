@@ -35,21 +35,23 @@ TEAM_NAME_TO_TLA = {
 
 def compute_positional_fdr_multiplier(
     df: pd.DataFrame,
-    parity: float = 1150.0,
-    def_exponent: float = 2.30,
-    att_exponent: float = 0.40,
+    parity: float = 1190.0,
+    def_exponent: float = 1.90,
+    att_exponent: float = 1.10,
 ) -> pd.Series:
     """Computes asymmetric positional FDR multiplier around parity.
 
-    GKP/DEF (FDR_D) receive a steeper nonlinear exponent reflecting binary
-    clean-sheet risk/reward, while MID/FWD (FDR_A) receive a milder exponent
-    reflecting goal/assist upside in tough fixtures.
+    Canonical FDR uses higher = harder (~1050 easy, ~1201 neutral, ~1380 hard),
+    so ``ratio = parity / fdr`` boosts easy fixtures (> 1.0) and penalizes tough
+    fixtures (< 1.0). GKP/DEF receive a steeper exponent reflecting binary
+    clean-sheet risk/reward, while MID/FWD receive a milder exponent reflecting
+    goal/assist upside in tough fixtures.
     """
     if parity <= 0:
         raise ValueError(f"FDR parity must be positive, got {parity}")
 
     fdr = pd.to_numeric(df["Effective_FDR_Horizon_5GW"], errors="coerce").fillna(parity)
-    ratio = (fdr / parity).clip(lower=0.1)
+    ratio = (parity / fdr.clip(lower=100.0)).clip(lower=0.25, upper=2.0)
     exponents = np.where(
         df["Position"].isin(["GKP", "DEF"]), def_exponent, att_exponent
     )

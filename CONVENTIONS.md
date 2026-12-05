@@ -101,13 +101,13 @@ Nyx Protocol Initialized. Awaiting **Dreamer** Command.
 
 ## Epigenetic Invariants (HARD CAP: MAX 15 LINES)
 <!-- EPIGENETIC_START -->
-- FDR polarity (`process_fixtures_html.py`): HIGHER = EASIER (`~1278` vs COV), LOWER = HARDER (`~971` at ARS, `~1010` vs MCI); `FDR_D` for GKP/DEF, `FDR_A` for MID/FWD.
-- Locked tests (`tests/test_retrospective_lens.py`): asserts `Adjusted_Form = sum(Points_g * (FDR_past_g / 1000.0))`; NEVER edit `retrospective_lens.py`—transform form inside `chimera_pyomo_v2.py`.
-- Locked tests (`tests/test_in_memory_solver.py`): asserts `Effective_FDR_Horizon_5GW < red_zone_threshold` on `gw3`; keep `< red_zone_threshold` and feasibility across all 17 vaults.
+- Canonical FDR polarity (`process_fixtures_html.py`): HIGHER = HARDER (`~1340-1399` vs MCI/ARS, `~1201` neutral, `~1001-1075` vs HUL/IPS/BUR); `FDR_D` for GKP/DEF, `FDR_A` for MID/FWD.
+- `rgb_to_fdr` handles both dark-mode grayscale (`1429.6 - 1.8*C`) and light-theme pastel RGB (`1.1727*R - 0.3140*G - 0.6973*B + 1163.8446`) onto the unified higher=harder scale.
+- Locked tests (`tests/test_retrospective_lens.py`): asserts `Adjusted_Form = sum(Points_g * (FDR_past_g / 1000.0))` (higher=harder); keep `retrospective_lens.py` intact.
+- Locked tests (`tests/test_in_memory_solver.py`): asserts `Effective_FDR_Horizon_5GW > red_zone_threshold` (`1250.0`/`1300.0`); keep `>` polarity and feasibility across all 17 vaults.
 - Archive vaults (`archive/2025-26/gw11`) may lack `Adjusted_Form`, `Raw_Form`, `Form_Efficiency`, or `Form_Factor`; guard with `in df.columns` fallbacks in `chimera_pyomo_v2.py`.
 - Import/type rules (`ruff` + `ty`): place `from fpl_dominator...` after `import yaml` with a blank line; use `_get_float(solver_config, ...)` instead of `float(solver_config.get(...))`; import `numpy as np` if used.
-- Round 1 winners (`820 -> 859`): asymmetric elasticity (`def_exponent=1.70`, `att_exponent=0.70`, `parity=1140.0`) + `fixture_weights=[1.0, 0.35, 0.15, 0.05, 0.02]` + `FDR_Next_GW < 1040` soft penalty gained `+37` curr and `+2` arch.
-- Round 2 winners (`859 -> 902`, `curr=513, arch=389`): decoupled `Final_Score = PP*fdr_mult*next_gw_penalty + SPP*sqrt(fdr_mult) + form*w`, `red_zone_limit=2`, `fdr_parity=1150.0`, `def_exponent=2.30`, `att_exponent=0.40`.
-- Traps verified: `att_exponent >= 1.25` hurts `arch`; `tanh` form clipping (`12.0`), inverting `Adjusted_Form` under decoupled `Final_Score` (`-8` to `-15`), `spp_fdr_scale=fdr_mult` (`-29`), and DEF next-GW cutoff `1070` (`-26`) all regressed.
+- Multiplier polarity (`grand_synthesis.py`): use `ratio = parity / Effective_FDR` (not `fdr / parity`) and penalize `FDR_Next_GW > cutoff` (not `< cutoff`) when higher=harder.
+- Decoupled objective: `Final_Score = PP*fdr_mult*next_gw_penalty + SPP*sqrt(fdr_mult) + form*w`, `red_zone_limit=2` (`> 1250`), steeper DEF elasticity than ATT.
 - Never hardcode player names, team names, or gameweek numbers; preserve `SquadSolution` fields and `synthesize_omniscient_data` return columns.
 <!-- EPIGENETIC_END -->

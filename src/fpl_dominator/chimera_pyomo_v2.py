@@ -117,7 +117,7 @@ class SquadSolution:
 
     @property
     def red_zone_starters(self) -> List[str]:
-        """Returns starters facing high-difficulty fixtures (FDR < 1050)."""
+        """Returns starters facing high-difficulty fixtures (FDR > 1250)."""
         if (
             not self.success
             or self.starters.empty
@@ -125,7 +125,7 @@ class SquadSolution:
             or "Surname" not in self.starters.columns
         ):
             return []
-        rz = self.starters[self.starters["Effective_FDR_Horizon_5GW"] < 1050.0]
+        rz = self.starters[self.starters["Effective_FDR_Horizon_5GW"] > 1250.0]
         return [str(s) for s in rz["Surname"].tolist()]
 
 
@@ -242,7 +242,7 @@ def solve_chimera_squad(
     thrift_factor = _get_float(solver_config, "thrift_factor", 0.001)
     bench_potency_epsilon = _get_float(solver_config, "bench_potency_epsilon", 0.00001)
     form_factor_weight = _get_float(solver_config, "form_factor_weight", 0.7)
-    red_zone_threshold = _get_float(solver_config, "red_zone_threshold", 1050.0)
+    red_zone_threshold = _get_float(solver_config, "red_zone_threshold", 1250.0)
     red_zone_limit = _get_int(solver_config, "red_zone_limit", 5)
     raw_spp = solver_config.get("spp_scores")
     spp_scores: Dict[str, Dict[str, float]] = (
@@ -273,20 +273,20 @@ def solve_chimera_squad(
     else:
         form_metric = df["Form_Factor"]
 
-    # Immediate-GW soft penalty/floor when upcoming ease drops below 1040.0
+    # Immediate-GW soft penalty/floor when upcoming difficulty exceeds 1250.0 (higher = harder)
     next_fdr = (
         df["FDR_Next_GW"]
         if "FDR_Next_GW" in df.columns
         else df["Effective_FDR_Horizon_5GW"]
     )
-    next_gw_penalty = (1.0 - (1040.0 - next_fdr.clip(upper=1040.0)) / 200.0).clip(
+    next_gw_penalty = (1.0 - (next_fdr.clip(lower=1250.0) - 1250.0) / 200.0).clip(
         lower=0.65
     )
 
     # Compute Final_Score with asymmetric positional FDR elasticity
-    fdr_parity = _get_float(solver_config, "fdr_parity", 1150.0)
-    fdr_def_exp = _get_float(solver_config, "fdr_def_exponent", 2.30)
-    fdr_att_exp = _get_float(solver_config, "fdr_att_exponent", 0.40)
+    fdr_parity = _get_float(solver_config, "fdr_parity", 1190.0)
+    fdr_def_exp = _get_float(solver_config, "fdr_def_exponent", 1.90)
+    fdr_att_exp = _get_float(solver_config, "fdr_att_exponent", 1.10)
     fdr_multiplier = compute_positional_fdr_multiplier(
         df,
         parity=fdr_parity,
@@ -406,10 +406,10 @@ def solve_chimera_squad(
 
     model.bridge = pyo.Constraint(model.players, rule=bridge_rule)
 
-    # Red Zone Constraint (lower Effective_FDR_Horizon_5GW = harder fixtures)
+    # Red Zone Constraint (higher Effective_FDR_Horizon_5GW = harder fixtures)
     def red_zone_rule(m):
         red_zone_players = [
-            i for i in m.players if fdr_values.get(i, 0) < red_zone_threshold
+            i for i in m.players if fdr_values.get(i, 0) > red_zone_threshold
         ]
         if not red_zone_players:
             return pyo.Constraint.Feasible
