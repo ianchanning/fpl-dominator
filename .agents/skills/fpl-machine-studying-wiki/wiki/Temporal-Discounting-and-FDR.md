@@ -70,3 +70,19 @@ def calculate_temporal_fdr(fixtures_df, weights=None):
 
     return pd.DataFrame.from_dict(team_fdr_scores, orient="index")
 ```
+
+---
+
+## 5. Per-GW Gaussian Probit FDR Rank Normalization (2026-12-05 Upgrade)
+
+Raw Fantasy Football Scout (FFS) FDR ratings (`1000–1400`, higher = harder) are **non-normal, skewed, and positionally offset**: across 1,400 fixtures (`gw1`–`gw14`), `mean(FDR_A) = 1161.8` (`std = 69.9`, `skew = +0.82`) vs `mean(FDR_D) = 1195.7` (`std = 79.6`, `skew = +0.21`), with 249 neutral rows clumped at `1201`. Feeding raw values directly into `compute_positional_fdr_multiplier` systematically inflates attackers (`+2.4%`) over defenders (`-0.5%`) and produces lopsided Red Zone rates (`7.5%` ATT vs `21.4%` DEF).
+
+### Canonical Formula (`grand_synthesis.py`: `apply_fixture_fdr_ranking`)
+Prior to temporal weighting (`[1.0, 0.35, 0.15, 0.05, 0.02]`), active-horizon fixtures are ranked **independently within each `GW_Num` column** across teams for `FDR_A` and `FDR_D` via empirical mid-rank normal scores (pure stdlib `statistics.NormalDist().inv_cdf`):
+
+$$u_{i,t} = \frac{\text{rank}_{\text{avg}}(F_{i,t}) - 0.5}{n_t}, \qquad \tilde{F}_{i,t} = 1200 + 90 \cdot \Phi^{-1}(u_{i,t})$$
+
+- **Zero positional bias & exact symmetry:** Both `FDR_A` and `FDR_D` center at `1200.0` per GW, restoring symmetric Red Zone parity (`> 1250`).
+- **Per-GW column independence:** Prevents lopsided GW+4/GW+5 slates from warping GW+1 (`63.7%` temporal weight).
+- **Single shared chokepoint:** Configured in `config.yaml` (`temporal_discounting.fdr_ranking_mode: "gaussian_per_gw"`, `fdr_rank_center: 1200.0`, `fdr_rank_scale: 90.0`); propagates automatically to `bamf finalize`, `bamf forge`, `bamf wildcard`, `scripts/judge_walkforward.py`, and `bamf dashboard` (preserving `Raw_Effective_FDR_Horizon_5GW` for full auditability).
+- **Out-of-sample verification (`scripts/judge_walkforward.py`, 17 clean transitions):** Lifts walk-forward score from **`930.0`** (`curr 479.0`, `arch 451.0`) to **`956.0 (+26.0)`** (`curr 498.0`, `arch 458.0`), **undefeated `6W–0L–11T`** across a broad $\sigma \in [70, 95]$ plateau.

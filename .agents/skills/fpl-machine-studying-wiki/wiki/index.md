@@ -23,6 +23,7 @@ graph TD
         R3[concepts/Automated-Data-Ingestion-and-Contract-Oracle]
         R4[concepts/UV-Ty-Unified-Toolchain-Integration]
         R5[concepts/Container-Runner-Pitfalls]
+        R6[concepts/Evidence-DuckDB-Dashboard-Architecture]
     end
 
     subgraph "📚 Foundations & Cognitive Engine"
@@ -61,4 +62,5 @@ graph TD
 - [[concepts/UV-Ty-Unified-Toolchain-Integration]] - Unified `uv check` command, `[tool.ty]` config, and pre-commit hook (RFC-013).
 - [[concepts/GHCR-Provenance-Attestation-Gremlin]] - Registry manifest dissection: the phantom `unknown/unknown` architecture on GHCR pages.
 - [[concepts/Container-Runner-Pitfalls]] - Container jobs inherit no host git; pin venv via VIRTUAL_ENV.
+- [[concepts/Evidence-DuckDB-Dashboard-Architecture]] - Normalized Python-to-DuckDB export feeding static 7-page Evidence.dev SVG dashboard.
 

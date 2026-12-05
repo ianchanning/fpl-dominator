@@ -1,0 +1,57 @@
+plugins:
+  components:
+    "@evidence-dev/core-components": {}
+  datasources:
+    "@evidence-dev/csv": {}
+    "@evidence-dev/duckdb": {}
+
+appearance:
+  default: light
+  switcher: true
+
+theme:
+  colors:
+    base-100:
+      light: "#f8fafc"
+      dark: "#0b1120"
+    base-200:
+      light: "#ffffff"
+      dark: "#111827"
+    base-300:
+      light: "#e2e8f0"
+      dark: "#1e293b"
+    base-heading:
+      light: "#0f172a"
+      dark: "#f8fafc"
+    base-content:
+      light: "#1e293b"
+      dark: "#e2e8f0"
+    base-content-muted:
+      light: "#475569"
+      dark: "#94a3b8"
+    primary:
+      light: "#0284c7"
+      dark: "#38bdf8"
+    accent:
+      light: "#d97706"
+      dark: "#fbbf24"
+    positive:
+      light: "#059669"
+      dark: "#10b981"
+    negative:
+      light: "#dc2626"
+      dark: "#ef4444"
+    warning:
+      light: "#d97706"
+      dark: "#f59e0b"
+  colorPalettes:
+    default:
+      light: ["#0284c7", "#059669", "#d97706", "#6366f1", "#ea580c", "#dc2626", "#0891b2", "#7c3aed"]
+      dark: ["#38bdf8", "#10b981", "#fbbf24", "#6366f1", "#fb923c", "#ef4444", "#06b6d4", "#a855f7"]
+  colorScales:
+    default:
+      light: ["#440154", "#414487", "#2a788e", "#22a884", "#7ad151", "#fde725"]
+      dark: ["#440154", "#414487", "#2a788e", "#22a884", "#7ad151", "#fde725"]
+
+deployment:
+  basePath: ""

@@ -13,3 +13,8 @@ screenshots/
 archive/**/screenshots/
 temp/
 *.obsidian/
+# Evidence.dev + DuckDB dashboard generated artifacts
+dashboard/node_modules/
+dashboard/.evidence/
+dashboard/build/
+dashboard/sources/fpl/*.csv

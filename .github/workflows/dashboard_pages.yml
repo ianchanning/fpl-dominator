@@ -1,0 +1,95 @@
+name: Build & Deploy BAMF Evidence Dashboard
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'gw*/**'
+      - 'config.yaml'
+      - 'set_pieces.csv'
+      - 'dashboard/**'
+      - 'src/fpl_dominator/dashboard_export.py'
+      - '.github/workflows/dashboard_pages.yml'
+  workflow_run:
+    workflows: ['Automated Gameweek Data Ingest (RFC-012)']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Export DuckDB Sources & Build Evidence Static Site
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+
+      - name: Set up Python & GLPK Solver
+        run: |
+          uv python install 3.12
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends glpk-utils
+          uv sync --frozen
+
+      - name: Export Normalized DuckDB Tables (bamf dashboard)
+        run: uv run bamf dashboard
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: dashboard/package-lock.json
+
+      - name: Install Evidence Dependencies
+        working-directory: dashboard
+        run: npm ci
+
+      - name: Configure GitHub Pages Base Path
+        working-directory: dashboard
+        run: |
+          BASE_PATH="/${{ github.event.repository.name }}"
+          sed -i "s|basePath: \"\"|basePath: \"${BASE_PATH}\"|" evidence.config.yaml
+
+      - name: Compile DuckDB Sources & Build Evidence Strict
+        working-directory: dashboard
+        run: |
+          npm run sources
+          npm run build:strict
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard/build
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

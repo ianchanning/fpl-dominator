@@ -131,6 +131,7 @@ All operations are channeled through our master command-line interface, `bamf`.
 - `process-set-pieces`: Synthesizes empirical corner, free kick, and penalty delivery matrices from raw HTML.
 - `process-prior-season`: Decodes full-year historical performance tables to prime Bayesian priors for GW1 cold start.
 - `evaluate-wildcard`: Calculates squad divergence against production solutions to trigger optimal Wildcard chips (RFC-004).
+- `dashboard`: Exports 10 normalized DuckDB/CSV analytics tables across all vaults for the Evidence.dev dashboard (`--build` / `--dev` / `--preview`).
 
 ---
 
@@ -331,6 +332,22 @@ All core package sources reside within `src/fpl_dominator/`:
 - `src/fpl_dominator/vault_contract.py`: Deterministic contract oracle and invariant gate enforcing vault payload completeness (RFC-012).
 - `src/fpl_dominator/update_prices.py`: Bank balance and selling profit tax reconciliation.
 - `src/fpl_dominator/wildcard_evaluator.py`: Squad divergence analysis for optimal chip timing.
+- `src/fpl_dominator/dashboard_export.py`: Normalized multi-GW analytics exporter (Pareto frontier, exact Chimera V3 score decomposition, walk-forward retrospective) for Evidence.dev + DuckDB.
+
+**Interactive Intelligence Dashboard (`dashboard/` — Evidence.dev + DuckDB-WASM):**
+
+A 7-page static BI-as-code dashboard compiled from normalized CSVs into Parquet + browser DuckDB-WASM with interactive Apache ECharts SVG visualizations (`Command & Prophecy`, `Value Pareto Frontier`, `Player Score Anatomy`, `Scenario Forge & Form Frauds`, `Fixture Horizon Matrix`, `Challengers & Regime Shift`, `Season Retrospective`):
+
+```bash
+# Export normalized multi-GW tables and launch blazing-fast production preview locally
+uv run bamf dashboard --preview
+
+# Or launch hot-reloading Evidence dev server while editing pages/components
+uv run bamf dashboard --dev
+
+# Or run export + strict static build locally
+uv run bamf dashboard --build
+```
 
 **Test Battery & Invariant Fortresses:**
 
@@ -342,11 +359,13 @@ All core package sources reside within `src/fpl_dominator/`:
 - `tests/test_in_memory_solver.py`: Dan Luu independent mathematical oracle, 15-rule FPL verification, and SquadSolution structural domain properties.
 - `tests/test_wildcard_evaluator.py`: Dan Luu 3-path independent mathematical oracle and WildcardEvaluationResult contract invariants (RFC-004).
 - `tests/test_pom_precheck.py`: Unit tests for the Page Object Model (POM) pre-flight probe and diagnostic reporting.
+- `tests/test_dashboard_export.py`: Dan Luu brute-force Pareto dominance oracle, exact V3 score decomposition oracle, and full multi-GW export integration.
 
 **CI/CD Automation:**
 
 - `.github/workflows/quality_gate.yml`: Push/PR quality gate enforcing ruff lint, ruff format, `uv check` (ty static types), and full test battery.
 - `.github/workflows/fpl_data_ingest.yml`: Manual `workflow_dispatch` GitHub Actions workflow for headless harvest & solver execution (e.g. `gh workflow run fpl_data_ingest.yml -f gameweek=gw13 -f auto_finalize=true`).
+- `.github/workflows/dashboard_pages.yml`: Automated Evidence.dev + DuckDB static dashboard build & GitHub Pages deployment triggered on vault pushes (`bamf finalize` / `bamf forge`) and after `fpl_data_ingest.yml` completes.
 - `.github/workflows/docker_publish.yml`: Automated container image build and publish to GHCR on Dockerfile or source changes.
 - `.pre-commit-config.yaml`: Local pre-commit hooks for ruff (lint + format) and ty (static type checking via `uv check`).
 

@@ -10,6 +10,7 @@ import click
 from .audit_player_names_v3 import audit_player_name_resolution_v3
 from .audit_realities import audit_team_name_realities
 from .commander import run_the_gauntlet
+from .dashboard_export import export_dashboard_data
 from .enrich_with_insight import enrich_with_insight
 from .forge_cauldron import forge_cauldron
 from .grand_synthesis import perform_grand_synthesis
@@ -911,6 +912,65 @@ def forge(
         fg="green",
         bold=True,
     )
+
+
+@bamf.command(name="dashboard")
+@click.option(
+    "--out",
+    default=None,
+    help="Output directory for normalized CSV tables (defaults to dashboard/sources/fpl).",
+)
+@click.option(
+    "--build",
+    "run_build",
+    is_flag=True,
+    default=False,
+    help="Also run 'npm run sources && npm run build' inside dashboard/.",
+)
+@click.option(
+    "--dev",
+    "run_dev",
+    is_flag=True,
+    default=False,
+    help="Also run 'npm run sources && npm run dev' inside dashboard/.",
+)
+@click.option(
+    "--preview",
+    "run_preview",
+    is_flag=True,
+    default=False,
+    help="Build static bundle and serve fast production preview locally.",
+)
+def dashboard(out, run_build, run_dev, run_preview):
+    """Exports normalized analytics tables for the Evidence.dev + DuckDB dashboard."""
+    click.secho(
+        "\n=== FORGING BAMF EVIDENCE + DUCKDB DASHBOARD DATA ===",
+        fg="cyan",
+        bold=True,
+    )
+    res = export_dashboard_data(repo_root=".", output_dir=out)
+    click.secho(
+        f"[+] Exported {len(res.gameweeks)} gameweeks (GW{res.gameweeks[0]}..GW{res.latest_gw}) "
+        f"to '{res.output_dir}'",
+        fg="green",
+        bold=True,
+    )
+    for table_name, count in sorted(res.row_counts.items()):
+        click.echo(f"    - {table_name:<22} {count:>6} rows")
+
+    if run_build or run_dev or run_preview:
+        dash_dir = "dashboard"
+        if not os.path.isdir(dash_dir):
+            click.secho("Error: 'dashboard/' directory not found.", fg="red", err=True)
+            sys.exit(1)
+        subprocess.run(["npm", "run", "sources"], cwd=dash_dir, check=True)
+        if run_build:
+            subprocess.run(["npm", "run", "build"], cwd=dash_dir, check=True)
+        elif run_preview:
+            subprocess.run(["npm", "run", "build"], cwd=dash_dir, check=True)
+            subprocess.run(["npm", "run", "preview"], cwd=dash_dir, check=True)
+        elif run_dev:
+            subprocess.run(["npm", "run", "dev"], cwd=dash_dir, check=True)
 
 
 # --- Audit Command Group (Perfect as is, but let's add validation) ---

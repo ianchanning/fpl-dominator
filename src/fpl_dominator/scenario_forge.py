@@ -12,7 +12,11 @@ import pandas as pd
 import yaml
 
 from .chimera_pyomo_v2 import SquadSolution, solve_chimera_squad
-from .grand_synthesis import extract_gw_number, synthesize_omniscient_data
+from .grand_synthesis import (
+    extract_fdr_ranking_params,
+    extract_gw_number,
+    synthesize_omniscient_data,
+)
 from .temporal_decay import (
     generate_exponential_weights,
     generate_linear_weights,
@@ -875,6 +879,9 @@ def run_scenario_matrix(
     write_report: bool = True,
     suppress_static_bench: bool = True,
     highlight_divergence: bool = True,
+    fdr_ranking_mode: Optional[str] = None,
+    fdr_rank_center: Optional[float] = None,
+    fdr_rank_scale: Optional[float] = None,
 ) -> ScenarioRunReport:
     """Executes an ensemble of scenarios in memory and aggregates stability metrics.
 
@@ -910,14 +917,22 @@ def run_scenario_matrix(
     fixtures_df = pd.read_csv(fixtures_path)
 
     base_solver_config: Dict[str, object] = {}
+    temporal_config: Dict[str, object] = {}
     if os.path.exists(config_path):
         try:
             with open(config_path, "r", encoding="utf-8") as f:
                 cfg = yaml.safe_load(f)
                 if isinstance(cfg, dict):
                     base_solver_config = cfg.get("pyomo_solver", {}) or {}
+                    temporal_config = cfg.get("temporal_discounting", {}) or {}
         except (yaml.YAMLError, OSError):
             base_solver_config = {}
+            temporal_config = {}
+
+    cfg_mode, cfg_center, cfg_scale = extract_fdr_ranking_params(temporal_config)
+    active_fdr_mode = fdr_ranking_mode if fdr_ranking_mode is not None else cfg_mode
+    active_fdr_center = fdr_rank_center if fdr_rank_center is not None else cfg_center
+    active_fdr_scale = fdr_rank_scale if fdr_rank_scale is not None else cfg_scale
 
     solutions: Dict[str, SquadSolution] = {}
     player_starters_map: Dict[str, Set[str]] = {}
@@ -933,6 +948,9 @@ def run_scenario_matrix(
             fixtures_df=fixtures_df,
             fixture_weights=sc.weights,
             min_gw=min_gw,
+            fdr_ranking_mode=active_fdr_mode,
+            fdr_rank_center=active_fdr_center,
+            fdr_rank_scale=active_fdr_scale,
         )
 
         solver_cfg = dict(base_solver_config)
