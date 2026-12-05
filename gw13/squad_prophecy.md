@@ -13,29 +13,29 @@
 
 --- STARTING XI (Final Score Maximized) ---
   Surname        Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
- Trafford       Leeds      GKP    5.1     0.081743                1016.476190
-     Hill Bournemouth      DEF    5.7     0.095969                1069.190476
-Van Hecke       Spurs      DEF    5.3     0.095773                1024.857143
-  Gabriel     Arsenal      DEF    8.1     0.095387                1033.142857
-De Cuyper    Brighton      DEF    5.6     0.093958                1054.428571
-Tavernier Bournemouth      MID    6.9     0.102704                1058.666667
-    Wirtz   Liverpool      MID    7.7     0.092573                1062.571429
-     Groß    Brighton      MID    6.4     0.088701                1114.047619
-  Haaland    Man City      FWD   15.7     0.108593                1062.761905
-Evanilson Bournemouth      FWD    6.7     0.100156                1058.666667
- McBurnie   Hull City      FWD    5.6     0.092411                1052.476190
+ Tzolakis   Hull City      GKP    4.7    86.396117                1194.337580
+De Cuyper    Brighton      DEF    5.6   104.252978                1182.044586
+ Vuskovic    Brighton      DEF    5.4    96.421680                1182.044586
+  Gabriel     Arsenal      DEF    8.1    89.092419                1194.949045
+Van Hecke       Spurs      DEF    5.3    87.118036                1233.643312
+     Groß    Brighton      MID    6.4   114.524804                1152.229299
+    Wirtz   Liverpool      MID    7.7   108.250379                1183.152866
+Tavernier Bournemouth      MID    6.9   107.577151                1198.917197
+  Haaland    Man City      FWD   15.7   116.530106                1184.496815
+Evanilson Bournemouth      FWD    6.7   101.531807                1198.917197
+     Isak   Liverpool      FWD    9.5    96.595126                1183.152866
 
 --- BENCH (Potency & Cost Optimized) ---
- Surname          Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
- Woodman     Liverpool      GKP    3.9     0.000000                1055.238095
-  O'Nien    Sunderland      DEF    3.9     0.037137                1019.142857
-Schlager Nott'm Forest      MID    4.9     0.076903                1110.190476
-  Slater     Hull City      MID    4.5     0.051183                1052.476190
+Surname          Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
+ Kinsky         Spurs      GKP    4.5    67.290170                1233.643312
+  Davis  Ipswich Town      DEF    4.0    52.201059                1114.229299
+ Rudoni Coventry City      MID    5.0    76.667113                1123.598726
+ Slater     Hull City      MID    4.5    49.722316                1185.267516
 
 -------------------------------------------
-Total Squad Cost:          £96.0m
-Projected Starting Score:    1.05
-Money in the Bank:         £4.0m
+Total Squad Cost:          £100.0m
+Projected Starting Score:    1108.29
+Money in the Bank:         £0.0m
 -------------------------------------------
 
 ```

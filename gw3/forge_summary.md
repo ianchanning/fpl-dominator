@@ -5,7 +5,7 @@
 | Surname | Position | Team | Price | Flat (1.0) | Mod (0.6) | Sniper (0.2) | Robustness | Classification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Tzolakis | GKP | Hull City | 4.5 | ✓ | ✓ | ✓ | 100% | IMMORTAL |
-| Tarkowski | DEF | Everton | 6.0 | ✓ | ✓ | . | 67% | HORIZON-DEPENDENT |
+| Tarkowski | DEF | Everton | 6.0 | ✓ | ✓ | . | 67% | HORIZON |
 | Egan | DEF | Hull City | 4.0 | . | ✓ | ✓ | 67% | RECENCY-SURGE |
 | Gabriel | DEF | Arsenal | 8.0 | ✓ | . | . | 33% | LONG-RANGE BIAS |
 | Calafiori | DEF | Arsenal | 5.6 | ✓ | ✓ | ✓ | 100% | IMMORTAL |
@@ -13,7 +13,7 @@
 | Stach | MID | Leeds | 6.0 | . | ✓ | ✓ | 67% | RECENCY-SURGE |
 | Palmer | MID | Chelsea | 9.6 | ✓ | . | . | 33% | LONG-RANGE BIAS |
 | Gibbs-White | MID | Nott'm Forest | 7.9 | ✓ | . | . | 33% | LONG-RANGE BIAS |
-| Gakpo | MID | Liverpool | 7.0 | . | . | ✓ | 33% | PURE PUNT |
+| Gakpo | MID | Liverpool | 7.0 | . | . | ✓ | 33% | PUNT |
 | B.Fernandes | MID | Man Utd | 12.0 | ✓ | ✓ | ✓ | 100% | IMMORTAL |
 | Saka | MID | Arsenal | 9.5 | ✓ | ✓ | ✓ | 100% | IMMORTAL |
 | Cherki | MID | Man City | 7.7 | ✓ | ✓ | ✓ | 100% | IMMORTAL |

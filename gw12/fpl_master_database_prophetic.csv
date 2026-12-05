@@ -1,241 +1,241 @@
-Surname,Team,Position,Price,TP,Status,PPM,Raw_TP,Raw_Form,Adjusted_Form,Form_Efficiency,Form_Factor,Captaincy_Coef,PP
-Raya,Arsenal,GKP,6.2,61,OK,9.84,61,30.0,32.58,1.64,30.0,1.0,61.0
-Verbruggen,Brighton,GKP,4.7,59,OK,12.55,59,34.0,38.41,1.84,34.0,1.0,59.0
-Tzolakis,Hull City,GKP,4.7,59,OK,12.55,59,15.0,15.98,0.79,15.0,1.0,59.0
-Trafford,Leeds,GKP,5.1,56,OK,10.98,56,26.0,28.51,1.41,26.0,1.0,56.0
-A.Becker,Liverpool,GKP,5.5,49,OK,8.91,49,15.0,16.44,0.81,15.0,1.0,49.0
-Kinsky,Spurs,GKP,4.5,47,OK,10.44,47,22.0,24.65,1.17,22.0,1.0,47.0
-Roefs,Sunderland,GKP,4.8,44,OK,9.17,44,22.0,24.28,1.18,22.0,1.0,44.0
-Kelleher,Brentford,GKP,5.0,41,OK,8.2,41,15.0,17.34,0.83,15.0,1.0,41.0
-Leno,Fulham,GKP,4.5,41,OK,9.11,41,21.0,24.47,1.15,21.0,1.0,41.0
-Pickford,Everton,GKP,5.5,40,OK,7.27,40,14.0,15.46,0.78,14.0,1.0,40.0
-Suzuki,Aston Villa,GKP,5.1,37,OK,7.25,37,15.0,17.96,0.81,15.0,1.0,37.0
-Petrović,Bournemouth,GKP,4.5,36,OK,8.0,36,21.0,23.11,1.15,21.0,1.0,36.0
-Donnarumma,Man City,GKP,5.4,35,OK,6.48,35,14.0,15.63,0.75,14.0,1.0,35.0
-Horníček,Newcastle,GKP,5.0,31,OK,6.2,31,16.0,17.94,0.87,16.0,1.0,31.0
-Rushworth,Coventry City,GKP,4.5,28,OK,6.22,28,10.0,11.34,0.55,10.0,1.0,28.0
-Sels,Nott'm Forest,GKP,5.0,25,OK,5.0,25,9.0,10.38,0.5,9.0,1.0,25.0
-Lammens,Man Utd,GKP,4.8,23,OK,4.79,23,10.0,11.04,0.53,10.0,1.0,23.0
-Martinez,Chelsea,GKP,4.9,21,OK,4.29,21,11.0,11.71,0.59,11.0,1.0,21.0
-Walton,Ipswich Town,GKP,4.4,15,OK,3.41,15,10.0,11.67,0.56,10.0,1.0,15.0
-Benitez,Crystal Palace,GKP,4.5,13,OK,2.89,13,5.0,6.01,0.28,5.0,1.0,13.0
-Henderson,Crystal Palace,GKP,4.9,12,OK,2.45,12,5.0,6.04,0.28,5.0,1.0,12.0
-Penders,Chelsea,GKP,4.4,9,OK,2.05,9,9.0,9.94,0.49,9.0,1.0,9.0
-Scherpen,Ipswich Town,GKP,4.4,7,OK,1.59,7,0.0,0.0,0.0,0.0,1.0,7.0
-Arrizabalaga,Arsenal,GKP,4.9,1,OK,0.2,1,0.0,0.0,0.0,0.0,1.0,1.0
-M.Bizot,Aston Villa,GKP,4.5,1,OK,0.22,1,0.0,0.0,0.0,0.0,1.0,1.0
-Meslier,Arsenal,GKP,4.9,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Wright,Aston Villa,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Forster,Bournemouth,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Di Gregorio,Bournemouth,GKP,4.5,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Valdimarsson,Brentford,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Balcombe,Brentford,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Steele,Brighton,GKP,3.9,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Sharman-Lowe,Chelsea,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Wilson,Coventry City,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Bentley,Coventry City,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Matthews,Crystal Palace,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Travers,Everton,GKP,5.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-King,Everton,GKP,4.5,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Lecomte,Fulham,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Kaiser,Fulham,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Phillips,Hull City,GKP,3.9,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Butland,Hull City,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Palmer,Ipswich Town,GKP,3.9,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Button,Ipswich Town,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Cairns,Leeds,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Zetterer,Leeds,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Mamardashvili,Liverpool,GKP,4.8,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Woodman,Liverpool,GKP,3.9,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Jaros,Liverpool,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Davies,Liverpool,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Bettinelli,Man City,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Rulli,Man City,GKP,4.9,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Darlow,Man Utd,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Heaton,Man Utd,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Pope,Newcastle,GKP,4.8,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Gillespie,Newcastle,GKP,4.5,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Jaouen,Newcastle,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-John,Nott'm Forest,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Benda,Nott'm Forest,GKP,4.5,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Austin,Spurs,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-De Cuyper,Brighton,DEF,5.6,76,OK,13.57,76,37.0,41.96,2.0,37.0,1.0,76.0
-Vuskovic,Brighton,DEF,5.3,70,OK,13.21,70,38.0,42.3,2.06,38.0,1.0,70.0
-Gabriel,Arsenal,DEF,8.1,67,OK,8.27,67,41.0,45.05,2.24,41.0,1.0,67.0
-Van Hecke,Spurs,DEF,5.2,63,OK,12.12,63,33.0,36.9,1.76,33.0,1.0,63.0
-Bogle,Leeds,DEF,4.8,62,OK,12.92,62,16.0,17.37,0.87,16.0,1.0,62.0
-Calafiori,Arsenal,DEF,5.9,58,OK,9.83,58,28.0,30.93,1.53,28.0,1.0,58.0
-Konsa,Arsenal,DEF,4.9,58,OK,11.84,58,45.0,49.6,2.46,45.0,1.0,58.0
-Muharemović,Leeds,DEF,5.2,58,OK,11.15,58,29.0,31.77,1.57,29.0,1.0,58.0
-Hill,Bournemouth,DEF,5.7,56,OK,9.82,56,42.0,44.99,2.3,42.0,1.0,56.0
-Justin,Leeds,DEF,4.5,55,OK,12.22,55,25.0,27.7,1.35,25.0,1.0,55.0
-Tarkowski,Everton,DEF,6.2,52,OK,8.39,52,13.0,14.83,0.73,13.0,1.0,52.0
-Boscagli,Brighton,DEF,4.5,51,OK,11.33,51,25.0,27.38,1.35,25.0,1.0,51.0
-Jacquet,Liverpool,DEF,5.1,50,OK,9.8,50,20.0,22.25,1.08,20.0,1.0,50.0
-Araujo,Liverpool,DEF,5.5,50,OK,9.09,50,22.0,24.35,1.19,22.0,1.0,50.0
-Virgil,Liverpool,DEF,6.4,49,OK,7.66,49,18.0,19.48,0.97,18.0,1.0,49.0
-Silva,Bournemouth,DEF,5.1,48,OK,9.41,48,40.0,42.8,2.19,40.0,1.0,48.0
-Ajer,Brentford,DEF,4.5,48,OK,10.67,48,21.0,24.84,1.16,21.0,1.0,48.0
-Ajayi,Hull City,DEF,4.2,48,OK,11.43,48,15.0,16.08,0.79,15.0,1.0,48.0
-Hall,Newcastle,DEF,5.2,47,OK,9.04,47,15.0,16.67,0.82,15.0,1.0,47.0
-Branthwaite,Everton,DEF,5.5,45,OK,8.18,45,16.0,18.0,0.89,16.0,1.0,45.0
-Gvardiol,Man City,DEF,5.5,45,OK,8.18,45,7.0,7.97,0.37,7.0,1.0,45.0
-Castagne,Fulham,DEF,4.5,44,OK,9.78,44,24.0,27.57,1.31,24.0,1.0,44.0
-Mykolenko,Everton,DEF,4.6,43,OK,9.35,43,15.0,16.02,0.84,15.0,1.0,43.0
-White,Arsenal,DEF,5.3,42,OK,7.92,42,21.0,23.53,1.15,21.0,1.0,42.0
-Dunk,Brighton,DEF,4.5,42,OK,9.33,42,19.0,21.01,1.03,19.0,1.0,42.0
-Kayode,Brentford,DEF,4.5,40,OK,8.89,40,11.0,12.52,0.61,11.0,1.0,40.0
-Truffert,Bournemouth,DEF,5.4,39,OK,7.22,39,33.0,37.72,1.81,33.0,1.0,39.0
-Mendy,Hull City,DEF,4.1,39,OK,9.51,39,9.0,10.04,0.48,9.0,1.0,39.0
-Guéhi,Man City,DEF,5.9,39,OK,6.61,39,7.0,7.78,0.37,7.0,1.0,39.0
-Robertson,Spurs,DEF,4.3,39,OK,9.07,39,21.0,23.34,1.12,21.0,1.0,39.0
-Egan,Hull City,DEF,4.0,38,OK,9.5,38,12.0,12.95,0.63,12.0,1.0,38.0
-Bassey,Fulham,DEF,4.5,37,OK,8.22,37,21.0,24.6,1.15,21.0,1.0,37.0
-Mukiele,Sunderland,DEF,5.3,37,OK,6.98,37,35.0,37.41,1.87,35.0,1.0,37.0
-Affengruber,Fulham,DEF,4.5,36,OK,8.0,36,20.0,23.47,1.1,20.0,1.0,36.0
-Thomas,Coventry City,DEF,4.0,35,OK,8.75,35,8.0,9.0,0.44,8.0,1.0,35.0
-N.Williams,Nott'm Forest,DEF,4.8,35,OK,7.29,35,15.0,17.26,0.83,15.0,1.0,35.0
-Murillo,Nott'm Forest,DEF,5.5,35,OK,6.36,35,12.0,13.64,0.66,12.0,1.0,35.0
-Mitchell,Crystal Palace,DEF,4.4,34,OK,7.73,34,9.0,11.03,0.51,9.0,1.0,34.0
-Robinson,Fulham,DEF,4.4,33,OK,7.5,33,20.0,23.67,1.1,20.0,1.0,33.0
-Giles,Hull City,DEF,4.0,32,OK,8.0,32,7.0,8.05,0.37,7.0,1.0,32.0
-Hume,Sunderland,DEF,4.1,32,OK,7.8,32,27.0,28.65,1.45,27.0,1.0,32.0
-Pinnock,Coventry City,DEF,4.5,31,OK,6.89,31,14.0,15.8,0.77,14.0,1.0,31.0
-Coyle,Hull City,DEF,4.0,31,OK,7.75,31,28.0,28.1,1.48,28.0,1.0,31.0
-O'Shea,Ipswich Town,DEF,4.0,31,OK,7.75,31,28.0,37.89,1.56,28.0,1.0,31.0
-Kerkez,Liverpool,DEF,5.2,31,OK,5.96,31,26.0,29.71,1.41,26.0,1.0,31.0
-Van de Ven,Spurs,DEF,5.0,31,OK,6.2,31,15.0,16.83,0.8,15.0,1.0,31.0
-Dasilva,Coventry City,DEF,4.0,30,OK,7.5,30,10.0,11.67,0.55,10.0,1.0,30.0
-Richards,Crystal Palace,DEF,4.9,30,OK,6.12,30,13.0,15.35,0.73,13.0,1.0,30.0
-Elvedi,Leeds,DEF,4.5,30,OK,6.67,30,26.0,26.36,1.41,26.0,1.0,30.0
-Rúben,Man City,DEF,5.5,30,OK,5.45,30,11.0,12.24,0.59,11.0,1.0,30.0
-Smith,Bournemouth,DEF,4.5,29,OK,6.44,29,22.0,25.3,1.2,22.0,1.0,29.0
-F.Kadıoğlu,Brighton,DEF,4.3,29,OK,6.74,29,16.0,17.65,0.87,16.0,1.0,29.0
-Davis,Ipswich Town,DEF,4.0,29,OK,7.25,29,4.0,4.62,0.22,4.0,1.0,29.0
-Ouattara,Ipswich Town,DEF,4.0,29,OK,7.25,29,29.0,36.51,1.62,29.0,1.0,29.0
-Gudmundsson,Leeds,DEF,4.5,29,OK,6.44,29,14.0,16.1,0.76,14.0,1.0,29.0
-Dedić,Newcastle,DEF,4.4,29,OK,6.59,29,29.0,32.83,1.59,29.0,1.0,29.0
-Reinildo,Sunderland,DEF,4.4,28,OK,6.36,28,12.73,13.79,0.68,12.73,1.0,28.0
-Botman,Newcastle,DEF,5.0,27,OK,5.4,27,11.0,12.96,0.6,11.0,1.0,27.0
-Pedro Porro,Spurs,DEF,5.3,27,OK,5.09,27,12.27,13.2,0.65,12.27,1.0,27.0
-Meunier,Sunderland,DEF,4.4,27,OK,6.14,27,12.27,13.29,0.66,12.27,1.0,27.0
-Groß,Brighton,MID,6.3,74,OK,11.75,74,23.0,25.83,0.97,23.0,1.0,74.0
-Tavernier,Bournemouth,MID,6.8,66,OK,9.71,66,27.0,29.72,1.19,27.0,1.0,66.0
-Wirtz,Liverpool,MID,7.5,60,OK,8.0,60,28.0,30.15,1.19,28.0,1.0,60.0
-Rogers,Chelsea,MID,8.3,57,OK,6.87,57,23.0,26.51,1.0,23.0,1.0,57.0
-Ødegaard,Arsenal,MID,6.7,55,OK,8.21,55,21.0,23.62,0.9,21.0,1.0,55.0
-Lewis-Potter,Brentford,MID,5.5,55,OK,10.0,55,17.0,19.61,0.73,17.0,1.0,55.0
-Belloumi,Hull City,MID,5.2,55,OK,10.58,55,17.0,19.3,0.7,17.0,1.0,55.0
-Cherki,Man City,MID,7.8,55,OK,7.05,55,20.0,21.14,0.85,20.0,1.0,55.0
-Gomez,Brighton,MID,5.1,54,OK,10.59,54,27.0,30.02,1.14,27.0,1.0,54.0
-Rice,Arsenal,MID,7.5,53,OK,7.07,53,30.0,33.59,1.29,30.0,1.0,53.0
-Dewsbury-Hall,Everton,MID,6.7,52,OK,7.76,52,30.0,33.56,1.3,30.0,1.0,52.0
-Barnes,Newcastle,MID,6.0,51,OK,8.5,51,16.0,18.01,0.68,16.0,1.0,51.0
-Ayari,Brighton,MID,5.5,49,OK,8.91,49,31.0,33.89,1.31,31.0,1.0,49.0
-Palmer,Chelsea,MID,9.8,49,OK,5.0,49,19.0,21.86,0.82,19.0,1.0,49.0
-Rudoni,Coventry City,MID,5.0,49,OK,9.8,49,39.0,44.86,1.67,39.0,1.0,49.0
-E.Le Fée,Sunderland,MID,5.7,49,OK,8.6,49,28.0,31.56,1.21,28.0,1.0,49.0
-Schade,Brentford,MID,6.1,47,OK,7.7,47,7.0,7.97,0.3,7.0,1.0,47.0
-Janelt,Brentford,MID,5.0,47,OK,9.4,47,9.0,10.18,0.39,9.0,1.0,47.0
-B.Fernandes,Man Utd,MID,11.6,47,OK,4.05,47,14.0,14.68,0.59,14.0,1.1,51.7
-Mbeumo,Man Utd,MID,7.8,47,OK,6.03,47,21.0,23.38,0.88,21.0,1.0,47.0
-Cunha,Man Utd,MID,7.8,46,OK,5.9,46,19.0,21.57,0.8,19.0,1.0,46.0
-McGinn,Aston Villa,MID,5.5,45,OK,8.18,45,27.0,29.88,1.12,27.0,1.0,45.0
-Okafor,Leeds,MID,5.8,43,OK,7.41,43,32.0,37.21,1.42,32.0,1.0,43.0
-Neto,Chelsea,MID,6.6,42,OK,6.36,42,27.0,30.21,1.17,27.0,1.0,42.0
-Manzambi,Aston Villa,MID,6.2,41,OK,6.61,41,26.0,29.9,1.08,26.0,1.0,41.0
-Iwobi,Fulham,MID,5.4,41,OK,7.59,41,26.0,30.82,1.13,26.0,1.0,41.0
-Bobb,Fulham,MID,5.5,41,OK,7.45,41,51.0,57.93,2.21,51.0,1.0,41.0
-King,Fulham,MID,5.4,41,OK,7.59,41,15.0,17.02,0.65,15.0,1.0,41.0
-Gibbs-White,Nott'm Forest,MID,7.8,41,OK,5.26,41,11.0,13.45,0.5,11.0,1.0,41.0
-Kluivert,Bournemouth,MID,5.9,40,OK,6.78,40,31.0,35.24,1.36,31.0,1.0,40.0
-Yeremy,Crystal Palace,MID,5.5,40,OK,7.27,40,14.0,16.55,0.61,14.0,1.0,40.0
-Enciso,Ipswich Town,MID,5.5,40,OK,7.27,40,23.0,25.07,0.99,23.0,1.0,40.0
-Gakpo,Liverpool,MID,7.1,40,OK,5.63,40,8.0,8.86,0.34,8.0,1.0,40.0
-Ndiaye,Man City,MID,5.7,39,OK,6.84,39,15.0,16.94,0.63,15.0,1.0,39.0
-Anderson,Man City,MID,6.2,39,OK,6.29,39,14.0,14.97,0.59,14.0,1.0,39.0
-Kamada,Crystal Palace,MID,5.0,38,OK,7.6,38,15.0,17.83,0.66,15.0,1.0,38.0
-Ampadu,Leeds,MID,5.3,38,OK,7.17,38,10.0,11.59,0.44,10.0,1.0,38.0
-Szoboszlai,Liverpool,MID,6.7,38,OK,5.67,38,30.0,31.27,1.28,30.0,1.0,38.0
-Saka,Arsenal,MID,9.4,37,OK,3.94,37,5.0,5.44,0.22,5.0,1.0,37.0
-Kamara,Aston Villa,MID,5.0,37,OK,7.4,37,19.0,21.46,0.79,19.0,1.0,37.0
-Anthony,Brentford,MID,5.9,37,OK,6.27,37,12.0,14.08,0.52,12.0,1.0,37.0
-Semenyo,Man City,MID,8.1,37,OK,4.57,37,4.0,4.0,0.17,4.0,1.0,37.0
-Tielemans,Man Utd,MID,5.6,35,OK,6.25,35,55.0,56.32,2.3,55.0,1.0,35.0
-Willock,Newcastle,MID,5.0,35,OK,7.0,35,8.0,9.01,0.34,8.0,1.0,35.0
-Stach,Leeds,MID,6.0,34,OK,5.67,34,6.0,7.03,0.27,6.0,1.0,34.0
-Mainoo,Man Utd,MID,5.5,34,OK,6.18,34,8.0,8.86,0.33,8.0,1.0,34.0
-Tonali,Spurs,MID,5.3,34,OK,6.42,34,34.0,37.76,1.5,34.0,1.0,34.0
-Rayan,Bournemouth,MID,6.3,33,OK,5.24,33,30.0,34.23,1.32,30.0,1.0,33.0
-M.Sangaré,Brentford,MID,5.3,33,OK,6.23,33,10.0,11.47,0.43,10.0,1.0,33.0
-Munoz,Liverpool,MID,6.5,33,OK,5.08,33,12.0,12.87,0.51,12.0,1.0,33.0
-Xhaka,Sunderland,MID,5.3,33,OK,6.23,33,12.0,13.59,0.52,12.0,1.0,33.0
-Schlager,Nott'm Forest,MID,4.9,32,OK,6.53,32,54.0,68.0,2.48,54.0,1.0,32.0
-Alysson,Aston Villa,MID,4.9,31,OK,6.33,31,28.0,28.39,1.16,28.0,1.0,31.0
-George,Everton,MID,5.5,31,OK,5.64,31,11.0,12.53,0.48,11.0,1.0,31.0
-McAtee,Nott'm Forest,MID,5.5,31,OK,5.64,31,26.0,36.29,1.19,26.0,1.0,31.0
-Madueke,Arsenal,MID,6.2,30,OK,4.84,30,13.64,15.23,0.59,13.64,1.0,30.0
-Bruno G.,Arsenal,MID,6.7,30,OK,4.48,30,28.0,32.66,1.2,28.0,1.0,30.0
-Buendía,Aston Villa,MID,5.8,30,OK,5.17,30,8.0,9.32,0.33,8.0,1.0,30.0
-Scott,Bournemouth,MID,5.9,30,OK,5.08,30,0.0,0.0,0.0,0.0,1.0,30.0
-Wharton,Crystal Palace,MID,5.3,30,OK,5.66,30,29.0,34.42,1.27,29.0,1.0,30.0
-Haaland,Man City,FWD,15.7,72,OK,4.59,72,31.0,34.47,1.31,31.0,1.1,79.2
-Evanilson,Bournemouth,FWD,6.6,67,OK,10.15,67,43.0,46.93,1.89,43.0,1.0,67.0
-Isak,Liverpool,FWD,9.4,66,OK,7.02,66,28.0,30.07,1.19,28.0,1.0,66.0
-Barry,Everton,FWD,5.7,57,OK,10.0,57,35.0,39.16,1.52,35.0,1.0,57.0
-N.Jackson,Aston Villa,FWD,7.3,56,OK,7.67,56,44.0,49.29,1.83,44.0,1.0,56.0
-McBurnie,Hull City,FWD,5.5,51,OK,9.27,51,25.0,28.21,1.02,25.0,1.0,51.0
-Kostoulas,Brighton,FWD,5.7,48,OK,8.42,48,19.0,20.23,0.8,19.0,1.0,48.0
-Calvert-Lewin,Leeds,FWD,6.0,48,OK,8.0,48,17.0,19.94,0.76,17.0,1.0,48.0
-João Pedro,Chelsea,FWD,7.6,47,OK,6.18,47,14.0,16.58,0.61,14.0,1.0,47.0
-Havertz,Arsenal,FWD,7.4,40,OK,5.41,40,16.0,18.2,0.69,16.0,1.0,40.0
-Emersonn,Ipswich Town,FWD,5.4,35,OK,6.48,35,8.0,9.04,0.35,8.0,1.0,35.0
-Strand Larsen,Crystal Palace,FWD,5.9,33,OK,5.59,33,9.0,10.71,0.4,9.0,1.0,33.0
-Brobbey,Sunderland,FWD,5.6,32,OK,5.71,32,8.0,9.14,0.35,8.0,1.0,32.0
-Delap,Nott'm Forest,FWD,5.3,31,OK,5.85,31,21.0,25.38,0.96,21.0,1.0,31.0
-Thiago,Brentford,FWD,7.7,30,OK,3.9,30,22.0,25.54,0.95,22.0,1.0,30.0
-Solanke,Spurs,FWD,5.8,29,OK,5.0,29,15.0,16.89,0.66,15.0,1.0,29.0
-Thomas-Asante,Coventry City,FWD,5.0,27,OK,5.4,27,14.0,15.94,0.6,14.0,1.0,27.0
-Gonzalo,Fulham,FWD,5.8,25,OK,4.31,25,10.0,11.41,0.43,10.0,1.0,25.0
-Marmoush,Spurs,FWD,7.0,25,OK,3.57,25,16.0,18.59,0.7,16.0,1.0,25.0
-Wissa,Newcastle,FWD,5.9,23,OK,3.9,23,7.0,7.67,0.3,7.0,1.0,23.0
-Osula,Newcastle,FWD,5.8,23,OK,3.97,23,14.0,15.73,0.59,14.0,1.0,23.0
-Awoniyi,Coventry City,FWD,5.4,21,OK,3.89,21,13.0,14.83,0.56,13.0,1.0,21.0
-Muniz,Fulham,FWD,5.3,21,OK,3.96,21,10.0,10.5,0.43,10.0,1.0,21.0
-Isidor,Sunderland,FWD,5.4,21,OK,3.89,21,4.0,4.66,0.17,4.0,1.0,21.0
-Cherif,Coventry City,FWD,5.0,19,OK,3.8,19,17.0,19.67,0.73,17.0,1.0,19.0
-Nketiah,Crystal Palace,FWD,5.4,18,OK,3.33,18,9.0,10.92,0.4,9.0,1.0,18.0
-Georginio,Brighton,FWD,5.2,16,OK,3.08,16,8.0,9.05,0.34,8.0,1.0,16.0
-Flemming,Ipswich Town,FWD,5.5,16,OK,2.91,16,8.0,9.52,0.35,8.0,1.0,16.0
-Nmecha,Leeds,FWD,5.2,13,OK,2.5,13,6.0,6.98,0.27,6.0,1.0,13.0
-Igor Jesus,Nott'm Forest,FWD,5.6,13,OK,2.32,13,0.0,0.0,0.0,0.0,1.0,13.0
-Akpom,Ipswich Town,FWD,5.0,12,OK,2.4,12,5.0,5.61,0.22,5.0,1.0,12.0
-Gyökeres,Arsenal,FWD,7.0,11,OK,1.57,11,9.0,10.25,0.39,9.0,1.0,11.0
-Welbeck,Chelsea,FWD,5.8,10,OK,1.72,10,5.0,5.6,0.22,5.0,1.0,10.0
-Simms,Coventry City,FWD,4.8,10,OK,2.08,10,6.0,7.0,0.26,6.0,1.0,10.0
-Zirkzee,Man Utd,FWD,5.3,10,OK,1.89,10,7.0,7.42,0.29,7.0,1.0,10.0
-Emegha,Chelsea,FWD,4.9,9,OK,1.84,9,1.0,1.01,0.04,1.0,1.0,9.0
-Wood,Nott'm Forest,FWD,5.6,9,OK,1.61,9,4.0,5.32,0.18,4.0,1.0,9.0
-Wilson,Brentford,FWD,5.3,8,OK,1.51,8,3.0,3.31,0.13,3.0,1.0,8.0
-Šeško,Man Utd,FWD,6.9,8,OK,1.16,8,0.0,0.0,0.0,0.0,1.0,8.0
-Fernandez-Pardo,Newcastle,FWD,5.8,8,OK,1.38,8,4.0,4.4,0.17,4.0,1.0,8.0
-Rodríguez,Bournemouth,FWD,6.0,6,OK,1.0,6,4.0,4.34,0.18,4.0,1.0,6.0
-Vaz,Hull City,FWD,5.0,5,OK,1.0,5,3.0,3.32,0.12,3.0,1.0,5.0
-Abraham,Aston Villa,FWD,5.5,4,OK,0.73,4,0.0,0.0,0.0,0.0,1.0,4.0
-Kalimuendo,Nott'm Forest,FWD,5.4,4,OK,0.74,4,3.0,3.89,0.14,3.0,1.0,4.0
-Jebbison,Bournemouth,FWD,5.0,3,OK,0.6,3,0.0,0.0,0.0,0.0,1.0,3.0
-Mateta,Crystal Palace,FWD,6.3,3,OK,0.48,3,1.0,1.09,0.04,1.0,1.0,3.0
-Madjo,Aston Villa,FWD,5.3,2,OK,0.38,2,1.0,1.01,0.04,1.0,1.0,2.0
-Walle Egeli,Ipswich Town,FWD,4.4,2,OK,0.45,2,1.0,1.27,0.04,1.0,1.0,2.0
-David,Brighton,FWD,5.9,1,OK,0.17,1,0.0,0.0,0.0,0.0,1.0,1.0
-J.Angulo,Sunderland,FWD,4.5,1,OK,0.22,1,1.0,1.19,0.04,1.0,1.0,1.0
-Furo,Brentford,FWD,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Tzimas,Brighton,FWD,5.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Ferguson,Brighton,FWD,4.9,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Mheuka,Chelsea,FWD,4.5,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Wright,Coventry City,FWD,5.3,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Kusi-Asare,Fulham,FWD,4.3,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Ansah,Hull City,FWD,4.9,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Mateo Joseph,Leeds,FWD,4.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Ekitiké,Liverpool,FWD,7.4,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
-Danns,Liverpool,FWD,4.5,0,OK,0.0,0,0.0,0.0,0.0,0.0,1.0,0.0
+Surname,Team,Position,Price,TP,Status,PPM,Raw_TP,Raw_Form,Adjusted_Form,Form_Efficiency,Form_Status,Form_Factor,Captaincy_Coef,PP
+Raya,Arsenal,GKP,6.2,61,OK,9.84,61,6.0,7.21,0.87,OK,6.0,1.0,61.0
+Verbruggen,Brighton,GKP,4.7,59,OK,12.55,59,6.0,6.78,0.89,OK,6.0,1.0,59.0
+Tzolakis,Hull City,GKP,4.7,59,OK,12.55,59,6.0,7.7,0.94,OK,6.0,1.0,59.0
+Trafford,Leeds,GKP,5.1,56,OK,10.98,56,10.0,12.01,1.49,OK,10.0,1.0,56.0
+A.Becker,Liverpool,GKP,5.5,49,OK,8.91,49,4.0,5.08,0.6,OK,4.0,1.0,49.0
+Kinsky,Spurs,GKP,4.5,47,OK,10.44,47,2.0,2.33,0.29,OK,2.0,1.0,47.0
+Roefs,Sunderland,GKP,4.8,44,OK,9.17,44,9.0,10.6,1.39,OK,9.0,1.0,44.0
+Kelleher,Brentford,GKP,5.0,41,OK,8.2,41,2.0,2.4,0.3,OK,2.0,1.0,41.0
+Leno,Fulham,GKP,4.5,41,OK,9.11,41,3.0,4.02,0.48,OK,3.0,1.0,41.0
+Pickford,Everton,GKP,5.5,40,OK,7.27,40,3.0,3.6,0.42,OK,3.0,1.0,40.0
+Suzuki,Aston Villa,GKP,5.1,37,OK,7.25,37,0.0,0.0,0.0,OK,0.0,1.0,37.0
+Petrović,Bournemouth,GKP,4.5,36,OK,8.0,36,2.0,2.38,0.29,OK,2.0,1.0,36.0
+Donnarumma,Man City,GKP,5.4,35,OK,6.48,35,1.0,1.2,0.15,OK,1.0,1.0,35.0
+Horníček,Newcastle,GKP,5.0,31,OK,6.2,31,3.0,4.1,0.46,OK,3.0,1.0,31.0
+Rushworth,Coventry City,GKP,4.5,28,OK,6.22,28,2.0,2.36,0.29,OK,2.0,1.0,28.0
+Sels,Nott'm Forest,GKP,5.0,25,OK,5.0,25,2.0,2.36,0.32,OK,2.0,1.0,25.0
+Lammens,Man Utd,GKP,4.8,23,OK,4.79,23,1.0,1.27,0.15,OK,1.0,1.0,23.0
+Martinez,Chelsea,GKP,4.9,21,OK,4.29,21,0.0,0.0,0.0,OK,0.0,1.0,21.0
+Walton,Ipswich Town,GKP,4.4,15,OK,3.41,15,2.0,2.33,0.29,OK,2.0,1.0,15.0
+Benitez,Crystal Palace,GKP,4.5,13,OK,2.89,13,0.0,0.0,0.0,OK,0.0,1.0,13.0
+Henderson,Crystal Palace,GKP,4.9,12,OK,2.45,12,2.0,2.13,0.29,OK,2.0,1.0,12.0
+Penders,Chelsea,GKP,4.4,9,OK,2.05,9,2.0,2.4,0.29,OK,2.0,1.0,9.0
+Scherpen,Ipswich Town,GKP,4.4,7,OK,1.59,7,0.0,0.0,0.0,OK,0.0,1.0,7.0
+Arrizabalaga,Arsenal,GKP,4.9,1,OK,0.2,1,0.0,0.0,0.0,OK,0.0,1.0,1.0
+M.Bizot,Aston Villa,GKP,4.5,1,OK,0.22,1,0.0,0.0,0.0,OK,0.0,1.0,1.0
+Meslier,Arsenal,GKP,4.9,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Wright,Aston Villa,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Forster,Bournemouth,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Di Gregorio,Bournemouth,GKP,4.5,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Valdimarsson,Brentford,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Balcombe,Brentford,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Steele,Brighton,GKP,3.9,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Sharman-Lowe,Chelsea,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Wilson,Coventry City,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Bentley,Coventry City,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Matthews,Crystal Palace,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Travers,Everton,GKP,5.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+King,Everton,GKP,4.5,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Lecomte,Fulham,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Kaiser,Fulham,GKP,4.0,0,OK,0.0,0,0.0,0.0,1.0,N/A,0.0,1.0,0.0
+Phillips,Hull City,GKP,3.9,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Butland,Hull City,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Palmer,Ipswich Town,GKP,3.9,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Button,Ipswich Town,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Cairns,Leeds,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Zetterer,Leeds,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Mamardashvili,Liverpool,GKP,4.8,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Woodman,Liverpool,GKP,3.9,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Jaros,Liverpool,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Davies,Liverpool,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Bettinelli,Man City,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Rulli,Man City,GKP,4.9,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Darlow,Man Utd,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Heaton,Man Utd,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Pope,Newcastle,GKP,4.8,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Gillespie,Newcastle,GKP,4.5,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Jaouen,Newcastle,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+John,Nott'm Forest,GKP,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Benda,Nott'm Forest,GKP,4.5,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Austin,Spurs,GKP,4.0,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+De Cuyper,Brighton,DEF,5.6,76,OK,13.57,76,6.0,6.78,0.89,OK,6.0,1.0,76.0
+Vuskovic,Brighton,DEF,5.3,70,OK,13.21,70,12.0,13.56,1.77,OK,12.0,1.0,70.0
+Gabriel,Arsenal,DEF,8.1,67,OK,8.27,67,8.0,9.61,1.16,OK,8.0,1.0,67.0
+Van Hecke,Spurs,DEF,5.2,63,OK,12.12,63,4.0,4.66,0.58,OK,4.0,1.0,63.0
+Bogle,Leeds,DEF,4.8,62,OK,12.92,62,7.0,8.41,1.04,OK,7.0,1.0,62.0
+Calafiori,Arsenal,DEF,5.9,58,OK,9.83,58,6.0,7.21,0.87,OK,6.0,1.0,58.0
+Konsa,Arsenal,DEF,4.9,58,OK,11.84,58,8.0,9.61,1.16,OK,8.0,1.0,58.0
+Muharemović,Leeds,DEF,5.2,58,OK,11.15,58,10.0,12.01,1.49,OK,10.0,1.0,58.0
+Hill,Bournemouth,DEF,5.7,56,OK,9.82,56,4.0,4.76,0.58,OK,4.0,1.0,56.0
+Justin,Leeds,DEF,4.5,55,OK,12.22,55,9.0,10.81,1.34,OK,9.0,1.0,55.0
+Tarkowski,Everton,DEF,6.2,52,OK,8.39,52,2.0,2.4,0.28,OK,2.0,1.0,52.0
+Boscagli,Brighton,DEF,4.5,51,OK,11.33,51,5.0,5.65,0.74,OK,5.0,1.0,51.0
+Jacquet,Liverpool,DEF,5.1,50,OK,9.8,50,4.0,5.08,0.6,OK,4.0,1.0,50.0
+Araujo,Liverpool,DEF,5.5,50,OK,9.09,50,7.0,8.89,1.06,OK,7.0,1.0,50.0
+Virgil,Liverpool,DEF,6.4,49,OK,7.66,49,4.0,5.08,0.6,OK,4.0,1.0,49.0
+Silva,Bournemouth,DEF,5.1,48,OK,9.41,48,3.0,3.57,0.43,OK,3.0,1.0,48.0
+Ajer,Brentford,DEF,4.5,48,OK,10.67,48,2.0,2.4,0.3,OK,2.0,1.0,48.0
+Ajayi,Hull City,DEF,4.2,48,OK,11.43,48,6.0,7.7,0.94,OK,6.0,1.0,48.0
+Hall,Newcastle,DEF,5.2,47,OK,9.04,47,4.0,5.47,0.62,OK,4.0,1.0,47.0
+Branthwaite,Everton,DEF,5.5,45,OK,8.18,45,3.0,3.6,0.42,OK,3.0,1.0,45.0
+Gvardiol,Man City,DEF,5.5,45,OK,8.18,45,0.0,0.0,0.0,OK,0.0,1.0,45.0
+Castagne,Fulham,DEF,4.5,44,OK,9.78,44,7.0,9.38,1.11,OK,7.0,1.0,44.0
+Mykolenko,Everton,DEF,4.6,43,OK,9.35,43,8.0,9.61,1.12,OK,8.0,1.0,43.0
+White,Arsenal,DEF,5.3,42,OK,7.92,42,0.0,0.0,0.0,OK,0.0,1.0,42.0
+Dunk,Brighton,DEF,4.5,42,OK,9.33,42,5.0,5.65,0.74,OK,5.0,1.0,42.0
+Kayode,Brentford,DEF,4.5,40,OK,8.89,40,1.0,1.2,0.15,OK,1.0,1.0,40.0
+Truffert,Bournemouth,DEF,5.4,39,OK,7.22,39,2.0,2.38,0.29,OK,2.0,1.0,39.0
+Mendy,Hull City,DEF,4.1,39,OK,9.51,39,3.0,3.85,0.47,OK,3.0,1.0,39.0
+Guéhi,Man City,DEF,5.9,39,OK,6.61,39,0.0,0.0,0.0,OK,0.0,1.0,39.0
+Robertson,Spurs,DEF,4.3,39,OK,9.07,39,2.0,2.33,0.29,OK,2.0,1.0,39.0
+Egan,Hull City,DEF,4.0,38,OK,9.5,38,2.0,2.57,0.31,OK,2.0,1.0,38.0
+Bassey,Fulham,DEF,4.5,37,OK,8.22,37,2.0,2.68,0.32,OK,2.0,1.0,37.0
+Mukiele,Sunderland,DEF,5.3,37,OK,6.98,37,0.0,0.0,1.0,N/A,0.0,1.0,37.0
+Affengruber,Fulham,DEF,4.5,36,OK,8.0,36,2.0,2.68,0.32,OK,2.0,1.0,36.0
+Thomas,Coventry City,DEF,4.0,35,OK,8.75,35,0.0,0.0,0.0,OK,0.0,1.0,35.0
+N.Williams,Nott'm Forest,DEF,4.8,35,OK,7.29,35,2.0,2.36,0.32,OK,2.0,1.0,35.0
+Murillo,Nott'm Forest,DEF,5.5,35,OK,6.36,35,4.0,4.71,0.64,OK,4.0,1.0,35.0
+Mitchell,Crystal Palace,DEF,4.4,34,OK,7.73,34,1.0,1.07,0.14,OK,1.0,1.0,34.0
+Robinson,Fulham,DEF,4.4,33,OK,7.5,33,2.0,2.68,0.32,OK,2.0,1.0,33.0
+Giles,Hull City,DEF,4.0,32,OK,8.0,32,1.0,1.28,0.16,OK,1.0,1.0,32.0
+Hume,Sunderland,DEF,4.1,32,OK,7.8,32,0.0,0.0,1.0,N/A,0.0,1.0,32.0
+Pinnock,Coventry City,DEF,4.5,31,OK,6.89,31,3.0,3.53,0.43,OK,3.0,1.0,31.0
+Coyle,Hull City,DEF,4.0,31,OK,7.75,31,0.0,0.0,1.0,N/A,0.0,1.0,31.0
+O'Shea,Ipswich Town,DEF,4.0,31,OK,7.75,31,1.0,1.17,0.15,OK,1.0,1.0,31.0
+Kerkez,Liverpool,DEF,5.2,31,OK,5.96,31,2.0,2.54,0.3,OK,2.0,1.0,31.0
+Van de Ven,Spurs,DEF,5.0,31,OK,6.2,31,1.0,1.17,0.15,OK,1.0,1.0,31.0
+Dasilva,Coventry City,DEF,4.0,30,OK,7.5,30,1.0,1.18,0.14,OK,1.0,1.0,30.0
+Richards,Crystal Palace,DEF,4.9,30,OK,6.12,30,1.0,1.07,0.14,OK,1.0,1.0,30.0
+Elvedi,Leeds,DEF,4.5,30,OK,6.67,30,0.0,0.0,1.0,N/A,0.0,1.0,30.0
+Rúben,Man City,DEF,5.5,30,OK,5.45,30,1.0,1.2,0.15,OK,1.0,1.0,30.0
+Smith,Bournemouth,DEF,4.5,29,OK,6.44,29,0.0,0.0,1.0,N/A,0.0,1.0,29.0
+F.Kadıoğlu,Brighton,DEF,4.3,29,OK,6.74,29,0.0,0.0,0.0,OK,0.0,1.0,29.0
+Davis,Ipswich Town,DEF,4.0,29,OK,7.25,29,0.0,0.0,0.0,OK,0.0,1.0,29.0
+Ouattara,Ipswich Town,DEF,4.0,29,OK,7.25,29,4.0,4.66,0.59,OK,4.0,1.0,29.0
+Gudmundsson,Leeds,DEF,4.5,29,OK,6.44,29,1.0,1.2,0.15,OK,1.0,1.0,29.0
+Dedić,Newcastle,DEF,4.4,29,OK,6.59,29,3.0,4.1,0.46,OK,3.0,1.0,29.0
+Reinildo,Sunderland,DEF,4.4,28,OK,6.36,28,0.0,0.0,1.0,N/A,0.0,1.0,28.0
+Botman,Newcastle,DEF,5.0,27,OK,5.4,27,0.0,0.0,0.0,OK,0.0,1.0,27.0
+Pedro Porro,Spurs,DEF,5.3,27,OK,5.09,27,0.0,0.0,1.0,N/A,0.0,1.0,27.0
+Meunier,Sunderland,DEF,4.4,27,OK,6.14,27,0.0,0.0,1.0,N/A,0.0,1.0,27.0
+Groß,Brighton,MID,6.3,74,OK,11.75,74,10.0,11.3,1.13,OK,10.0,1.0,74.0
+Tavernier,Bournemouth,MID,6.8,66,OK,9.71,66,3.0,3.6,0.32,OK,3.0,1.0,66.0
+Wirtz,Liverpool,MID,7.5,60,OK,8.0,60,13.0,15.47,1.46,OK,13.0,1.0,60.0
+Rogers,Chelsea,MID,8.3,57,OK,6.87,57,2.0,2.4,0.22,OK,2.0,1.0,57.0
+Ødegaard,Arsenal,MID,6.7,55,OK,8.21,55,11.0,12.57,1.23,OK,11.0,1.0,55.0
+Lewis-Potter,Brentford,MID,5.5,55,OK,10.0,55,1.0,1.2,0.11,OK,1.0,1.0,55.0
+Belloumi,Hull City,MID,5.2,55,OK,10.58,55,0.0,0.0,0.0,OK,0.0,1.0,55.0
+Cherki,Man City,MID,7.8,55,OK,7.05,55,9.0,10.39,1.01,OK,9.0,1.0,55.0
+Gomez,Brighton,MID,5.1,54,OK,10.59,54,9.0,10.17,1.01,OK,9.0,1.0,54.0
+Rice,Arsenal,MID,7.5,53,OK,7.07,53,3.0,3.43,0.33,OK,3.0,1.0,53.0
+Dewsbury-Hall,Everton,MID,6.7,52,OK,7.76,52,9.0,10.39,0.97,OK,9.0,1.0,52.0
+Barnes,Newcastle,MID,6.0,51,OK,8.5,51,2.0,2.8,0.24,OK,2.0,1.0,51.0
+Ayari,Brighton,MID,5.5,49,OK,8.91,49,3.0,3.39,0.34,OK,3.0,1.0,49.0
+Palmer,Chelsea,MID,9.8,49,OK,5.0,49,2.0,2.4,0.22,OK,2.0,1.0,49.0
+Rudoni,Coventry City,MID,5.0,49,OK,9.8,49,2.0,2.31,0.23,OK,2.0,1.0,49.0
+E.Le Fée,Sunderland,MID,5.7,49,OK,8.6,49,11.0,12.57,1.22,OK,11.0,1.0,49.0
+Schade,Brentford,MID,6.1,47,OK,7.7,47,1.0,1.2,0.11,OK,1.0,1.0,47.0
+Janelt,Brentford,MID,5.0,47,OK,9.4,47,2.0,2.4,0.23,OK,2.0,1.0,47.0
+B.Fernandes,Man Utd,MID,11.6,47,OK,4.05,47,10.0,12.01,1.16,OK,10.0,1.0,47.0
+Mbeumo,Man Utd,MID,7.8,47,OK,6.03,47,2.0,2.4,0.23,OK,2.0,1.0,47.0
+Cunha,Man Utd,MID,7.8,46,OK,5.9,46,5.0,6.01,0.58,OK,5.0,1.0,46.0
+McGinn,Aston Villa,MID,5.5,45,OK,8.18,45,10.0,12.01,1.15,OK,10.0,1.0,45.0
+Okafor,Leeds,MID,5.8,43,OK,7.41,43,0.0,0.0,1.0,N/A,0.0,1.0,43.0
+Neto,Chelsea,MID,6.6,42,OK,6.36,42,1.0,1.2,0.11,OK,1.0,1.0,42.0
+Manzambi,Aston Villa,MID,6.2,41,OK,6.61,41,2.0,2.4,0.23,OK,2.0,1.0,41.0
+Iwobi,Fulham,MID,5.4,41,OK,7.59,41,2.0,2.44,0.23,OK,2.0,1.0,41.0
+Bobb,Fulham,MID,5.5,41,OK,7.45,41,3.0,3.65,0.35,OK,3.0,1.0,41.0
+King,Fulham,MID,5.4,41,OK,7.59,41,3.0,3.65,0.35,OK,3.0,1.0,41.0
+Gibbs-White,Nott'm Forest,MID,7.8,41,OK,5.26,41,5.0,5.71,0.58,OK,5.0,1.0,41.0
+Kluivert,Bournemouth,MID,5.9,40,OK,6.78,40,3.0,3.6,0.32,OK,3.0,1.0,40.0
+Yeremy,Crystal Palace,MID,5.5,40,OK,7.27,40,1.0,1.08,0.11,OK,1.0,1.0,40.0
+Enciso,Ipswich Town,MID,5.5,40,OK,7.27,40,1.0,1.13,0.11,OK,1.0,1.0,40.0
+Gakpo,Liverpool,MID,7.1,40,OK,5.63,40,3.0,3.57,0.34,OK,3.0,1.0,40.0
+Ndiaye,Man City,MID,5.7,39,OK,6.84,39,2.0,2.31,0.22,OK,2.0,1.0,39.0
+Anderson,Man City,MID,6.2,39,OK,6.29,39,2.0,2.31,0.22,OK,2.0,1.0,39.0
+Kamada,Crystal Palace,MID,5.0,38,OK,7.6,38,2.0,2.16,0.22,OK,2.0,1.0,38.0
+Ampadu,Leeds,MID,5.3,38,OK,7.17,38,3.0,3.39,0.33,OK,3.0,1.0,38.0
+Szoboszlai,Liverpool,MID,6.7,38,OK,5.67,38,0.0,0.0,1.0,N/A,0.0,1.0,38.0
+Saka,Arsenal,MID,9.4,37,OK,3.94,37,0.0,0.0,0.0,OK,0.0,1.0,37.0
+Kamara,Aston Villa,MID,5.0,37,OK,7.4,37,4.0,4.8,0.46,OK,4.0,1.0,37.0
+Anthony,Brentford,MID,5.9,37,OK,6.27,37,0.0,0.0,0.0,OK,0.0,1.0,37.0
+Semenyo,Man City,MID,8.1,37,OK,4.57,37,0.0,0.0,0.0,OK,0.0,1.0,37.0
+Tielemans,Man Utd,MID,5.6,35,OK,6.25,35,0.0,0.0,1.0,N/A,0.0,1.0,35.0
+Willock,Newcastle,MID,5.0,35,OK,7.0,35,1.0,1.4,0.12,OK,1.0,1.0,35.0
+Stach,Leeds,MID,6.0,34,OK,5.67,34,0.0,0.0,0.0,OK,0.0,1.0,34.0
+Mainoo,Man Utd,MID,5.5,34,OK,6.18,34,4.0,4.8,0.46,OK,4.0,1.0,34.0
+Tonali,Spurs,MID,5.3,34,OK,6.42,34,1.0,1.09,0.11,OK,1.0,1.0,34.0
+Rayan,Bournemouth,MID,6.3,33,OK,5.24,33,2.0,2.4,0.21,OK,2.0,1.0,33.0
+M.Sangaré,Brentford,MID,5.3,33,OK,6.23,33,1.0,1.2,0.11,OK,1.0,1.0,33.0
+Munoz,Liverpool,MID,6.5,33,OK,5.08,33,0.0,0.0,1.0,N/A,0.0,1.0,33.0
+Xhaka,Sunderland,MID,5.3,33,OK,6.23,33,1.0,1.14,0.11,OK,1.0,1.0,33.0
+Schlager,Nott'm Forest,MID,4.9,32,OK,6.53,32,0.0,0.0,1.0,N/A,0.0,1.0,32.0
+Alysson,Aston Villa,MID,4.9,31,OK,6.33,31,0.0,0.0,1.0,N/A,0.0,1.0,31.0
+George,Everton,MID,5.5,31,OK,5.64,31,2.0,2.31,0.22,OK,2.0,1.0,31.0
+McAtee,Nott'm Forest,MID,5.5,31,OK,5.64,31,0.0,0.0,1.0,N/A,0.0,1.0,31.0
+Madueke,Arsenal,MID,6.2,30,OK,4.84,30,0.0,0.0,1.0,N/A,0.0,1.0,30.0
+Bruno G.,Arsenal,MID,6.7,30,OK,4.48,30,3.0,3.43,0.33,OK,3.0,1.0,30.0
+Buendía,Aston Villa,MID,5.8,30,OK,5.17,30,0.0,0.0,0.0,OK,0.0,1.0,30.0
+Scott,Bournemouth,MID,5.9,30,OK,5.08,30,0.0,0.0,0.0,OK,0.0,1.0,30.0
+Wharton,Crystal Palace,MID,5.3,30,OK,5.66,30,2.0,2.16,0.22,OK,2.0,1.0,30.0
+Haaland,Man City,FWD,15.7,72,OK,4.59,72,2.0,2.31,0.22,OK,2.0,1.1,79.2
+Evanilson,Bournemouth,FWD,6.6,67,OK,10.15,67,9.0,10.81,0.95,OK,9.0,1.0,67.0
+Isak,Liverpool,FWD,9.4,66,OK,7.02,66,8.0,9.52,0.9,OK,8.0,1.0,66.0
+Barry,Everton,FWD,5.7,57,OK,10.0,57,16.0,18.48,1.72,OK,16.0,1.0,57.0
+N.Jackson,Aston Villa,FWD,7.3,56,OK,7.67,56,11.0,13.21,1.26,OK,11.0,1.0,56.0
+McBurnie,Hull City,FWD,5.5,51,OK,9.27,51,2.0,2.4,0.24,OK,2.0,1.0,51.0
+Kostoulas,Brighton,FWD,5.7,48,OK,8.42,48,2.0,2.26,0.23,OK,2.0,1.0,48.0
+Calvert-Lewin,Leeds,FWD,6.0,48,OK,8.0,48,2.0,2.26,0.22,OK,2.0,1.0,48.0
+João Pedro,Chelsea,FWD,7.6,47,OK,6.18,47,0.0,0.0,0.0,OK,0.0,1.0,47.0
+Havertz,Arsenal,FWD,7.4,40,OK,5.41,40,2.0,2.29,0.22,OK,2.0,1.0,40.0
+Emersonn,Ipswich Town,FWD,5.4,35,OK,6.48,35,1.0,1.13,0.11,OK,1.0,1.0,35.0
+Strand Larsen,Crystal Palace,FWD,5.9,33,OK,5.59,33,2.0,2.16,0.22,OK,2.0,1.0,33.0
+Brobbey,Sunderland,FWD,5.6,32,OK,5.71,32,4.0,4.57,0.44,OK,4.0,1.0,32.0
+Delap,Nott'm Forest,FWD,5.3,31,OK,5.85,31,13.0,14.86,1.51,OK,13.0,1.0,31.0
+Thiago,Brentford,FWD,7.7,30,OK,3.9,30,0.0,0.0,0.0,OK,0.0,1.0,30.0
+Solanke,Spurs,FWD,5.8,29,OK,5.0,29,1.0,1.09,0.11,OK,1.0,1.0,29.0
+Thomas-Asante,Coventry City,FWD,5.0,27,OK,5.4,27,1.0,1.16,0.11,OK,1.0,1.0,27.0
+Gonzalo,Fulham,FWD,5.8,25,OK,4.31,25,2.0,2.44,0.23,OK,2.0,1.0,25.0
+Marmoush,Spurs,FWD,7.0,25,OK,3.57,25,2.0,2.19,0.22,OK,2.0,1.0,25.0
+Wissa,Newcastle,FWD,5.9,23,OK,3.9,23,2.0,2.8,0.24,OK,2.0,1.0,23.0
+Osula,Newcastle,FWD,5.8,23,OK,3.97,23,2.0,2.8,0.24,OK,2.0,1.0,23.0
+Awoniyi,Coventry City,FWD,5.4,21,OK,3.89,21,2.0,2.31,0.23,OK,2.0,1.0,21.0
+Muniz,Fulham,FWD,5.3,21,OK,3.96,21,7.0,8.53,0.81,OK,7.0,1.0,21.0
+Isidor,Sunderland,FWD,5.4,21,OK,3.89,21,1.0,1.14,0.11,OK,1.0,1.0,21.0
+Cherif,Coventry City,FWD,5.0,19,OK,3.8,19,1.0,1.16,0.11,OK,1.0,1.0,19.0
+Nketiah,Crystal Palace,FWD,5.4,18,OK,3.33,18,5.0,5.39,0.55,OK,5.0,1.0,18.0
+Georginio,Brighton,FWD,5.2,16,OK,3.08,16,1.0,1.13,0.11,OK,1.0,1.0,16.0
+Flemming,Ipswich Town,FWD,5.5,16,OK,2.91,16,0.0,0.0,0.0,OK,0.0,1.0,16.0
+Nmecha,Leeds,FWD,5.2,13,OK,2.5,13,2.0,2.26,0.22,OK,2.0,1.0,13.0
+Igor Jesus,Nott'm Forest,FWD,5.6,13,OK,2.32,13,0.0,0.0,0.0,OK,0.0,1.0,13.0
+Akpom,Ipswich Town,FWD,5.0,12,OK,2.4,12,1.0,1.13,0.11,OK,1.0,1.0,12.0
+Gyökeres,Arsenal,FWD,7.0,11,OK,1.57,11,1.0,1.14,0.11,OK,1.0,1.0,11.0
+Welbeck,Chelsea,FWD,5.8,10,OK,1.72,10,1.0,1.2,0.11,OK,1.0,1.0,10.0
+Simms,Coventry City,FWD,4.8,10,OK,2.08,10,0.0,0.0,0.0,OK,0.0,1.0,10.0
+Zirkzee,Man Utd,FWD,5.3,10,OK,1.89,10,5.0,6.01,0.58,OK,5.0,1.0,10.0
+Emegha,Chelsea,FWD,4.9,9,OK,1.84,9,1.0,1.2,0.11,OK,1.0,1.0,9.0
+Wood,Nott'm Forest,FWD,5.6,9,OK,1.61,9,0.0,0.0,0.0,OK,0.0,1.0,9.0
+Wilson,Brentford,FWD,5.3,8,OK,1.51,8,1.0,1.2,0.11,OK,1.0,1.0,8.0
+Šeško,Man Utd,FWD,6.9,8,OK,1.16,8,0.0,0.0,0.0,OK,0.0,1.0,8.0
+Fernandez-Pardo,Newcastle,FWD,5.8,8,OK,1.38,8,1.0,1.4,0.12,OK,1.0,1.0,8.0
+Rodríguez,Bournemouth,FWD,6.0,6,OK,1.0,6,1.0,1.2,0.11,OK,1.0,1.0,6.0
+Vaz,Hull City,FWD,5.0,5,OK,1.0,5,0.0,0.0,0.0,OK,0.0,1.0,5.0
+Abraham,Aston Villa,FWD,5.5,4,OK,0.73,4,0.0,0.0,0.0,OK,0.0,1.0,4.0
+Kalimuendo,Nott'm Forest,FWD,5.4,4,OK,0.74,4,0.0,0.0,0.0,OK,0.0,1.0,4.0
+Jebbison,Bournemouth,FWD,5.0,3,OK,0.6,3,0.0,0.0,0.0,OK,0.0,1.0,3.0
+Mateta,Crystal Palace,FWD,6.3,3,OK,0.48,3,0.0,0.0,0.0,OK,0.0,1.0,3.0
+Madjo,Aston Villa,FWD,5.3,2,OK,0.38,2,1.0,1.2,0.11,OK,1.0,1.0,2.0
+Walle Egeli,Ipswich Town,FWD,4.4,2,OK,0.45,2,0.0,0.0,0.0,OK,0.0,1.0,2.0
+David,Brighton,FWD,5.9,1,OK,0.17,1,0.0,0.0,0.0,OK,0.0,1.0,1.0
+J.Angulo,Sunderland,FWD,4.5,1,OK,0.22,1,0.0,0.0,0.0,OK,0.0,1.0,1.0
+Furo,Brentford,FWD,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Tzimas,Brighton,FWD,5.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Ferguson,Brighton,FWD,4.9,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Mheuka,Chelsea,FWD,4.5,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Wright,Coventry City,FWD,5.3,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Kusi-Asare,Fulham,FWD,4.3,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Ansah,Hull City,FWD,4.9,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Mateo Joseph,Leeds,FWD,4.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Ekitiké,Liverpool,FWD,7.4,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0
+Danns,Liverpool,FWD,4.5,0,OK,0.0,0,0.0,0.0,0.0,OK,0.0,1.0,0.0

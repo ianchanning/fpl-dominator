@@ -8,19 +8,19 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Tzolakis | GKP | Hull City | 4.6 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Ajayi | DEF | Hull City | 4.1 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
-| Tarkowski | DEF | Everton | 6.0 | . | [X]* | [X]* | [X]* | [X]* | 80% | HORIZON-DEPENDENT |
-| Calafiori | DEF | Arsenal | 5.7 | [X]* | [X]* | [X]* | . | . | 60% | PURE PUNT |
-| De Cuyper | DEF | Brighton | 4.7 | [X]* | [X]* | . | . | . | 40% | PURE PUNT |
+| Tarkowski | DEF | Everton | 6.0 | . | [X]* | [X]* | [X]* | [X]* | 80% | HORIZON |
+| Calafiori | DEF | Arsenal | 5.7 | [X]* | [X]* | [X]* | . | . | 60% | PUNT |
+| De Cuyper | DEF | Brighton | 4.7 | [X]* | [X]* | . | . | . | 40% | PUNT |
 | Hall | DEF | Newcastle | 5.1 | . | . | . | [X]* | . | 20% | FRINGE |
-| Mendy | DEF | Hull City | 4.0 | [b] | [b] | [b] | [b] | [X]* | 20% | HORIZON-DEPENDENT |
+| Mendy | DEF | Hull City | 4.0 | [b] | [b] | [b] | [b] | [X]* | 20% | HORIZON |
 | Thomas | DEF | Coventry City | 4.0 | [b] | . | [b] | [b] | [b] | 0% | UNSELECTED |
 | Davis | DEF | Ipswich Town | 4.0 | . | . | . | . | [b] | 0% | UNSELECTED |
 | B.Fernandes | MID | Man Utd | 12.0 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Saka | MID | Arsenal | 9.5 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Gakpo | MID | Liverpool | 7.2 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Janelt | MID | Brentford | 5.0 | [X]* | . | [X]* | [X]* | [X]* | 80% | FRINGE |
-| Ødegaard | MID | Arsenal | 6.6 | [X]* | . | . | [X]* | . | 40% | PURE PUNT |
-| Mbeumo | MID | Man Utd | 7.9 | . | . | . | . | [X]* | 20% | HORIZON-DEPENDENT |
+| Ødegaard | MID | Arsenal | 6.6 | [X]* | . | . | [X]* | . | 40% | PUNT |
+| Mbeumo | MID | Man Utd | 7.9 | . | . | . | . | [X]* | 20% | HORIZON |
 | Stach | MID | Leeds | 6.0 | . | [X]* | . | . | . | 20% | FRINGE |
 | Lewis-Potter | MID | Brentford | 5.5 | . | . | [X]* | . | . | 20% | FRINGE |
 | Yalcouyé | MID | Brighton | 4.5 | . | [b] | . | . | . | 0% | UNSELECTED |

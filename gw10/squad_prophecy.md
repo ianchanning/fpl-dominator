@@ -13,29 +13,29 @@
 
 --- STARTING XI (Final Score Maximized) ---
   Surname        Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
-     Raya     Arsenal      GKP    6.2     0.078790                1080.809524
-De Cuyper    Brighton      DEF    5.4     0.106563                1047.571429
- Vuskovic    Brighton      DEF    5.2     0.085476                1047.571429
-  Gabriel     Arsenal      DEF    8.0     0.085367                1080.809524
-Van Hecke       Spurs      DEF    5.0     0.082756                1062.095238
-    Konsa     Arsenal      DEF    4.8     0.081541                1080.809524
-     Groß    Brighton      MID    6.2     0.096529                1073.904762
- Belloumi   Hull City      MID    5.3     0.073057                1025.428571
-Tavernier Bournemouth      MID    6.6     0.072048                1228.142857
-  Haaland    Man City      FWD   15.8     0.107214                1072.000000
-     Isak   Liverpool      FWD    9.2     0.073236                1083.571429
+     Raya     Arsenal      GKP    6.2    85.227674                1174.248408
+  Gabriel     Arsenal      DEF    8.0    99.309724                1174.248408
+De Cuyper    Brighton      DEF    5.4    97.206534                1221.592357
+    Konsa     Arsenal      DEF    4.8    90.165112                1174.248408
+Van Hecke       Spurs      DEF    5.0    88.285717                1177.331210
+ Vuskovic    Brighton      DEF    5.2    83.396062                1221.592357
+Tavernier Bournemouth      MID    6.6   103.242068                1068.770701
+     Groß    Brighton      MID    6.2    86.684456                1179.535032
+  Haaland    Man City      FWD   15.8   117.586621                1178.375796
+Evanilson Bournemouth      FWD    6.4    94.867240                1068.770701
+     Isak   Liverpool      FWD    9.2    86.100294                1160.700637
 
 --- BENCH (Potency & Cost Optimized) ---
-  Surname          Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
- Dubravka         Spurs      GKP    4.0     0.000000                1062.095238
-   Rudoni Coventry City      MID    4.9     0.063153                1070.380952
-Henderson       Chelsea      MID    4.9     0.041001                1114.761905
-     Furo     Brentford      FWD    4.4     0.000000                1050.190476
+Surname           Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
+ Kinsky          Spurs      GKP    4.4    61.789004                1177.331210
+ Rudoni  Coventry City      MID    4.9    60.749685                1183.668790
+ Janelt      Brentford      MID    5.0    47.314677                1183.694268
+ Kamada Crystal Palace      MID    5.0    46.738955                1167.458599
 
 -------------------------------------------
-Total Squad Cost:          £95.9m
-Projected Starting Score:    0.94
-Money in the Bank:         £4.1m
+Total Squad Cost:          £98.1m
+Projected Starting Score:    1032.07
+Money in the Bank:         £1.9m
 -------------------------------------------
 
 ```

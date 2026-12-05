@@ -9,21 +9,21 @@
 | Tzolakis | GKP | Hull City | 4.6 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Tarkowski | DEF | Everton | 6.1 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Bogle | DEF | Leeds | 4.6 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
-| De Cuyper | DEF | Brighton | 4.9 | [X]* | [X]* | [X]* | [X]* | . | 80% | PURE PUNT |
-| Vuskovic | DEF | Brighton | 5.0 | [X]* | [X]* | [X]* | . | . | 60% | PURE PUNT |
+| De Cuyper | DEF | Brighton | 4.9 | [X]* | [X]* | [X]* | [X]* | . | 80% | PUNT |
+| Vuskovic | DEF | Brighton | 5.0 | [X]* | [X]* | [X]* | . | . | 60% | PUNT |
 | Gvardiol | DEF | Man City | 5.7 | . | . | . | [X]* | . | 20% | FRINGE |
-| Hall | DEF | Newcastle | 5.2 | . | . | . | . | [X]* | 20% | HORIZON-DEPENDENT |
+| Hall | DEF | Newcastle | 5.2 | . | . | . | . | [X]* | 20% | HORIZON |
 | Davis | DEF | Ipswich Town | 4.0 | . | . | . | . | [b] | 0% | UNSELECTED |
 | B.Fernandes | MID | Man Utd | 12.0 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Groß | MID | Brighton | 5.8 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Schade | MID | Brentford | 6.1 | [X]* | . | [X]* | [X]* | [X]* | 80% | FRINGE |
-| Saka | MID | Arsenal | 9.5 | . | . | [X]* | [X]* | [X]* | 60% | HORIZON-DEPENDENT |
+| Saka | MID | Arsenal | 9.5 | . | . | [X]* | [X]* | [X]* | 60% | HORIZON |
 | Tavernier | MID | Bournemouth | 6.1 | [X]* | [X]* | . | . | [X]* | 60% | FRINGE |
-| Scott | MID | Bournemouth | 6.1 | [X]* | [X]* | . | . | . | 40% | PURE PUNT |
+| Scott | MID | Bournemouth | 6.1 | [X]* | [X]* | . | . | . | 40% | PUNT |
 | Belloumi | MID | Hull City | 5.1 | . | [X]* | [X]* | . | . | 40% | FRINGE |
 | Yalcouyé | MID | Brighton | 4.5 | . | . | . | [b] | . | 0% | UNSELECTED |
 | Haaland | FWD | Man City | 15.6 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
-| João Pedro | FWD | Chelsea | 7.8 | . | . | . | [X]* | [X]* | 40% | HORIZON-DEPENDENT |
+| João Pedro | FWD | Chelsea | 7.8 | . | . | . | [X]* | [X]* | 40% | HORIZON |
 | Walle Egeli | FWD | Ipswich Town | 4.5 | [b] | [b] | [b] | . | . | 0% | UNSELECTED |
 
 *Legend:* `[X]` = Unanimous Starter | `[X]*` = Starting Alteration | `[b]` = Bench | `.` = Unselected

@@ -12,30 +12,30 @@
 ==================== PYOMO SQUAD FORGED (V3 - TRINITY) ====================
 
 --- STARTING XI (Final Score Maximized) ---
-  Surname        Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
- Tzolakis   Hull City      GKP    4.7    79.631520                1030.428571
-     Hill Bournemouth      DEF    5.8    97.884166                1065.904762
-De Cuyper    Brighton      DEF    5.6    94.231996                1046.952381
-Van Hecke       Spurs      DEF    5.3    94.175879                1090.857143
-    Wirtz   Liverpool      MID    7.8   119.777159                1145.666667
-Tavernier Bournemouth      MID    6.9   117.403885                1104.333333
-  O.Dango   Brentford      MID    6.2   106.939248                1037.238095
-   Barnes   Newcastle      MID    6.2   105.682750                1108.761905
-  Haaland    Man City      FWD   15.7   126.283301                1086.476190
- McBurnie   Hull City      FWD    5.6   114.071562                1073.190476
-Evanilson Bournemouth      FWD    6.7   102.150833                1104.333333
+    Surname        Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
+ Verbruggen    Brighton      GKP    4.8    90.153318                1176.645161
+  De Cuyper    Brighton      DEF    5.6   107.626042                1176.645161
+       Hill Bournemouth      DEF    5.8    99.140459                1179.935484
+Muharemović       Leeds      DEF    5.3    92.874518                1168.096774
+      Wirtz   Liverpool      MID    7.8   117.044534                1155.419355
+  Tavernier Bournemouth      MID    6.9   116.534343                1186.967742
+     Barnes   Newcastle      MID    6.2   110.157369                1123.677419
+       Groß    Brighton      MID    6.4   108.377482                1180.161290
+    Haaland    Man City      FWD   15.7   134.701007                1176.967742
+   McBurnie   Hull City      FWD    5.6   111.956740                1184.548387
+  Evanilson Bournemouth      FWD    6.7   102.966177                1186.967742
 
 --- BENCH (Potency & Cost Optimized) ---
 Surname         Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
- Kinsky        Spurs      GKP    4.5    79.008601                1090.857143
- O'Nien   Sunderland      DEF    3.9    67.740026                1014.619048
-  Davis Ipswich Town      DEF    4.0    62.043840                1145.142857
- Slater    Hull City      MID    4.5    98.918113                1073.190476
+ Kinsky        Spurs      GKP    4.5    76.575186                1212.806452
+  Davis Ipswich Town      DEF    4.0    53.678597                1208.935484
+ O'Shea Ipswich Town      DEF    3.9    48.168926                1208.935484
+ Slater    Hull City      MID    4.5    52.146934                1184.548387
 
 -------------------------------------------
-Total Squad Cost:          £93.4m
-Projected Starting Score:    1158.23
-Money in the Bank:         £6.6m
+Total Squad Cost:          £93.7m
+Projected Starting Score:    1191.53
+Money in the Bank:         £6.3m
 -------------------------------------------
 
 ```

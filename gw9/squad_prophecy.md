@@ -13,29 +13,29 @@
 
 --- STARTING XI (Final Score Maximized) ---
   Surname        Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
-     Raya     Arsenal      GKP    6.2     0.071944                1080.809524
-De Cuyper    Brighton      DEF    5.4     0.101752                1047.571429
- Vuskovic    Brighton      DEF    5.2     0.088737                1047.571429
-    Bogle       Leeds      DEF    4.8     0.078136                1054.333333
-Van Hecke       Spurs      DEF    5.0     0.073734                1062.095238
-  Gabriel     Arsenal      DEF    8.0     0.069635                1080.809524
-     Groß    Brighton      MID    6.2     0.095721                1073.904762
-Tavernier Bournemouth      MID    6.6     0.070298                1228.142857
- Belloumi   Hull City      MID    5.3     0.069862                1025.428571
-  Haaland    Man City      FWD   15.8     0.106685                1072.000000
-     Isak   Liverpool      FWD    9.2     0.075044                1083.571429
+     Raya     Arsenal      GKP    6.2    68.763674                1174.248408
+De Cuyper    Brighton      DEF    5.4   102.006534                1221.592357
+ Vuskovic    Brighton      DEF    5.2    84.428062                1221.592357
+Tarkowski     Everton      DEF    6.2    74.649671                1122.751592
+Tavernier Bournemouth      MID    6.6    92.178068                1068.770701
+     Groß    Brighton      MID    6.2    90.332456                1179.535032
+   Rogers     Chelsea      MID    8.1    73.469681                1143.324841
+     Neto     Chelsea      MID    6.6    71.447291                1143.324841
+  Haaland    Man City      FWD   15.8   113.194621                1178.375796
+Evanilson Bournemouth      FWD    6.4    87.331240                1068.770701
+     Isak   Liverpool      FWD    9.2    75.980294                1160.700637
 
 --- BENCH (Potency & Cost Optimized) ---
-  Surname          Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
- Dubravka         Spurs      GKP    4.0     0.000000                1062.095238
-   Rudoni Coventry City      MID    4.9     0.054880                1070.380952
-Henderson       Chelsea      MID    4.9     0.039556                1114.761905
-     Furo     Brentford      FWD    4.4     0.000000                1050.190476
+ Surname          Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
+Dubravka         Spurs      GKP    4.0     0.000000                1177.331210
+  Thomas Coventry City      DEF    4.0    43.600281                1163.261146
+ Dasilva Coventry City      DEF    4.0    40.840755                1163.261146
+  Rudoni Coventry City      MID    4.9    45.109685                1183.668790
 
 -------------------------------------------
-Total Squad Cost:          £95.9m
-Projected Starting Score:    0.90
-Money in the Bank:         £4.1m
+Total Squad Cost:          £98.8m
+Projected Starting Score:    933.78
+Money in the Bank:         £1.2m
 -------------------------------------------
 
 ```
