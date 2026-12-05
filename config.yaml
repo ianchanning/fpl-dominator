@@ -81,3 +81,15 @@ temporal_discounting:
   - 0.15
   - 0.05
   - 0.02
+
+  # Empirical FDR rank normalization applied prior to temporal weighting (higher = harder).
+  # Eliminates positional scale bias (FDR_A vs FDR_D), skewness, and 1201 plateau clumping.
+  # Supported modes:
+  # - "gaussian_per_gw": per-GW normal-score rank N(center, scale^2) across teams (recommended)
+  # - "gaussian_window": 5-GW horizon normal-score rank N(center, scale^2)
+  # - "uniform_per_gw": per-GW linear quantile rank [center - scale, center + scale]
+  # - "uniform_window": 5-GW linear quantile rank [center - scale, center + scale]
+  # - "raw": unranked physical FFS FDR
+  fdr_ranking_mode: "gaussian_per_gw"
+  fdr_rank_center: 1200.0
+  fdr_rank_scale: 90.0
