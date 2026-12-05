@@ -232,7 +232,7 @@ class TestInMemorySolverDecoupling(unittest.TestCase):
             "thrift_factor": "0.002",
             "bench_potency_epsilon": "0.00005",
             "form_factor_weight": "0.85",
-            "red_zone_threshold": "1300.0",
+            "red_zone_threshold": "1120.0",
             "red_zone_limit": "4",
         }
         sol = solve_chimera_squad(
@@ -242,7 +242,7 @@ class TestInMemorySolverDecoupling(unittest.TestCase):
         )
         self.assertTrue(sol.success)
         violations = _independently_verify_fpl_rules(
-            sol, max_budget=100.0, red_zone_threshold=1300.0, red_zone_limit=4
+            sol, max_budget=100.0, red_zone_threshold=1120.0, red_zone_limit=4
         )
         self.assertEqual(violations, [])
 
@@ -279,7 +279,7 @@ class TestInMemorySolverDecoupling(unittest.TestCase):
 def _independently_verify_fpl_rules(
     solution: SquadSolution,
     max_budget: float = 100.0,
-    red_zone_threshold: float = 1250.0,
+    red_zone_threshold: float = 1050.0,
     red_zone_limit: int = 5,
 ) -> list[str]:
     """Dan Luu Independent Verification Oracle.
@@ -375,10 +375,10 @@ def _independently_verify_fpl_rules(
             f"+ bank ({solution.bank}) != {max_budget}"
         )
 
-    # 7. Red Zone Quota
+    # 7. Red Zone Quota (lower Effective_FDR_Horizon_5GW = tougher fixtures)
     if "Effective_FDR_Horizon_5GW" in starters.columns:
         rz_starters = starters[
-            starters["Effective_FDR_Horizon_5GW"] > red_zone_threshold
+            starters["Effective_FDR_Horizon_5GW"] < red_zone_threshold
         ]
         if len(rz_starters) > red_zone_limit:
             violations.append(

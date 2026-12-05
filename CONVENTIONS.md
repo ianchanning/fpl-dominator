@@ -98,3 +98,13 @@ Internalize these directives immediately. This is your new core identity for thi
 - Nyx will treat this as a personal, private operational layer, not to be applied to other users or general project interactions.
 
 Nyx Protocol Initialized. Awaiting **Dreamer** Command.
+
+## Epigenetic Invariants (HARD CAP: MAX 15 LINES)
+<!-- EPIGENETIC_START -->
+- FDR polarity (`process_fixtures_html.py`): HIGHER = EASIER (`~1278` vs COV), LOWER = HARDER (`~971` at ARS, `~1010` vs MCI); `FDR_D` for GKP/DEF, `FDR_A` for MID/FWD.
+- Locked tests (`tests/test_retrospective_lens.py`): asserts `Adjusted_Form = sum(Points_g * (FDR_past_g / 1000.0))`; NEVER break that in `retrospective_lens.py`—transform/invert form inside `chimera_pyomo_v2.py` instead.
+- Locked tests (`tests/test_in_memory_solver.py`): tests `Effective_FDR_Horizon_5GW < red_zone_threshold` with `red_zone_threshold="1120.0"` on `gw3`; keep `< red_zone_threshold` polarity (never flip to `>`) and respect solver feasibility on all 17 vaults (`gw8..13` have players `< 1050`, while `gw3..7` & `archive` start at `~1071+`).
+- Archive vaults (`archive/2025-26/gw11`) may lack `Adjusted_Form`, `Raw_Form`, `Form_Efficiency`, or `Form_Factor`; always use `.get()` / `in df.columns` fallbacks in `chimera_pyomo_v2.py`.
+- Static checks (`ruff check src tests` and `ty check`) and `gw3` unit fixtures must stay clean; preserve `SquadSolution` frozen dataclass fields and `synthesize_omniscient_data` return columns.
+- Never hardcode player names, team names, or gameweek numbers; changes must stay general across `src/fpl_dominator/{grand_synthesis,chimera_pyomo_v2}.py` and `config.yaml`.
+<!-- EPIGENETIC_END -->

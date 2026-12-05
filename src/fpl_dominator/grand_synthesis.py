@@ -12,6 +12,7 @@ TEAM_NAME_TO_TLA = {
     "Bournemouth": "BOU",
     "Brentford": "BRE",
     "Brighton": "BHA",
+    "Burnley": "BUR",
     "Chelsea": "CHE",
     "Coventry City": "COV",
     "Crystal Palace": "CRY",
@@ -27,6 +28,8 @@ TEAM_NAME_TO_TLA = {
     "Nott'm Forest": "NFO",
     "Spurs": "TOT",
     "Sunderland": "SUN",
+    "West Ham": "WHU",
+    "Wolves": "WOL",
 }
 
 

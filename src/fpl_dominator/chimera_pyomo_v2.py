@@ -115,7 +115,7 @@ class SquadSolution:
 
     @property
     def red_zone_starters(self) -> List[str]:
-        """Returns starters facing high-difficulty fixtures (FDR > 1250)."""
+        """Returns starters facing high-difficulty fixtures (FDR < 1050)."""
         if (
             not self.success
             or self.starters.empty
@@ -123,7 +123,7 @@ class SquadSolution:
             or "Surname" not in self.starters.columns
         ):
             return []
-        rz = self.starters[self.starters["Effective_FDR_Horizon_5GW"] > 1250.0]
+        rz = self.starters[self.starters["Effective_FDR_Horizon_5GW"] < 1050.0]
         return [str(s) for s in rz["Surname"].tolist()]
 
 
@@ -240,7 +240,7 @@ def solve_chimera_squad(
     thrift_factor = _get_float(solver_config, "thrift_factor", 0.001)
     bench_potency_epsilon = _get_float(solver_config, "bench_potency_epsilon", 0.00001)
     form_factor_weight = _get_float(solver_config, "form_factor_weight", 0.7)
-    red_zone_threshold = _get_float(solver_config, "red_zone_threshold", 1250.0)
+    red_zone_threshold = _get_float(solver_config, "red_zone_threshold", 1050.0)
     red_zone_limit = _get_int(solver_config, "red_zone_limit", 5)
     raw_spp = solver_config.get("spp_scores")
     spp_scores: Dict[str, Dict[str, float]] = (
@@ -380,10 +380,10 @@ def solve_chimera_squad(
 
     model.bridge = pyo.Constraint(model.players, rule=bridge_rule)
 
-    # Red Zone Constraint
+    # Red Zone Constraint (lower Effective_FDR_Horizon_5GW = harder fixtures)
     def red_zone_rule(m):
         red_zone_players = [
-            i for i in m.players if fdr_values.get(i, 0) > red_zone_threshold
+            i for i in m.players if fdr_values.get(i, 0) < red_zone_threshold
         ]
         if not red_zone_players:
             return pyo.Constraint.Feasible

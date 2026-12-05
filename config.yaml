@@ -44,11 +44,11 @@ pyomo_solver:
   # - "raw": uses unadjusted raw form.
   form_model: "retrospective"
 
-  # Fixture Difficulty Rating (FDR) threshold above which a player's upcoming run is
+  # Fixture Difficulty Rating (FDR) threshold below which a player's upcoming run is
   # considered "in the red zone" (tough fixtures).
-  red_zone_threshold: 1150
+  red_zone_threshold: 1050
 
-  # Maximum number of starting XI players allowed with FDR > red_zone_threshold.
+  # Maximum number of starting XI players allowed with FDR < red_zone_threshold.
   # Lower = stricter fixture-risk cap; higher = allows more starters with tough fixtures.
   red_zone_limit: 3
 
