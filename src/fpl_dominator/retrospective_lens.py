@@ -139,8 +139,10 @@ def extract_historical_player_points(
             elif player_key in prev_snap:
                 delta = max(0.0, curr_tp - prev_snap[player_key])
             else:
-                # New transfer not in previous snapshot; use full current TP
-                delta = curr_tp
+                # Missing from previous snapshot (e.g. pagination expansion or new addition);
+                # normalize cumulative TP across prior games played instead of dumping
+                # an entire season total into one gameweek (at gw=2, max(1, gw-1) == 1).
+                delta = round(curr_tp / max(1, gw - 1), 2)
 
             delta_map[player_key][gw] = delta
 

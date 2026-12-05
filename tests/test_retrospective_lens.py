@@ -459,6 +459,52 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
             finally:
                 os.chdir(orig_cwd)
 
+    def test_late_snapshot_appearance_normalizes_cumulative_tp(self):
+        """Regression: player missing in gw12 due to pagination must not dump season TP into gw13."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            orig_cwd = os.getcwd()
+            os.chdir(tmpdir)
+            try:
+                os.makedirs("gw12", exist_ok=True)
+                os.makedirs("gw13", exist_ok=True)
+                pd.DataFrame(
+                    [
+                        {
+                            "Surname": "Haaland",
+                            "Team": "Man City",
+                            "Position": "FWD",
+                            "TP": 72.0,
+                        }
+                    ]
+                ).to_csv("gw12/fpl_master_database_enriched.csv", index=False)
+                pd.DataFrame(
+                    [
+                        {
+                            "Surname": "Haaland",
+                            "Team": "Man City",
+                            "Position": "FWD",
+                            "TP": 81.0,
+                        },
+                        {
+                            "Surname": "O.Dango",
+                            "Team": "Brentford",
+                            "Position": "MID",
+                            "TP": 43.0,
+                        },
+                    ]
+                ).to_csv("gw13/fpl_master_database_enriched.csv", index=False)
+
+                points_map = extract_historical_player_points(
+                    current_gw=14, lookback_weeks=2
+                )
+                self.assertEqual(points_map[("Haaland", "Man City")][13], 9.0)
+                # 43.0 cumulative across 12 games -> ~3.58 pts/GW, NOT 43.0 in GW13
+                self.assertAlmostEqual(
+                    points_map[("O.Dango", "Brentford")][13], 3.58, places=2
+                )
+            finally:
+                os.chdir(orig_cwd)
+
     def test_fixtures_fallback_cascades(self):
         """Check fixture fallback cascade when gw{g}/fixtures.csv is absent.
 
