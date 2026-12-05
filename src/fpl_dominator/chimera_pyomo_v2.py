@@ -7,6 +7,8 @@ import pandas as pd
 import pyomo.environ as pyo
 import yaml
 
+from fpl_dominator.grand_synthesis import compute_positional_fdr_multiplier
+
 TEAM_SHORT_TO_FULL = {
     "Arsenal": "Arsenal",
     "Aston Villa": "Aston Villa",
@@ -271,9 +273,33 @@ def solve_chimera_squad(
     else:
         form_metric = df["Form_Factor"]
 
-    # Compute Final_Score (Effective_FDR_Horizon_5GW is 1000-centered opponent ease)
-    df["Final_Score"] = (df["PP"] + df["SPP"] + (form_metric * form_factor_weight)) * (
-        df["Effective_FDR_Horizon_5GW"] / 1000.0
+    # Immediate-GW soft penalty/floor when upcoming ease drops below 1040.0
+    next_fdr = (
+        df["FDR_Next_GW"]
+        if "FDR_Next_GW" in df.columns
+        else df["Effective_FDR_Horizon_5GW"]
+    )
+    next_gw_penalty = (1.0 - (1040.0 - next_fdr.clip(upper=1040.0)) / 200.0).clip(
+        lower=0.65
+    )
+
+    # Compute Final_Score with asymmetric positional FDR elasticity
+    fdr_parity = _get_float(solver_config, "fdr_parity", 1150.0)
+    fdr_def_exp = _get_float(solver_config, "fdr_def_exponent", 2.30)
+    fdr_att_exp = _get_float(solver_config, "fdr_att_exponent", 0.40)
+    fdr_multiplier = compute_positional_fdr_multiplier(
+        df,
+        parity=fdr_parity,
+        def_exponent=fdr_def_exp,
+        att_exponent=fdr_att_exp,
+    )
+    # Decouple forward-looking PP (full FDR + next-GW scaling) from structural SPP
+    # (mild sqrt FDR scaling) and past-looking form_metric (unmultiplied).
+    spp_fdr_scale = fdr_multiplier**0.5
+    df["Final_Score"] = (
+        (df["PP"] * fdr_multiplier * next_gw_penalty)
+        + (df["SPP"] * spp_fdr_scale)
+        + (form_metric * form_factor_weight)
     )
 
     # --- 1. Pyomo Model Construction ---

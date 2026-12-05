@@ -102,9 +102,12 @@ Nyx Protocol Initialized. Awaiting **Dreamer** Command.
 ## Epigenetic Invariants (HARD CAP: MAX 15 LINES)
 <!-- EPIGENETIC_START -->
 - FDR polarity (`process_fixtures_html.py`): HIGHER = EASIER (`~1278` vs COV), LOWER = HARDER (`~971` at ARS, `~1010` vs MCI); `FDR_D` for GKP/DEF, `FDR_A` for MID/FWD.
-- Locked tests (`tests/test_retrospective_lens.py`): asserts `Adjusted_Form = sum(Points_g * (FDR_past_g / 1000.0))`; NEVER break that in `retrospective_lens.py`—transform/invert form inside `chimera_pyomo_v2.py` instead.
-- Locked tests (`tests/test_in_memory_solver.py`): tests `Effective_FDR_Horizon_5GW < red_zone_threshold` with `red_zone_threshold="1120.0"` on `gw3`; keep `< red_zone_threshold` polarity (never flip to `>`) and respect solver feasibility on all 17 vaults (`gw8..13` have players `< 1050`, while `gw3..7` & `archive` start at `~1071+`).
-- Archive vaults (`archive/2025-26/gw11`) may lack `Adjusted_Form`, `Raw_Form`, `Form_Efficiency`, or `Form_Factor`; always use `.get()` / `in df.columns` fallbacks in `chimera_pyomo_v2.py`.
-- Static checks (`ruff check src tests` and `ty check`) and `gw3` unit fixtures must stay clean; preserve `SquadSolution` frozen dataclass fields and `synthesize_omniscient_data` return columns.
-- Never hardcode player names, team names, or gameweek numbers; changes must stay general across `src/fpl_dominator/{grand_synthesis,chimera_pyomo_v2}.py` and `config.yaml`.
+- Locked tests (`tests/test_retrospective_lens.py`): asserts `Adjusted_Form = sum(Points_g * (FDR_past_g / 1000.0))`; NEVER edit `retrospective_lens.py`—transform form inside `chimera_pyomo_v2.py`.
+- Locked tests (`tests/test_in_memory_solver.py`): asserts `Effective_FDR_Horizon_5GW < red_zone_threshold` on `gw3`; keep `< red_zone_threshold` and feasibility across all 17 vaults.
+- Archive vaults (`archive/2025-26/gw11`) may lack `Adjusted_Form`, `Raw_Form`, `Form_Efficiency`, or `Form_Factor`; guard with `in df.columns` fallbacks in `chimera_pyomo_v2.py`.
+- Import/type rules (`ruff` + `ty`): place `from fpl_dominator...` after `import yaml` with a blank line; use `_get_float(solver_config, ...)` instead of `float(solver_config.get(...))`; import `numpy as np` if used.
+- Round 1 winners (`820 -> 859`): asymmetric elasticity (`def_exponent=1.70`, `att_exponent=0.70`, `parity=1140.0`) + `fixture_weights=[1.0, 0.35, 0.15, 0.05, 0.02]` + `FDR_Next_GW < 1040` soft penalty gained `+37` curr and `+2` arch.
+- Round 2 winners (`859 -> 902`, `curr=513, arch=389`): decoupled `Final_Score = PP*fdr_mult*next_gw_penalty + SPP*sqrt(fdr_mult) + form*w`, `red_zone_limit=2`, `fdr_parity=1150.0`, `def_exponent=2.30`, `att_exponent=0.40`.
+- Traps verified: `att_exponent >= 1.25` hurts `arch`; `tanh` form clipping (`12.0`), inverting `Adjusted_Form` under decoupled `Final_Score` (`-8` to `-15`), `spp_fdr_scale=fdr_mult` (`-29`), and DEF next-GW cutoff `1070` (`-26`) all regressed.
+- Never hardcode player names, team names, or gameweek numbers; preserve `SquadSolution` fields and `synthesize_omniscient_data` return columns.
 <!-- EPIGENETIC_END -->

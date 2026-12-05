@@ -33,6 +33,29 @@ TEAM_NAME_TO_TLA = {
 }
 
 
+def compute_positional_fdr_multiplier(
+    df: pd.DataFrame,
+    parity: float = 1150.0,
+    def_exponent: float = 2.30,
+    att_exponent: float = 0.40,
+) -> pd.Series:
+    """Computes asymmetric positional FDR multiplier around parity.
+
+    GKP/DEF (FDR_D) receive a steeper nonlinear exponent reflecting binary
+    clean-sheet risk/reward, while MID/FWD (FDR_A) receive a milder exponent
+    reflecting goal/assist upside in tough fixtures.
+    """
+    if parity <= 0:
+        raise ValueError(f"FDR parity must be positive, got {parity}")
+
+    fdr = pd.to_numeric(df["Effective_FDR_Horizon_5GW"], errors="coerce").fillna(parity)
+    ratio = (fdr / parity).clip(lower=0.1)
+    exponents = np.where(
+        df["Position"].isin(["GKP", "DEF"]), def_exponent, att_exponent
+    )
+    return (parity / 1000.0) * (ratio**exponents)
+
+
 def synthesize_omniscient_data(
     players_df: pd.DataFrame,
     fixtures_df: pd.DataFrame,
@@ -82,6 +105,8 @@ def synthesize_omniscient_data(
         .agg(
             FDR_A_Horizon_5GW=("FDR_A", weighted_fdr),
             FDR_D_Horizon_5GW=("FDR_D", weighted_fdr),
+            FDR_A_Next_GW=("FDR_A", "first"),
+            FDR_D_Next_GW=("FDR_D", "first"),
         )
         .reset_index()
     )
@@ -91,16 +116,21 @@ def synthesize_omniscient_data(
     omniscient_df = pd.merge(p_df, fdr_horizon, on="Team_TLA", how="left")
 
     # 4. Positional bifurcation
+    is_defensive = omniscient_df["Position"].isin(["GKP", "DEF"])
     omniscient_df["Effective_FDR_Horizon_5GW"] = np.where(
-        omniscient_df["Position"].isin(["GKP", "DEF"]),
+        is_defensive,
         omniscient_df["FDR_D_Horizon_5GW"],
         omniscient_df["FDR_A_Horizon_5GW"],
     )
+    omniscient_df["FDR_Next_GW"] = np.where(
+        is_defensive,
+        omniscient_df["FDR_D_Next_GW"],
+        omniscient_df["FDR_A_Next_GW"],
+    )
 
-    # 5. Forge Projected Score (Effective_FDR_Horizon_5GW is 1000-centered opponent ease)
-    omniscient_df["Projected_Score"] = (
-        omniscient_df["PP"] * (omniscient_df["Effective_FDR_Horizon_5GW"] / 1000.0)
-    ).round(2)
+    # 5. Forge Projected Score with asymmetric positional FDR elasticity
+    fdr_multiplier = compute_positional_fdr_multiplier(omniscient_df)
+    omniscient_df["Projected_Score"] = (omniscient_df["PP"] * fdr_multiplier).round(2)
 
     return omniscient_df
 
