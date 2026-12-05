@@ -12,7 +12,7 @@ import pandas as pd
 import yaml
 
 from .chimera_pyomo_v2 import SquadSolution, solve_chimera_squad
-from .grand_synthesis import synthesize_omniscient_data
+from .grand_synthesis import extract_gw_number, synthesize_omniscient_data
 from .temporal_decay import (
     generate_exponential_weights,
     generate_linear_weights,
@@ -47,8 +47,8 @@ ANSI_BOLD_WHITE = "\033[1;97m"
 
 CLASSIFICATION_ANSI: Dict[str, str] = {
     "IMMORTAL": ANSI_BOLD_GREEN,
-    "HORIZON-DEPENDENT": ANSI_BOLD_CYAN,
-    "PURE PUNT": ANSI_BOLD_MAGENTA,
+    "HORIZON": ANSI_BOLD_CYAN,
+    "PUNT": ANSI_BOLD_MAGENTA,
     "FRINGE / VOLATILE": ANSI_BOLD_YELLOW,
     "UNSELECTED": ANSI_GRAY,
 }
@@ -317,8 +317,8 @@ class PlayerScenarioStats:
         bench_appearances: Number of times selected on Bench.
         total_appearances: Total times selected in squad (starter + bench).
         robustness_score: Selection frequency in Starting XI (0.0 to 1.0).
-        classification: Category ('IMMORTAL', 'HORIZON-DEPENDENT',
-            'PURE PUNT', 'FRINGE', 'ROTATIONAL').
+        classification: Category ('IMMORTAL', 'HORIZON',
+            'PUNT', 'FRINGE', 'ROTATIONAL').
         scenario_selections: Mapping of scenario name to status indicator
             ('[X]', '[b]', '.').
     """
@@ -643,16 +643,16 @@ class ScenarioRunReport:
             else f"[*] THE IMMORTALS ({len(self.immortals)} Locks): {imm_str}"
         )
         hor_line = (
-            f"{ANSI_BOLD_CYAN}[*] HORIZON-DEPENDENTS "
+            f"{ANSI_BOLD_CYAN}[*] HORIZONS "
             f"({len(self.horizon_dependents)}): {hor_str}{ANSI_RESET}"
             if color
-            else f"[*] HORIZON-DEPENDENTS ({len(self.horizon_dependents)}): {hor_str}"
+            else f"[*] HORIZONS ({len(self.horizon_dependents)}): {hor_str}"
         )
         punt_line = (
-            f"{ANSI_BOLD_MAGENTA}[*] PURE PUNTS ({len(self.pure_punts)}): "
+            f"{ANSI_BOLD_MAGENTA}[*] PUNTS ({len(self.pure_punts)}): "
             f"{punt_str}{ANSI_RESET}"
             if color
-            else f"[*] PURE PUNTS ({len(self.pure_punts)}): {punt_str}"
+            else f"[*] PUNTS ({len(self.pure_punts)}): {punt_str}"
         )
         fringe_line = (
             f"{ANSI_BOLD_YELLOW}[*] FRINGE / VOLATILE ({len(self.fringe)}): "
@@ -859,9 +859,9 @@ def classify_survival_curve(
     in_shallowest = bool(starter_scenarios & shallowest_scenarios)
 
     if in_deepest and not in_shallowest:
-        return "HORIZON-DEPENDENT", robustness
+        return "HORIZON", robustness
     if not in_deepest and in_shallowest:
-        return "PURE PUNT", robustness
+        return "PUNT", robustness
 
     return "FRINGE", robustness
 
@@ -925,12 +925,14 @@ def run_scenario_matrix(
     player_info: Dict[str, PlayerMetadata] = {}
 
     successful_scenarios: List[ScenarioDefinition] = []
+    min_gw = extract_gw_number(gameweek_dir)
 
     for sc in scenarios:
         omniscient_df = synthesize_omniscient_data(
             players_df=players_df,
             fixtures_df=fixtures_df,
             fixture_weights=sc.weights,
+            min_gw=min_gw,
         )
 
         solver_cfg = dict(base_solver_config)
@@ -1014,9 +1016,9 @@ def run_scenario_matrix(
 
         if classification == "IMMORTAL":
             immortals.append(surname)
-        elif classification == "HORIZON-DEPENDENT":
+        elif classification == "HORIZON":
             horizon_dependents.append(surname)
-        elif classification == "PURE PUNT":
+        elif classification == "PUNT":
             pure_punts.append(surname)
         elif classification in ("FRINGE", "ROTATIONAL"):
             fringe.append(surname)

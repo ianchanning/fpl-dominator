@@ -216,12 +216,12 @@ class TestScenarioForge(unittest.TestCase):
 
         # Horizon-Dependent: selected in deepest, not shallowest
         cls_hor, rob_hor = classify_survival_curve({s_deep.name, s_mid.name}, all_sc)
-        self.assertEqual(cls_hor, "HORIZON-DEPENDENT")
+        self.assertEqual(cls_hor, "HORIZON")
         self.assertAlmostEqual(rob_hor, 0.6667, places=3)
 
         # Pure Punt: selected in shallowest, not deepest
         cls_punt, rob_punt = classify_survival_curve({s_shallow.name}, all_sc)
-        self.assertEqual(cls_punt, "PURE PUNT")
+        self.assertEqual(cls_punt, "PUNT")
         self.assertAlmostEqual(rob_punt, 0.3333, places=3)
 
         # Fringe: selected in deepest and shallowest (skipping middle)
@@ -334,7 +334,7 @@ class TestScenarioForge(unittest.TestCase):
             bench_appearances=1,
             total_appearances=3,
             robustness_score=0.67,
-            classification="HORIZON-DEPENDENT",
+            classification="HORIZON",
             scenario_selections={"S1": "[X]", "S2": "[X]", "S3": "[b]"},
         )
 

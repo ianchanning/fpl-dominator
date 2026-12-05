@@ -29,9 +29,9 @@ def classify_player(
     if selections == 3:
         return "IMMORTAL", robustness
     if in_flat and in_moderate and not in_sniper:
-        return "HORIZON-DEPENDENT", robustness
+        return "HORIZON", robustness
     if not in_flat and not in_moderate and in_sniper:
-        return "PURE PUNT", robustness
+        return "PUNT", robustness
     if not in_flat and in_moderate and in_sniper:
         return "RECENCY-SURGE", robustness
     if in_flat and not in_moderate and not in_sniper:
