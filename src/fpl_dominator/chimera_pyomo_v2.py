@@ -271,10 +271,10 @@ def solve_chimera_squad(
     else:
         form_metric = df["Form_Factor"]
 
-    # Compute Final_Score
-    df["Final_Score"] = (
-        df["PP"] + df["SPP"] + (form_metric * form_factor_weight)
-    ) / df["Effective_FDR_Horizon_5GW"]
+    # Compute Final_Score (Effective_FDR_Horizon_5GW is 1000-centered opponent ease)
+    df["Final_Score"] = (df["PP"] + df["SPP"] + (form_metric * form_factor_weight)) * (
+        df["Effective_FDR_Horizon_5GW"] / 1000.0
+    )
 
     # --- 1. Pyomo Model Construction ---
     model = pyo.ConcreteModel(name="FPL_Pyomo_Chimera_V3_Trinity")

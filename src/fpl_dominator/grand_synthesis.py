@@ -94,9 +94,9 @@ def synthesize_omniscient_data(
         omniscient_df["FDR_A_Horizon_5GW"],
     )
 
-    # 5. Forge Projected Score
+    # 5. Forge Projected Score (Effective_FDR_Horizon_5GW is 1000-centered opponent ease)
     omniscient_df["Projected_Score"] = (
-        omniscient_df["PP"] / omniscient_df["Effective_FDR_Horizon_5GW"]
+        omniscient_df["PP"] * (omniscient_df["Effective_FDR_Horizon_5GW"] / 1000.0)
     ).round(2)
 
     return omniscient_df
