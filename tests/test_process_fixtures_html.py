@@ -53,3 +53,38 @@ class TestProcessFixturesHtml(unittest.TestCase):
         self.assertGreater(mci_fdr, 1250)
         self.assertLess(ips_fdr, 1100)
         self.assertGreater(mci_fdr, ips_fdr)
+
+    def test_synthesize_omniscient_filters_stale_past_gw(self) -> None:
+        import pandas as pd
+
+        from fpl_dominator.grand_synthesis import synthesize_omniscient_data
+
+        players_df = pd.DataFrame(
+            [{"Surname": "Saka", "Team": "Arsenal", "Position": "MID", "PP": 100.0}]
+        )
+        fixtures_df = pd.DataFrame(
+            [
+                {
+                    "Team": "ARS",
+                    "Gameweek": "GW13",
+                    "Opponent": "BRE",
+                    "Location": "A",
+                    "FDR": 1350,
+                    "FDR_A": 1350,
+                    "FDR_D": 1350,
+                },
+                {
+                    "Team": "ARS",
+                    "Gameweek": "GW14",
+                    "Opponent": "IPS",
+                    "Location": "H",
+                    "FDR": 1050,
+                    "FDR_A": 1050,
+                    "FDR_D": 1050,
+                },
+            ]
+        )
+        res = synthesize_omniscient_data(
+            players_df, fixtures_df, [1.0, 0.0, 0.0, 0.0, 0.0], min_gw=14
+        )
+        self.assertAlmostEqual(float(res.iloc[0]["Effective_FDR_Horizon_5GW"]), 1050.0)

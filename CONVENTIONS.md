@@ -107,7 +107,7 @@ Nyx Protocol Initialized. Awaiting **Dreamer** Command.
 - Locked tests (`tests/test_in_memory_solver.py`): asserts `Effective_FDR_Horizon_5GW > red_zone_threshold` (`1250.0`/`1300.0`); keep `>` polarity and feasibility across all 17 vaults.
 - Archive vaults (`archive/2025-26/gw11`) may lack `Adjusted_Form`, `Raw_Form`, `Form_Efficiency`, or `Form_Factor`; guard with `in df.columns` fallbacks in `chimera_pyomo_v2.py`.
 - Import/type rules (`ruff` + `ty`): place `from fpl_dominator...` after `import yaml` with a blank line; use `_get_float(solver_config, ...)` instead of `float(solver_config.get(...))`; import `numpy as np` if used.
-- Multiplier polarity (`grand_synthesis.py`): use `ratio = parity / Effective_FDR` (not `fdr / parity`) and penalize `FDR_Next_GW > cutoff` (not `< cutoff`) when higher=harder.
-- Decoupled objective: `Final_Score = PP*fdr_mult*next_gw_penalty + SPP*sqrt(fdr_mult) + form*w`, `red_zone_limit=2` (`> 1250`), steeper DEF elasticity than ATT.
+- Multiplier polarity (`grand_synthesis.py`): use `ratio = parity / Effective_FDR` (not `fdr / parity`); filter stale past fixtures (`GW_Num >= min_gw`) in synthesis & Scenario Forge.
+- Decoupled objective: `Final_Score = PP*fdr_mult + SPP*sqrt(fdr_mult) + form*w`, `red_zone_limit=2` (`> 1250`), `def_exp=1.90`, `att_exp=1.10`, `form_weight=0.80`.
 - Never hardcode player names, team names, or gameweek numbers; preserve `SquadSolution` fields and `synthesize_omniscient_data` return columns.
 <!-- EPIGENETIC_END -->

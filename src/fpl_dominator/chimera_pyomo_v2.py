@@ -273,16 +273,6 @@ def solve_chimera_squad(
     else:
         form_metric = df["Form_Factor"]
 
-    # Immediate-GW soft penalty/floor when upcoming difficulty exceeds 1250.0 (higher = harder)
-    next_fdr = (
-        df["FDR_Next_GW"]
-        if "FDR_Next_GW" in df.columns
-        else df["Effective_FDR_Horizon_5GW"]
-    )
-    next_gw_penalty = (1.0 - (next_fdr.clip(lower=1250.0) - 1250.0) / 200.0).clip(
-        lower=0.65
-    )
-
     # Compute Final_Score with asymmetric positional FDR elasticity
     fdr_parity = _get_float(solver_config, "fdr_parity", 1190.0)
     fdr_def_exp = _get_float(solver_config, "fdr_def_exponent", 1.90)
@@ -293,11 +283,11 @@ def solve_chimera_squad(
         def_exponent=fdr_def_exp,
         att_exponent=fdr_att_exp,
     )
-    # Decouple forward-looking PP (full FDR + next-GW scaling) from structural SPP
+    # Decouple forward-looking PP (full FDR elasticity) from structural SPP
     # (mild sqrt FDR scaling) and past-looking form_metric (unmultiplied).
     spp_fdr_scale = fdr_multiplier**0.5
     df["Final_Score"] = (
-        (df["PP"] * fdr_multiplier * next_gw_penalty)
+        (df["PP"] * fdr_multiplier)
         + (df["SPP"] * spp_fdr_scale)
         + (form_metric * form_factor_weight)
     )

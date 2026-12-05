@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 from typing import List, cast
 
@@ -58,10 +59,18 @@ def compute_positional_fdr_multiplier(
     return (parity / 1000.0) * (ratio**exponents)
 
 
+def extract_gw_number(gameweek_dir: str) -> int | None:
+    """Extracts trailing gameweek number from a vault directory path (e.g. 'gw14' -> 14)."""
+    dir_name = os.path.basename(os.path.normpath(gameweek_dir))
+    match = re.search(r"(\d+)$", dir_name)
+    return int(match.group(1)) if match else None
+
+
 def synthesize_omniscient_data(
     players_df: pd.DataFrame,
     fixtures_df: pd.DataFrame,
     fixture_weights: List[float],
+    min_gw: int | None = None,
 ) -> pd.DataFrame:
     """Merges prophetic player database with temporally weighted fixture FDR.
 
@@ -72,6 +81,7 @@ def synthesize_omniscient_data(
         fixtures_df: Fixture difficulty DataFrame with 'Team', 'Gameweek',
             'FDR_A', 'FDR_D'.
         fixture_weights: Array of temporal weights for discounting future fixtures.
+        min_gw: Optional minimum GW number; drops stale prior-GW rows when present.
 
     Returns:
         Omniscient DataFrame containing Effective_FDR_Horizon_5GW and Projected_Score.
@@ -93,8 +103,12 @@ def synthesize_omniscient_data(
             f"Could not map the following team names to an acronym: {unmapped_teams}"
         )
 
-    # 2. Sort fixtures chronologically before applying weights
+    # 2. Sort fixtures chronologically and filter out stale past GWs if applicable
     f_df["GW_Num"] = f_df["Gameweek"].str.extract(r"(\d+)").astype(int)
+    if min_gw is not None:
+        upcoming = f_df[f_df["GW_Num"] >= min_gw]
+        if not upcoming.empty:
+            f_df = upcoming
     f_df = f_df.sort_values(by=["Team", "GW_Num"])
 
     def weighted_fdr(series: pd.Series) -> float:
@@ -107,8 +121,6 @@ def synthesize_omniscient_data(
         .agg(
             FDR_A_Horizon_5GW=("FDR_A", weighted_fdr),
             FDR_D_Horizon_5GW=("FDR_D", weighted_fdr),
-            FDR_A_Next_GW=("FDR_A", "first"),
-            FDR_D_Next_GW=("FDR_D", "first"),
         )
         .reset_index()
     )
@@ -123,11 +135,6 @@ def synthesize_omniscient_data(
         is_defensive,
         omniscient_df["FDR_D_Horizon_5GW"],
         omniscient_df["FDR_A_Horizon_5GW"],
-    )
-    omniscient_df["FDR_Next_GW"] = np.where(
-        is_defensive,
-        omniscient_df["FDR_D_Next_GW"],
-        omniscient_df["FDR_A_Next_GW"],
     )
 
     # 5. Forge Projected Score with asymmetric positional FDR elasticity
@@ -194,7 +201,12 @@ def perform_grand_synthesis(
     print("[+] Both Prophetic and Fixture databases have been loaded.")
 
     try:
-        omniscient_df = synthesize_omniscient_data(players_df, fixtures_df, weights)
+        omniscient_df = synthesize_omniscient_data(
+            players_df,
+            fixtures_df,
+            weights,
+            min_gw=extract_gw_number(gameweek_dir),
+        )
     except ValueError as e:
         print(f"!!! CRITICAL FAILURE: {e}")
         return False
