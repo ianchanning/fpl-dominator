@@ -269,9 +269,9 @@ def solve_chimera_squad(
     # Form Metric Selection (RFC-011 Retrospective Lens)
     form_model = str(solver_config.get("form_model", "retrospective")).lower()
     if form_model == "retrospective" and "Adjusted_Form" in df.columns:
-        form_metric = df["Adjusted_Form"]
+        form_metric = pd.to_numeric(df["Adjusted_Form"], errors="coerce").fillna(0.0)
     else:
-        form_metric = df["Form_Factor"]
+        form_metric = pd.to_numeric(df["Form_Factor"], errors="coerce").fillna(0.0)
 
     # Compute Final_Score with asymmetric positional FDR elasticity
     fdr_parity = _get_float(solver_config, "fdr_parity", 1190.0)

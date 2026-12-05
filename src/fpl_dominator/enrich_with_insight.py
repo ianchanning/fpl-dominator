@@ -230,15 +230,19 @@ def enrich_with_insight(gameweek_dir: str):
         players["Raw_Form"] = form_df["Raw_Form"]
         players["Adjusted_Form"] = form_df["Adjusted_Form"]
         players["Form_Efficiency"] = form_df["Form_Efficiency"]
+        players["Form_Status"] = form_df["Form_Status"]
         players["Form_Factor"] = form_df["Raw_Form"]
+        ok_count = int((form_df["Form_Status"] == "OK").sum())
+        na_count = int((form_df["Form_Status"] != "OK").sum())
         print(
-            f"    - Retrospective Lens applied over {FORM_LOOKBACK}-week lookback. "
-            f"Forged 'Adjusted_Form' and 'Form_Efficiency'."
+            f"    - Retrospective Lens applied over {FORM_LOOKBACK}-week lookback: "
+            f"{ok_count} OK, {na_count} N/A (insufficient consecutive snapshots)."
         )
     else:
         players["Raw_Form"] = players["Form_Factor"]
         players["Adjusted_Form"] = players["Form_Factor"]
         players["Form_Efficiency"] = 1.0
+        players["Form_Status"] = "N/A"
 
     # 1. Initialize all players as Mortals (Coef 1.0)
     players["Captaincy_Coef"] = 1.0
@@ -317,6 +321,7 @@ def enrich_with_insight(gameweek_dir: str):
                 "Form_Factor",
                 "Adjusted_Form",
                 "Form_Efficiency",
+                "Form_Status",
                 "Captaincy_Coef",
                 "PP",
             ]

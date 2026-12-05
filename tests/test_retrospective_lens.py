@@ -126,11 +126,13 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
         self.assertIn("Raw_Form", df_result.columns)
         self.assertIn("Adjusted_Form", df_result.columns)
         self.assertIn("Form_Efficiency", df_result.columns)
+        self.assertIn("Form_Status", df_result.columns)
 
         for _, row in df_result.iterrows():
             self.assertEqual(row["Raw_Form"], 0.0)
             self.assertEqual(row["Adjusted_Form"], 0.0)
             self.assertEqual(row["Form_Efficiency"], 1.0)
+            self.assertEqual(row["Form_Status"], "N/A")
 
     def test_gw2_asymmetric_lookback_boundary(self):
         """Boundary: current_gw = 2, lookback_weeks = 5.
@@ -198,24 +200,16 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
                 self.assertEqual(res_df.iloc[0]["Raw_Form"], 8.0)
                 # Adjusted_Form = 8.0 * (1100.0 / 1000.0) = 8.8
                 self.assertEqual(res_df.iloc[0]["Adjusted_Form"], 8.8)
+                self.assertEqual(res_df.iloc[0]["Form_Status"], "OK")
             finally:
                 os.chdir(orig_cwd)
 
     def test_historical_snapshot_fallback_regression_mitchell_bug(self):
-        """CRITICAL REGRESSION TEST: Annualized Bayesian TP vs Actual Raw_TP fallback.
+        """Missing historical snapshots must flag Form_Status='N/A' with 0.0 bonus.
 
-        Likely mistake (The Bug): When a player is missing from historical snapshots
-        (e.g., Mitchell, Van Hecke), fallback evaluated row.get("TP") divided by
-        len(target_gws). But row["TP"] had already been replaced by 38-game annualized
-        Bayesian prior (e.g. TP = 176.0), resulting in 88 pts/game and
-        Adjusted_Form = 220.44!
-
-        Correct implementation: Fallback must use row.get("Raw_TP", row.get("TP"))
-        divided by max(1, current_gw - 1) (actual games played so far).
-        Check where results differ:
-          - Player with Raw_TP = 12.0, Bayesian TP = 176.0 at GW4 with lookback 2.
-          - Buggy formula: 176 / 2 = 88 pts/gw -> Raw_Form = 176.0.
-          - Correct formula: 12.0 / 3 = 4.0 pts/gw -> Raw_Form = 8.0.
+        Replaces silent extrapolation from annualized Bayesian TP or cumulative Raw_TP
+        with explicit insufficient-data signaling so unmeasured players never receive
+        a phantom form boost.
         """
         players_df = pd.DataFrame(
             [
@@ -247,30 +241,22 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
             )
             mitchell_res = res_df.iloc[0]
 
-            # In GW4, games_played = 4 - 1 = 3.
-            # Average points per past GW = 12.0 / 3 = 4.0.
-            # Lookback target_gws = [2, 3] (2 weeks).
-            # Expected Raw_Form = 4.0 * 2 = 8.0.
-            self.assertEqual(mitchell_res["Raw_Form"], 8.0)
-            self.assertEqual(mitchell_res["Adjusted_Form"], 8.0)
-
-            # Assert the bug is NOT present
+            self.assertEqual(mitchell_res["Form_Status"], "N/A")
+            self.assertEqual(mitchell_res["Raw_Form"], 0.0)
+            self.assertEqual(mitchell_res["Adjusted_Form"], 0.0)
+            self.assertEqual(mitchell_res["Form_Efficiency"], 1.0)
             self.assertNotEqual(mitchell_res["Raw_Form"], 176.0)
             self.assertNotEqual(mitchell_res["Raw_Form"], 88.0)
 
-    def test_fallback_without_raw_tp_column(self):
-        """Edge case: DataFrame does not have Raw_TP column (e.g. pre-enrichment).
-
-        When Raw_TP is missing, row.get("Raw_TP", row.get("TP")) gracefully falls back
-        to TP divided by max(1, current_gw - 1).
-        """
+    def test_partial_snapshot_history_flagged_na_without_raw_tp_column(self):
+        """Partial or missing historical deltas flag Form_Status='N/A' without guessing."""
         players_df = pd.DataFrame(
             [
                 {
                     "Surname": "Unknown",
                     "Team": "Arsenal",
                     "Position": "MID",
-                    "TP": 15.0,  # Pure TP without Raw_TP
+                    "TP": 15.0,
                 }
             ]
         )
@@ -278,7 +264,7 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
         with (
             patch(
                 "fpl_dominator.retrospective_lens.extract_historical_player_points",
-                return_value={},
+                return_value={("Unknown", "Arsenal"): {3: 5.0}},  # Missing GW2
             ),
             patch(
                 "fpl_dominator.retrospective_lens.extract_historical_fixture_fdr",
@@ -288,8 +274,9 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
             res_df = calculate_retrospective_form(
                 players_df, current_gw=4, lookback_weeks=2
             )
-            # 15.0 / (4 - 1) = 5.0 pts/gw. Lookback 2 gws = 10.0 pts.
-            self.assertEqual(res_df.iloc[0]["Raw_Form"], 10.0)
+            self.assertEqual(res_df.iloc[0]["Form_Status"], "N/A")
+            self.assertEqual(res_df.iloc[0]["Raw_Form"], 0.0)
+            self.assertEqual(res_df.iloc[0]["Adjusted_Form"], 0.0)
 
     def test_positional_fdr_bifurcation(self):
         """Asymmetric check: DEF/GKP evaluated against FDR_D; MID/FWD against FDR_A.
@@ -406,11 +393,7 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
                 os.chdir(orig_cwd)
 
     def test_mid_season_transfer_addition(self):
-        """Check player present in snapshot g but missing in snapshot g-1.
-
-        Likely mistake: Missing in previous snapshot causes KeyError or 0 delta.
-        Specification invariant: If player is new to the database, delta is curr_tp.
-        """
+        """Player missing in snapshot g-1 must NOT have cumulative TP treated as 1-GW delta."""
         with tempfile.TemporaryDirectory() as tmpdir:
             orig_cwd = os.getcwd()
             os.chdir(tmpdir)
@@ -430,7 +413,7 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
                     ]
                 ).to_csv("gw1/fpl_master_database_enriched.csv", index=False)
 
-                # GW2: Saka + New signing Calafiori
+                # GW2: Saka + newly added Calafiori
                 pd.DataFrame(
                     [
                         {
@@ -451,32 +434,33 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
                 points_map = extract_historical_player_points(
                     current_gw=3, lookback_weeks=1
                 )
-                self.assertIn(("Calafiori", "Arsenal"), points_map)
-                # Delta for Calafiori in GW2 must be 6.0
-                self.assertEqual(points_map[("Calafiori", "Arsenal")][2], 6.0)
-                # Delta for Saka in GW2 is 12 - 5 = 7.0
+                # Saka has a measured consecutive diff; Calafiori lacks GW1 baseline
                 self.assertEqual(points_map[("Saka", "Arsenal")][2], 7.0)
+                self.assertNotIn(2, points_map.get(("Calafiori", "Arsenal"), {}))
             finally:
                 os.chdir(orig_cwd)
 
-    def test_late_snapshot_appearance_normalizes_cumulative_tp(self):
-        """Regression: player missing in gw12 due to pagination must not dump season TP into gw13."""
+    def test_late_snapshot_appearance_marks_form_na(self):
+        """Regression: player missing in gw12 due to pagination gets Form_Status='N/A' and 0.0."""
         with tempfile.TemporaryDirectory() as tmpdir:
             orig_cwd = os.getcwd()
             os.chdir(tmpdir)
             try:
+                os.makedirs("gw11", exist_ok=True)
                 os.makedirs("gw12", exist_ok=True)
                 os.makedirs("gw13", exist_ok=True)
-                pd.DataFrame(
-                    [
-                        {
-                            "Surname": "Haaland",
-                            "Team": "Man City",
-                            "Position": "FWD",
-                            "TP": 72.0,
-                        }
-                    ]
-                ).to_csv("gw12/fpl_master_database_enriched.csv", index=False)
+                for gw, tp in [(11, 70.0), (12, 72.0), (13, 81.0)]:
+                    pd.DataFrame(
+                        [
+                            {
+                                "Surname": "Haaland",
+                                "Team": "Man City",
+                                "Position": "FWD",
+                                "TP": tp,
+                            }
+                        ]
+                    ).to_csv(f"gw{gw}/fpl_master_database_enriched.csv", index=False)
+                # O.Dango enters only in gw13 with cumulative 43.0 TP
                 pd.DataFrame(
                     [
                         {
@@ -494,14 +478,33 @@ class TestRetrospectiveLensEdgeCasesAndBoundaries(unittest.TestCase):
                     ]
                 ).to_csv("gw13/fpl_master_database_enriched.csv", index=False)
 
-                points_map = extract_historical_player_points(
-                    current_gw=14, lookback_weeks=2
+                players_df = pd.DataFrame(
+                    [
+                        {
+                            "Surname": "Haaland",
+                            "Team": "Man City",
+                            "Position": "FWD",
+                            "TP": 89.0,
+                        },
+                        {
+                            "Surname": "O.Dango",
+                            "Team": "Brentford",
+                            "Position": "MID",
+                            "TP": 53.0,
+                        },
+                    ]
                 )
-                self.assertEqual(points_map[("Haaland", "Man City")][13], 9.0)
-                # 43.0 cumulative across 12 games -> ~3.58 pts/GW, NOT 43.0 in GW13
-                self.assertAlmostEqual(
-                    points_map[("O.Dango", "Brentford")][13], 3.58, places=2
+                res_df = calculate_retrospective_form(
+                    players_df, current_gw=14, lookback_weeks=2
                 )
+                haaland = res_df[res_df["Surname"] == "Haaland"].iloc[0]
+                odango = res_df[res_df["Surname"] == "O.Dango"].iloc[0]
+
+                self.assertEqual(haaland["Form_Status"], "OK")
+                self.assertEqual(haaland["Raw_Form"], 11.0)
+                self.assertEqual(odango["Form_Status"], "N/A")
+                self.assertEqual(odango["Raw_Form"], 0.0)
+                self.assertEqual(odango["Adjusted_Form"], 0.0)
             finally:
                 os.chdir(orig_cwd)
 
@@ -788,65 +791,49 @@ class TestRetrospectiveLensVaultIntegration(unittest.TestCase):
         self.assertEqual(haaland_deltas.get(3), 13.0)
 
     def test_calculate_retrospective_form_gw4_prophetic_sanity(self):
-        """Verify calculate_retrospective_form runs on gw4 without anomalous blowups.
+        """Verify live calculate_retrospective_form on gw4 flags missing history as N/A.
 
-        Replaces brittle single-player name checks with population-wide invariants:
-        1. Universal sanity bounds (no player exceeds maximum realistic 2-week form).
-        2. Strict non-negativity across all metrics.
-        3. Systematic verification of the fallback invariant across the entire
-           cohort of un-snapshotted players.
+        1. Universal sanity bounds (no NaNs, no blowups).
+        2. Players with complete GW2+GW3 snapshots get Form_Status='OK'.
+        3. Players lacking complete GW2+GW3 snapshots get Form_Status='N/A' and 0.0 bonus.
         """
-        if not os.path.exists("gw4/fpl_master_database_prophetic.csv"):
-            raise unittest.SkipTest("Missing gw4 prophetic database")
+        if not os.path.exists("gw4/fpl_master_database_enriched.csv"):
+            raise unittest.SkipTest("Missing gw4 enriched database")
 
-        df_pro = pd.read_csv("gw4/fpl_master_database_prophetic.csv")
-        self.assertIn("Raw_Form", df_pro.columns)
-        self.assertIn("Adjusted_Form", df_pro.columns)
-        self.assertIn("Form_Efficiency", df_pro.columns)
+        df_enr = pd.read_csv("gw4/fpl_master_database_enriched.csv")
+        df_res = calculate_retrospective_form(df_enr, current_gw=4, lookback_weeks=2)
+        self.assertIn("Raw_Form", df_res.columns)
+        self.assertIn("Adjusted_Form", df_res.columns)
+        self.assertIn("Form_Efficiency", df_res.columns)
+        self.assertIn("Form_Status", df_res.columns)
 
-        # 1. No NaNs or infinities
-        self.assertFalse(df_pro["Raw_Form"].isna().any())
-        self.assertFalse(df_pro["Adjusted_Form"].isna().any())
-        self.assertFalse(df_pro["Form_Efficiency"].isna().any())
+        self.assertFalse(df_res["Raw_Form"].isna().any())
+        self.assertFalse(df_res["Adjusted_Form"].isna().any())
+        self.assertFalse(df_res["Form_Efficiency"].isna().any())
+        self.assertLess(float(df_res["Adjusted_Form"].max()), 40.0)
+        self.assertGreaterEqual(float(df_res["Adjusted_Form"].min()), 0.0)
+        self.assertGreaterEqual(float(df_res["Raw_Form"].min()), 0.0)
+        self.assertGreaterEqual(float(df_res["Form_Efficiency"].min()), 0.0)
 
-        # 2. Universal population bounds (in 2 GWs, form cannot exceed 40).
-        # Prevents any 38-game annualized prior leakage (>200) across the dataset.
-        self.assertLess(
-            float(df_pro["Adjusted_Form"].max()),
-            40.0,
-            f"Population max Adjusted_Form exploded: {df_pro['Adjusted_Form'].max()}",
-        )
-        self.assertGreaterEqual(float(df_pro["Adjusted_Form"].min()), 0.0)
-        self.assertGreaterEqual(float(df_pro["Raw_Form"].min()), 0.0)
-        self.assertGreaterEqual(float(df_pro["Form_Efficiency"].min()), 0.0)
-
-        # 3. Systematic fallback cohort invariant:
-        # For ALL players missing from historical snapshots, Raw_Form must strictly
-        # obey the formula: (Raw_TP / games_played) * lookback_weeks
         points_map = extract_historical_player_points(current_gw=4, lookback_weeks=2)
-        games_played = 4 - 1
-        lookback_weeks = 2
-
-        fallback_count = 0
-        for _, row in df_pro.iterrows():
+        ok_count = 0
+        na_count = 0
+        for _, row in df_res.iterrows():
             key = (str(row["Surname"]).strip(), str(row.get("Team", "")).strip())
-            if key not in points_map or not points_map[key]:
-                raw_tp = float(row.get("Raw_TP", row["TP"]))
-                expected_raw = round((raw_tp / games_played) * lookback_weeks, 2)
-                actual_raw = float(row["Raw_Form"])
-                self.assertAlmostEqual(
-                    actual_raw,
-                    expected_raw,
-                    places=1,
-                    msg=(
-                        f"Fallback invariant violated for {key}: "
-                        f"{actual_raw} != {expected_raw}"
-                    ),
-                )
-                fallback_count += 1
+            deltas = points_map.get(key, {})
+            has_complete = 2 in deltas and 3 in deltas
+            if has_complete:
+                self.assertEqual(row["Form_Status"], "OK")
+                ok_count += 1
+            else:
+                self.assertEqual(row["Form_Status"], "N/A")
+                self.assertEqual(float(row["Raw_Form"]), 0.0)
+                self.assertEqual(float(row["Adjusted_Form"]), 0.0)
+                self.assertEqual(float(row["Form_Efficiency"]), 1.0)
+                na_count += 1
 
-        # Ensure that the fallback cohort actually exists and was verified (>0 players)
-        self.assertGreater(fallback_count, 0)
+        self.assertGreater(ok_count, 0)
+        self.assertGreater(na_count, 0)
 
 
 if __name__ == "__main__":

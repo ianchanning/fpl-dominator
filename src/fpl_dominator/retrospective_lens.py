@@ -139,10 +139,9 @@ def extract_historical_player_points(
             elif player_key in prev_snap:
                 delta = max(0.0, curr_tp - prev_snap[player_key])
             else:
-                # Missing from previous snapshot (e.g. pagination expansion or new addition);
-                # normalize cumulative TP across prior games played instead of dumping
-                # an entire season total into one gameweek (at gw=2, max(1, gw-1) == 1).
-                delta = round(curr_tp / max(1, gw - 1), 2)
+                # Missing from previous snapshot (pagination cutoff or new transfer):
+                # refuse to invent a single-GW haul from cumulative TP.
+                continue
 
             delta_map[player_key][gw] = delta
 
@@ -167,7 +166,9 @@ def calculate_retrospective_form(
         lookback_weeks: Lookback depth in gameweeks (default 2).
 
     Returns:
-        Updated DataFrame with 'Raw_Form', 'Adjusted_Form', and 'Form_Efficiency'.
+        Updated DataFrame with 'Raw_Form', 'Adjusted_Form', 'Form_Efficiency',
+        and 'Form_Status' ('OK' when all lookback GWs have measured deltas,
+        'N/A' when data is insufficient).
     """
     df = players_df.copy()
 
@@ -181,6 +182,7 @@ def calculate_retrospective_form(
     raw_forms: list[float] = []
     adjusted_forms: list[float] = []
     form_efficiencies: list[float] = []
+    form_statuses: list[str] = []
 
     for _, row in df.iterrows():
         surname = str(row["Surname"]).strip()
@@ -189,20 +191,23 @@ def calculate_retrospective_form(
         team_tla = TEAM_NAME_TO_TLA.get(team, team[:3].upper())
 
         player_deltas = points_delta_map.get((surname, team), {})
+        has_complete_history = bool(target_gws) and all(
+            gw in player_deltas for gw in target_gws
+        )
 
-        # Fallback if player not in historical snapshots (e.g. GW1 or new addition)
-        if not player_deltas and target_gws:
-            raw_tp = float(row.get("Raw_TP", row.get("TP", 0.0)))
-            games_played = max(1, current_gw - 1)
-            avg_per_gw = raw_tp / games_played
-            player_deltas = {gw: avg_per_gw for gw in target_gws}
+        if not has_complete_history:
+            raw_forms.append(0.0)
+            adjusted_forms.append(0.0)
+            form_efficiencies.append(1.0)
+            form_statuses.append("N/A")
+            continue
 
         total_raw_points = 0.0
         total_adjusted_points = 0.0
         total_expected_points = 0.0
 
         for gw in target_gws:
-            gw_points = float(player_deltas.get(gw, 0.0))
+            gw_points = float(player_deltas[gw])
             total_raw_points += gw_points
 
             # Retrieve FDR for this team and gameweek
@@ -232,9 +237,11 @@ def calculate_retrospective_form(
         raw_forms.append(raw_form)
         adjusted_forms.append(adjusted_form)
         form_efficiencies.append(efficiency)
+        form_statuses.append("OK")
 
     df["Raw_Form"] = raw_forms
     df["Adjusted_Form"] = adjusted_forms
     df["Form_Efficiency"] = form_efficiencies
+    df["Form_Status"] = form_statuses
 
     return df
