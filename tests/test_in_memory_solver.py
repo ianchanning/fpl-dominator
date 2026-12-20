@@ -10,6 +10,8 @@ Validates:
 """
 
 import os
+import shutil
+import tempfile
 import unittest
 
 import pandas as pd
@@ -124,12 +126,22 @@ class TestInMemorySolverDecoupling(unittest.TestCase):
 
     def test_disk_baseline_parity(self):
         """Verify in-memory solve matches forge_pyomo_squad disk harness baseline."""
-        success, disk_starters, disk_bench = forge_pyomo_squad("gw3", return_squad=True)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_gw = os.path.join(tmpdir, "gw3")
+            os.makedirs(tmp_gw)
+            shutil.copy2(
+                self.gw3_omniscient_path,
+                os.path.join(tmp_gw, "fpl_master_database_OMNISCIENT.csv"),
+            )
+            success, disk_starters, disk_bench = forge_pyomo_squad(
+                tmp_gw, return_squad=True
+            )
         self.assertTrue(success)
 
         in_mem_sol = solve_chimera_squad(
             self.omniscient_df.copy(),
             set_pieces_path=self.set_pieces_path,
+            current_gw=3,
         )
         self.assertTrue(in_mem_sol.success)
 
@@ -259,21 +271,28 @@ class TestInMemorySolverDecoupling(unittest.TestCase):
 
     def test_forge_pyomo_squad_overload_contracts(self):
         """Dan Luu Principle 3: Verify @overload contracts for forge_pyomo_squad."""
-        # Overload 1: return_squad=False (or default) returns strictly bool
-        res_bool = forge_pyomo_squad("gw3", return_squad=False)
-        self.assertIsInstance(res_bool, bool)
-        self.assertTrue(res_bool)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_gw = os.path.join(tmpdir, "gw3")
+            os.makedirs(tmp_gw)
+            shutil.copy2(
+                self.gw3_omniscient_path,
+                os.path.join(tmp_gw, "fpl_master_database_OMNISCIENT.csv"),
+            )
+            # Overload 1: return_squad=False (or default) returns strictly bool
+            res_bool = forge_pyomo_squad(tmp_gw, return_squad=False)
+            self.assertIsInstance(res_bool, bool)
+            self.assertTrue(res_bool)
 
-        # Overload 2: return_squad=True returns strictly 3-element tuple
-        res_tuple = forge_pyomo_squad("gw3", return_squad=True)
-        self.assertIsInstance(res_tuple, tuple)
-        self.assertEqual(len(res_tuple), 3)
-        success_flag, starters_df, bench_df = res_tuple
-        self.assertIsInstance(success_flag, bool)
-        self.assertIsInstance(starters_df, pd.DataFrame)
-        self.assertIsInstance(bench_df, pd.DataFrame)
-        self.assertEqual(len(starters_df), 11)
-        self.assertEqual(len(bench_df), 4)
+            # Overload 2: return_squad=True returns strictly 3-element tuple
+            res_tuple = forge_pyomo_squad(tmp_gw, return_squad=True)
+            self.assertIsInstance(res_tuple, tuple)
+            self.assertEqual(len(res_tuple), 3)
+            success_flag, starters_df, bench_df = res_tuple
+            self.assertIsInstance(success_flag, bool)
+            self.assertIsInstance(starters_df, pd.DataFrame)
+            self.assertIsInstance(bench_df, pd.DataFrame)
+            self.assertEqual(len(starters_df), 11)
+            self.assertEqual(len(bench_df), 4)
 
 
 def _independently_verify_fpl_rules(

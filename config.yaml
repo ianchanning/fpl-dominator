@@ -44,7 +44,7 @@ pyomo_solver:
 
   # Baseline PP normalization mode:
   # - "deann_div_gw": divides Bayesian-annualized PP (gw < 6) by 38.0, and in-season PP (gw >= 6) by current_gw.
-  # - "raw": uses cumulative PP directly (legacy Chimera V3).
+  # - "raw": uses cumulative PP and unscaled SPP (1.0); also set form_factor_weight: 0.80 to restore legacy Chimera V3.
   pp_normalization: "deann_div_gw"
 
   # Which form column to use in Final_Score:

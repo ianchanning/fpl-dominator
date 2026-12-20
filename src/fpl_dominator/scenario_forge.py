@@ -227,7 +227,7 @@ def generate_form_comparison_matrix(
 
 def generate_cartesian_matrix(
     decay_rates: Sequence[float] = (0.4, 0.6, 0.8),
-    form_factor_weights: Sequence[float | None] = (0.5, 0.7, 0.9),
+    form_factor_weights: Sequence[float | None] = (0.04, 0.08, 0.12),
     model_type: str | Sequence[str] = "exponential",
     horizon: int = 5,
     param_values: Sequence[float] | None = None,

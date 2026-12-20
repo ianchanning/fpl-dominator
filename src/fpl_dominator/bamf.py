@@ -774,7 +774,7 @@ def parse_param_range(val, default_range):
 @click.option(
     "--form-weights",
     type=str,
-    default="0.5,0.7,0.9",
+    default="0.04,0.08,0.12",
     show_default=True,
     help="Comma-separated form factor weights for Cartesian exploration.",
 )
@@ -851,7 +851,7 @@ def forge(
         )
     elif matrix:
         rates = parse_float_list(decay_rates, default=[0.4, 0.6, 0.8])
-        f_weights = parse_float_list(form_weights, default=[0.5, 0.7, 0.9])
+        f_weights = parse_float_list(form_weights, default=[0.04, 0.08, 0.12])
         click.secho(
             f"[*] Executing Cartesian Matrix Exploration: "
             f"rates={rates} x form_weights={f_weights} "

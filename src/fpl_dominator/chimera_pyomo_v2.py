@@ -7,7 +7,11 @@ import pandas as pd
 import pyomo.environ as pyo
 import yaml
 
-from fpl_dominator.grand_synthesis import compute_positional_fdr_multiplier
+from fpl_dominator.grand_synthesis import (
+    compute_positional_fdr_multiplier,
+    compute_pp_divisor,
+    extract_gw_number,
+)
 
 TEAM_SHORT_TO_FULL = {
     "Arsenal": "Arsenal",
@@ -214,6 +218,7 @@ def solve_chimera_squad(
     omniscient_df: pd.DataFrame,
     set_pieces_path: str = "set_pieces.csv",
     solver_config: Optional[Mapping[str, object]] = None,
+    current_gw: Optional[int] = None,
 ) -> SquadSolution:
     """Solves the Chimera MILP optimization entirely in memory.
 
@@ -287,28 +292,23 @@ def solve_chimera_squad(
         def_exponent=fdr_def_exp,
         att_exponent=fdr_att_exp,
     )
-    # Normalize PP to per-GW rate when pp_normalization == "deann_div_gw"
+    # Normalize PP to per-GW rate when pp_normalization == "deann_div_gw";
+    # raw mode uses cumulative PP and unscaled SPP (1.0) to match dashboard_export.py.
     pp_series = pd.to_numeric(df["PP"], errors="coerce").fillna(0.0)
     if pp_normalization == "deann_div_gw":
-        gw_num: int | None = None
-        if "Current_GW" in df.columns:
-            valid_gw = pd.to_numeric(df["Current_GW"], errors="coerce").dropna()
-            if not valid_gw.empty:
-                gw_num = int(valid_gw.iloc[0])
-        if gw_num is None:
-            # Fallback for legacy CSVs without Current_GW (e.g. gw3): annualized PP > 150 implies gw < 6
-            gw_num = 3 if float(pp_series.max()) > 150.0 else 15
-        divisor = 38.0 if gw_num < 6 else float(max(1, gw_num))
+        divisor = compute_pp_divisor(df, current_gw=current_gw)
         pp_effective = pp_series / divisor
+        eff_spp_scale = spp_scale
     else:
         pp_effective = pp_series
+        eff_spp_scale = 1.0
 
     # Decouple forward-looking PP (full FDR elasticity) from structural SPP
     # (mild sqrt FDR scaling) and past-looking form_metric (unmultiplied).
     spp_fdr_scale = fdr_multiplier**0.5
     df["Final_Score"] = (
         (pp_effective * fdr_multiplier)
-        + (df["SPP"] * spp_scale * spp_fdr_scale)
+        + (df["SPP"] * eff_spp_scale * spp_fdr_scale)
         + (form_metric * form_factor_weight)
     )
 
@@ -523,7 +523,11 @@ def forge_pyomo_squad(
     print(f"[+] Intelligence loaded. Analyzing {len(omniscient_df)} players.")
     print("[+] Summoning the GLPK Solver Demon in memory...")
 
-    solution = solve_chimera_squad(omniscient_df, set_pieces_path=set_piece_path)
+    solution = solve_chimera_squad(
+        omniscient_df,
+        set_pieces_path=set_piece_path,
+        current_gw=extract_gw_number(gameweek_dir),
+    )
 
     if not solution.success:
         print("\n!!! FAILURE: An optimal PYOMO solution could not be found.")

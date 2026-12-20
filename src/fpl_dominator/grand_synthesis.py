@@ -74,6 +74,39 @@ def compute_positional_fdr_multiplier(
     return (parity / 1000.0) * (ratio**exponents)
 
 
+def compute_pp_divisor(
+    df: pd.DataFrame,
+    current_gw: int | None = None,
+) -> float:
+    """Returns the per-GW divisor for ``PP`` normalization (``deann_div_gw``).
+
+    Resolves gameweek from explicit ``current_gw``, then ``Current_GW`` column,
+    then defensive cold-start detection (``TP / Raw_TP`` ratio or positive ``PP``
+    median > 95.0, avoiding late-season max-PP false positives).
+    """
+    gw_num: int | None = int(current_gw) if current_gw is not None else None
+    if gw_num is None and "Current_GW" in df.columns:
+        valid_gw = pd.to_numeric(df["Current_GW"], errors="coerce").dropna()
+        if not valid_gw.empty:
+            gw_num = int(valid_gw.iloc[0])
+    if gw_num is not None:
+        return 38.0 if gw_num < 6 else float(max(1, gw_num))
+
+    # Fallback for legacy CSVs missing Current_GW
+    if "TP" in df.columns and "Raw_TP" in df.columns:
+        tp = pd.to_numeric(df["TP"], errors="coerce")
+        raw_tp = pd.to_numeric(df["Raw_TP"], errors="coerce")
+        valid_ratio = (tp / raw_tp.replace(0.0, np.nan)).dropna()
+        if not valid_ratio.empty:
+            return 38.0 if float(valid_ratio.median()) > 3.0 else 15.0
+
+    pp_series = pd.to_numeric(df["PP"], errors="coerce").dropna()
+    positive_pp = pp_series[pp_series > 0.0]
+    if not positive_pp.empty and float(positive_pp.median()) > 95.0:
+        return 38.0
+    return 15.0
+
+
 def extract_gw_number(gameweek_dir: str) -> int | None:
     """Extracts trailing gameweek number from a vault directory path (e.g. 'gw14' -> 14)."""
     dir_name = os.path.basename(os.path.normpath(gameweek_dir))
@@ -233,6 +266,7 @@ def synthesize_omniscient_data(
     fdr_ranking_mode: str = DEFAULT_FDR_RANKING_MODE,
     fdr_rank_center: float = DEFAULT_FDR_RANK_CENTER,
     fdr_rank_scale: float = DEFAULT_FDR_RANK_SCALE,
+    pp_normalization: str = "raw",
 ) -> pd.DataFrame:
     """Merges prophetic player database with temporally weighted fixture FDR.
 
@@ -330,7 +364,14 @@ def synthesize_omniscient_data(
 
     # 5. Forge Projected Score with asymmetric positional FDR elasticity
     fdr_multiplier = compute_positional_fdr_multiplier(omniscient_df)
-    omniscient_df["Projected_Score"] = (omniscient_df["PP"] * fdr_multiplier).round(2)
+    if pp_normalization.strip().lower() == "deann_div_gw":
+        pp_divisor = compute_pp_divisor(omniscient_df, current_gw=min_gw)
+        pp_for_proj = (
+            pd.to_numeric(omniscient_df["PP"], errors="coerce").fillna(0.0) / pp_divisor
+        )
+    else:
+        pp_for_proj = omniscient_df["PP"]
+    omniscient_df["Projected_Score"] = (pp_for_proj * fdr_multiplier).round(2)
 
     return omniscient_df
 
@@ -350,11 +391,13 @@ def perform_grand_synthesis(
 
     # --- Load Master Configuration ---
     temporal_config: Mapping[str, Any] = {}
+    solver_config: Mapping[str, Any] = {}
     try:
         with open("config.yaml", "r", encoding="utf-8") as f:
             loaded_cfg = yaml.safe_load(f)
         if isinstance(loaded_cfg, dict):
             temporal_config = loaded_cfg.get("temporal_discounting", {}) or {}
+            solver_config = loaded_cfg.get("pyomo_solver", {}) or {}
     except (FileNotFoundError, yaml.YAMLError) as e:
         if fixture_weights is None:
             print(
@@ -410,6 +453,7 @@ def perform_grand_synthesis(
     fixtures_df = pd.read_csv(fixture_db_path)
     print("[+] Both Prophetic and Fixture databases have been loaded.")
 
+    active_pp_norm = str(solver_config.get("pp_normalization", "raw")).strip().lower()
     try:
         omniscient_df = synthesize_omniscient_data(
             players_df,
@@ -419,6 +463,7 @@ def perform_grand_synthesis(
             fdr_ranking_mode=active_mode,
             fdr_rank_center=active_center,
             fdr_rank_scale=active_scale,
+            pp_normalization=active_pp_norm,
         )
     except ValueError as e:
         print(f"!!! CRITICAL FAILURE: {e}")

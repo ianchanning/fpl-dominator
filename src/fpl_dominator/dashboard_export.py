@@ -354,6 +354,8 @@ def resolve_current_squad_best_xi(
     squad_df: pd.DataFrame, players_df: pd.DataFrame
 ) -> tuple[pd.DataFrame, pd.DataFrame, str, pd.DataFrame]:
     """Joins current squad.csv to player master DB and selects optimal valid FPL XI."""
+    if squad_df.empty:
+        return pd.DataFrame(), pd.DataFrame(), "0–0–0", pd.DataFrame()
     sq = squad_df.copy()
     sq["match_key"] = sq["Surname"].astype(str).apply(sanitize_name)
     sq["team_norm"] = sq["Team"].astype(str).str.strip()

@@ -217,6 +217,14 @@ class TestDashboardExportInvariants(unittest.TestCase):
             def_exp = float(cfg["fdr_def_exponent"])
             att_exp = float(cfg["fdr_att_exponent"])
             form_w = float(cfg["form_factor_weight"])
+            spp_scale = float(cfg["spp_scale"])
+            pp_norm = str(cfg["pp_normalization"]).lower()
+
+            config_meta = pd.read_csv(out_dir / "config_meta.csv")
+            self.assertAlmostEqual(
+                float(config_meta["spp_scale"].iloc[0]), spp_scale, places=4
+            )
+            self.assertEqual(str(config_meta["pp_normalization"].iloc[0]), pp_norm)
 
             for _, r in latest_df.iterrows():
                 # 1. Reconstructed components must sum to Final_Score
@@ -241,7 +249,7 @@ class TestDashboardExportInvariants(unittest.TestCase):
                     places=1,
                     msg=f"PP decomposition drift for {r['surname']}",
                 )
-                # 3. Independent multiplier check
+                # 3. Independent multiplier, pp_div, and spp_scale oracle check
                 exp = def_exp if r["position"] in ("GKP", "DEF") else att_exp
                 ratio = max(
                     0.25, min(2.0, parity / max(100.0, float(r["effective_fdr_5gw"])))
@@ -252,6 +260,29 @@ class TestDashboardExportInvariants(unittest.TestCase):
                     oracle_mult,
                     places=3,
                     msg=f"FDR multiplier drift for {r['surname']}",
+                )
+                era = str(r["model_era"])
+                if pp_norm == "deann_div_gw" and era == "trinity_v3_rate":
+                    oracle_div = (
+                        38.0
+                        if result.latest_gw < 6
+                        else float(max(1, result.latest_gw))
+                    )
+                    oracle_spp_scale = spp_scale
+                else:
+                    oracle_div = 1.0
+                    oracle_spp_scale = 1.0
+                self.assertAlmostEqual(
+                    float(r["pp_fdr_pts"]),
+                    (float(r["pp"]) / oracle_div) * oracle_mult,
+                    delta=0.02,
+                    msg=f"pp_fdr_pts oracle drift for {r['surname']}",
+                )
+                self.assertAlmostEqual(
+                    float(r["spp_pts"]),
+                    float(r["spp"]) * oracle_spp_scale * (oracle_mult**0.5),
+                    delta=0.02,
+                    msg=f"spp_pts oracle drift for {r['surname']}",
                 )
                 self.assertAlmostEqual(
                     float(r["form_pts"]),
@@ -271,6 +302,136 @@ class TestDashboardExportInvariants(unittest.TestCase):
             self.assertNotIn((9, 10), transitions)
             self.assertIn((13, 14), transitions)
             self.assertGreater(float(retro["cum_prophecy_pts"].iloc[-1]), 0.0)
+
+    def test_option_a_edge_cases_and_raw_parity(self) -> None:
+        """Covers gw < 6 normalization, raw SPP parity, all-NaN Current_GW, and high-PP legacy CSVs."""
+        from fpl_dominator.chimera_pyomo_v2 import solve_chimera_squad
+        from fpl_dominator.grand_synthesis import compute_pp_divisor
+
+        repo_root = Path(__file__).resolve().parents[1]
+        gw15_df = pd.read_csv(repo_root / "gw15" / "fpl_master_database_FINAL_v5.csv")
+
+        # 1. All-NaN Current_GW must not raise IndexError
+        nan_gw_df = gw15_df.copy()
+        nan_gw_df["Current_GW"] = float("nan")
+        sol_nan = solve_chimera_squad(
+            nan_gw_df, set_pieces_path=str(repo_root / "set_pieces.csv")
+        )
+        self.assertTrue(sol_nan.success)
+
+        # 2. High-PP late-season legacy archive CSV (no Current_GW, max PP > 150, median < 95)
+        legacy_arch_df = pd.DataFrame(
+            {
+                "PP": [172.7, 119.0, 90.0, 64.0, 50.0, 35.0, 20.0],
+                "TP": [157.0, 119.0, 90.0, 64.0, 50.0, 35.0, 20.0],
+            }
+        )
+        self.assertEqual(compute_pp_divisor(legacy_arch_df), 15.0)
+        # Bayesian cold-start (no Current_GW, median PP > 95) -> 38.0
+        cold_start_df = pd.DataFrame(
+            {
+                "PP": [358.8, 265.0, 180.0, 115.5, 100.0, 90.0, 80.0],
+                "TP": [299.0, 265.0, 180.0, 115.5, 100.0, 90.0, 80.0],
+            }
+        )
+        self.assertEqual(compute_pp_divisor(cold_start_df), 38.0)
+        # Raw_TP ratio distinguishes annualized cold-start even with lower PP
+        ratio_df = pd.DataFrame(
+            {
+                "PP": [80.0, 60.0, 40.0],
+                "TP": [80.0, 60.0, 40.0],
+                "Raw_TP": [8.0, 6.0, 4.0],
+            }
+        )
+        self.assertEqual(compute_pp_divisor(ratio_df), 38.0)
+
+        # 3. pp_normalization='raw' uses cumulative PP and unscaled SPP (1.0), ignoring spp_scale
+        raw_cfg = {
+            "pp_normalization": "raw",
+            "spp_scale": 0.20,
+            "form_factor_weight": 0.80,
+            "fdr_parity": 1190.0,
+            "fdr_def_exponent": 1.90,
+            "fdr_att_exponent": 1.10,
+        }
+        raw_cfg_alt_spp = dict(raw_cfg, spp_scale=1.0)
+        sol_raw1 = solve_chimera_squad(
+            gw15_df.copy(),
+            set_pieces_path=str(repo_root / "set_pieces.csv"),
+            solver_config=raw_cfg,
+        )
+        sol_raw2 = solve_chimera_squad(
+            gw15_df.copy(),
+            set_pieces_path=str(repo_root / "set_pieces.csv"),
+            solver_config=raw_cfg_alt_spp,
+        )
+        self.assertTrue(sol_raw1.success)
+        self.assertAlmostEqual(sol_raw1.total_score, sol_raw2.total_score, places=4)
+
+        # 4. dashboard_export gw < 6 respects pp_normalization='raw' (pp_div == 1.0)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            gw4_dir = tmp_root / "gw4"
+            gw4_dir.mkdir(parents=True)
+            synth_gw4 = gw15_df.copy()
+            synth_gw4["Current_GW"] = 4
+            synth_gw4["Final_Score"] = (
+                synth_gw4["PP"] * 1.19
+                + synth_gw4["SPP"]
+                + synth_gw4["Adjusted_Form"] * 0.80
+            )
+            synth_gw4.to_csv(gw4_dir / "fpl_master_database_FINAL_v5.csv", index=False)
+            (tmp_root / "config.yaml").write_text(
+                yaml.safe_dump(
+                    {
+                        "pyomo_solver": {
+                            "pp_normalization": "raw",
+                            "spp_scale": 0.20,
+                            "form_factor_weight": 0.80,
+                            "fdr_parity": 1190.0,
+                            "fdr_def_exponent": 1.90,
+                            "fdr_att_exponent": 1.10,
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_raw = tmp_root / "out_raw"
+            export_dashboard_data(repo_root=tmp_root, output_dir=out_raw)
+            p_raw = pd.read_csv(out_raw / "players.csv")
+            h_raw = p_raw[p_raw["surname"] == "Haaland"].iloc[0]
+            self.assertAlmostEqual(
+                float(h_raw["base_tp_pts"]), float(h_raw["tp"]), delta=0.02
+            )
+            self.assertAlmostEqual(
+                float(h_raw["spp_pts"]),
+                float(h_raw["spp"]) * (float(h_raw["fdr_multiplier"]) ** 0.5),
+                delta=0.02,
+            )
+
+            # And deann_div_gw at gw=4 divides by 38.0
+            (tmp_root / "config.yaml").write_text(
+                yaml.safe_dump(
+                    {
+                        "pyomo_solver": {
+                            "pp_normalization": "deann_div_gw",
+                            "spp_scale": 0.20,
+                            "form_factor_weight": 0.08,
+                            "fdr_parity": 1190.0,
+                            "fdr_def_exponent": 1.90,
+                            "fdr_att_exponent": 1.10,
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_opt = tmp_root / "out_opt"
+            export_dashboard_data(repo_root=tmp_root, output_dir=out_opt)
+            p_opt = pd.read_csv(out_opt / "players.csv")
+            h_opt = p_opt[p_opt["surname"] == "Haaland"].iloc[0]
+            self.assertAlmostEqual(
+                float(h_opt["base_tp_pts"]), float(h_opt["tp"]) / 38.0, delta=0.02
+            )
 
 
 if __name__ == "__main__":
