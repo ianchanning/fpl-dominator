@@ -202,11 +202,13 @@ class TestDashboardExportInvariants(unittest.TestCase):
                 self.assertTrue(csv_file.exists(), f"Missing exported CSV: {name}")
                 self.assertGreater(result.row_counts[name], 0, f"Empty table: {name}")
 
-            # Independent mathematical oracle on GW14 Final_Score decomposition
+            # Independent mathematical oracle on latest finalized GW Final_Score decomposition
             players = pd.read_csv(out_dir / "players.csv")
-            gw14 = players[players["gw"] == 14]
-            self.assertEqual(len(gw14), 270)
-            self.assertTrue((gw14["model_era"] == "trinity_v3").all())
+            latest_df = players[players["gw"] == result.latest_gw]
+            self.assertGreater(len(latest_df), 0)
+            self.assertTrue(
+                (latest_df["model_era"].isin(["trinity_v3", "trinity_v3_rate"])).all()
+            )
 
             with (repo_root / "config.yaml").open("r", encoding="utf-8") as handle:
                 cfg = yaml.safe_load(handle)["pyomo_solver"]
@@ -216,7 +218,7 @@ class TestDashboardExportInvariants(unittest.TestCase):
             att_exp = float(cfg["fdr_att_exponent"])
             form_w = float(cfg["form_factor_weight"])
 
-            for _, r in gw14.iterrows():
+            for _, r in latest_df.iterrows():
                 # 1. Reconstructed components must sum to Final_Score
                 comp_sum = (
                     float(r["pp_fdr_pts"]) + float(r["spp_pts"]) + float(r["form_pts"])

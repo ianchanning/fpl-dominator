@@ -102,7 +102,11 @@ def _evaluate_group(
             players_df["Form_Factor"] = 0.0
 
         with contextlib.redirect_stdout(io.StringIO()):
-            synth_df = synthesize_fn(players_df, fixtures_df, fixture_weights)
+            gw_match = src_dir.rstrip("/").split("gw")[-1]
+            min_gw = int(gw_match) if gw_match.isdigit() else None
+            synth_df = synthesize_fn(
+                players_df, fixtures_df, fixture_weights, min_gw=min_gw
+            )
             sol = solve_fn(
                 synth_df,
                 set_pieces_path="set_pieces.csv",

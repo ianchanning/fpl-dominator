@@ -914,7 +914,9 @@ def export_dashboard_data(
     fdr_parity = _get_float(solver_cfg, "fdr_parity", 1190.0)
     fdr_def_exp = _get_float(solver_cfg, "fdr_def_exponent", 1.90)
     fdr_att_exp = _get_float(solver_cfg, "fdr_att_exponent", 1.10)
-    form_weight = _get_float(solver_cfg, "form_factor_weight", 0.80)
+    form_weight = _get_float(solver_cfg, "form_factor_weight", 0.08)
+    spp_scale = _get_float(solver_cfg, "spp_scale", 0.20)
+    pp_normalization = str(solver_cfg.get("pp_normalization", "deann_div_gw")).lower()
     form_model = str(solver_cfg.get("form_model", "retrospective")).lower()
     red_zone_threshold = _get_float(solver_cfg, "red_zone_threshold", 1250.0)
     red_zone_limit = _get_int(solver_cfg, "red_zone_limit", 2)
@@ -1013,9 +1015,17 @@ def export_dashboard_data(
             p["projected_score"] = _safe_numeric(raw_df, "Projected_Score").round(2)
             p["final_score"] = _safe_numeric(raw_df, "Final_Score").round(4)
 
-            # Determine model era (trinity_v3 decoupled scale vs legacy_v2 divisor scale)
+            # Determine model era:
+            # - trinity_v3_rate: Option A per-GW normalized (Current_GW present & max_score > 5)
+            # - trinity_v3: cumulative-season V3 (GW8..GW14)
+            # - legacy_v2: early divisor-based V2 (GW1..GW7)
             max_score = float(p["final_score"].max()) if not p.empty else 0.0
-            model_era = "trinity_v3" if max_score > 5.0 else "legacy_v2"
+            if max_score > 5.0 and "Current_GW" in raw_df.columns:
+                model_era = "trinity_v3_rate"
+            elif max_score > 5.0:
+                model_era = "trinity_v3"
+            else:
+                model_era = "legacy_v2"
             p["model_era"] = model_era
 
             # Exact Chimera V3 Sovereign Trinity component breakdown (unrounded FDR)
@@ -1037,21 +1047,37 @@ def export_dashboard_data(
                 else p["form_factor"]
             )
 
-            pp_fdr_pts = p["pp"] * fdr_mult
-            spp_pts = p["spp"] * (fdr_mult**0.5)
-            form_pts = form_metric * form_weight
+            if pp_normalization == "deann_div_gw" and model_era == "trinity_v3_rate":
+                pp_div = 38.0 if gw < 6 else float(max(1, gw))
+                eff_spp_scale = spp_scale
+                eff_form_weight = form_weight
+            elif model_era == "trinity_v3":
+                pp_div = 1.0
+                eff_spp_scale = 1.0
+                eff_form_weight = 0.80
+            else:
+                pp_div = 1.0
+                eff_spp_scale = 1.0
+                eff_form_weight = form_weight
+
+            pp_eff = p["pp"] / pp_div
+            pp_fdr_pts = pp_eff * fdr_mult
+            spp_pts = p["spp"] * eff_spp_scale * (fdr_mult**0.5)
+            form_pts = form_metric * eff_form_weight
             v3_total = pp_fdr_pts + spp_pts + form_pts
 
             # Fixture-neutral score (ratio = 1.0 => mult = parity/1000) for regime shift
             neutral_mult = fdr_parity / 1000.0
             neutral_score = (
-                (p["pp"] * neutral_mult) + (p["spp"] * (neutral_mult**0.5)) + form_pts
+                (pp_eff * neutral_mult)
+                + (p["spp"] * eff_spp_scale * (neutral_mult**0.5))
+                + form_pts
             )
 
             p["fdr_multiplier"] = fdr_mult.round(4)
-            p["base_tp_pts"] = p["tp"].round(2)
-            p["captaincy_pts"] = (p["pp"] - p["tp"]).round(2)
-            p["fdr_swing_pts"] = (pp_fdr_pts - p["pp"]).round(2)
+            p["base_tp_pts"] = (p["tp"] / pp_div).round(2)
+            p["captaincy_pts"] = ((p["pp"] - p["tp"]) / pp_div).round(2)
+            p["fdr_swing_pts"] = (pp_fdr_pts - pp_eff).round(2)
             p["pp_fdr_pts"] = pp_fdr_pts.round(2)
             p["spp_pts"] = spp_pts.round(2)
             p["form_pts"] = form_pts.round(2)
@@ -1342,9 +1368,13 @@ def export_dashboard_data(
                     wc_res = calculate_squad_divergence(gw_dir.name)
                     transfers_needed = int(wc_res["transfers_needed"])
                     wc_thr = round(float(wc_res["threshold_pts"]), 1)
-                    if model_era == "trinity_v3":
-                        # Convert cumulative-season V3 score into 5-GW expected FPL points
-                        scale_5gw = 5.0 / max(float(gw), 1.0)
+                    if model_era in ("trinity_v3", "trinity_v3_rate"):
+                        # Convert V3 score into 5-GW expected FPL points
+                        scale_5gw = (
+                            5.0
+                            if model_era == "trinity_v3_rate"
+                            else 5.0 / max(float(gw), 1.0)
+                        )
                         proj_cur_5gw = cur_xi_score * scale_5gw
                         proj_opt_5gw = opt_xi_score * scale_5gw
                         div_5gw = max(0.0, proj_opt_5gw - proj_cur_5gw)
@@ -1465,6 +1495,8 @@ def export_dashboard_data(
                 "fdr_def_exponent": fdr_def_exp,
                 "fdr_att_exponent": fdr_att_exp,
                 "form_factor_weight": form_weight,
+                "spp_scale": spp_scale,
+                "pp_normalization": pp_normalization,
                 "form_model": form_model,
                 "red_zone_threshold": red_zone_threshold,
                 "red_zone_limit": red_zone_limit,

@@ -35,9 +35,17 @@ pyomo_solver:
   # doesn't override starting XI optimization.
   bench_potency_epsilon: 1.0e-05
 
-  # Multiplier on player form in Final_Score = PP*fdr*next_gw + SPP*sqrt(fdr) + (form * weight).
+  # Multiplier on player form in Final_Score = (PP_rate * fdr) + (SPP * spp_scale * sqrt(fdr)) + (form * weight).
   # Higher = chases hot-form players more aggressively; 0.0 = ignores form completely.
-  form_factor_weight: 0.80
+  form_factor_weight: 0.08
+
+  # Scale factor applied to Set-Piece Potency (SPP) when PP is normalized to per-GW rate.
+  spp_scale: 0.20
+
+  # Baseline PP normalization mode:
+  # - "deann_div_gw": divides Bayesian-annualized PP (gw < 6) by 38.0, and in-season PP (gw >= 6) by current_gw.
+  # - "raw": uses cumulative PP directly (legacy Chimera V3).
+  pp_normalization: "deann_div_gw"
 
   # Which form column to use in Final_Score:
   # - "retrospective": uses Adjusted_Form (fixture-difficulty adjusted) if available.

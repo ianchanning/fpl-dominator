@@ -241,7 +241,11 @@ def solve_chimera_squad(
 
     thrift_factor = _get_float(solver_config, "thrift_factor", 0.001)
     bench_potency_epsilon = _get_float(solver_config, "bench_potency_epsilon", 0.00001)
-    form_factor_weight = _get_float(solver_config, "form_factor_weight", 0.7)
+    form_factor_weight = _get_float(solver_config, "form_factor_weight", 0.08)
+    spp_scale = _get_float(solver_config, "spp_scale", 0.20)
+    pp_normalization = str(
+        solver_config.get("pp_normalization", "deann_div_gw")
+    ).lower()
     red_zone_threshold = _get_float(solver_config, "red_zone_threshold", 1250.0)
     red_zone_limit = _get_int(solver_config, "red_zone_limit", 5)
     raw_spp = solver_config.get("spp_scores")
@@ -283,12 +287,28 @@ def solve_chimera_squad(
         def_exponent=fdr_def_exp,
         att_exponent=fdr_att_exp,
     )
+    # Normalize PP to per-GW rate when pp_normalization == "deann_div_gw"
+    pp_series = pd.to_numeric(df["PP"], errors="coerce").fillna(0.0)
+    if pp_normalization == "deann_div_gw":
+        gw_num: int | None = None
+        if "Current_GW" in df.columns:
+            valid_gw = pd.to_numeric(df["Current_GW"], errors="coerce").dropna()
+            if not valid_gw.empty:
+                gw_num = int(valid_gw.iloc[0])
+        if gw_num is None:
+            # Fallback for legacy CSVs without Current_GW (e.g. gw3): annualized PP > 150 implies gw < 6
+            gw_num = 3 if float(pp_series.max()) > 150.0 else 15
+        divisor = 38.0 if gw_num < 6 else float(max(1, gw_num))
+        pp_effective = pp_series / divisor
+    else:
+        pp_effective = pp_series
+
     # Decouple forward-looking PP (full FDR elasticity) from structural SPP
     # (mild sqrt FDR scaling) and past-looking form_metric (unmultiplied).
     spp_fdr_scale = fdr_multiplier**0.5
     df["Final_Score"] = (
-        (df["PP"] * fdr_multiplier)
-        + (df["SPP"] * spp_fdr_scale)
+        (pp_effective * fdr_multiplier)
+        + (df["SPP"] * spp_scale * spp_fdr_scale)
         + (form_metric * form_factor_weight)
     )
 

@@ -7,34 +7,29 @@
 | Surname | Position | Team | Price | EXP:0.00 | EXP:0.25 | EXP:0.50 | EXP:0.75 | EXP:1.00 | Robustness | Classification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Verbruggen | GKP | Brighton | 4.8 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
+| Woodman | GKP | Liverpool | 3.9 | [b] | . | . | [b] | [b] | 0% | UNSELECTED |
+| Forster | GKP | Bournemouth | 3.9 | . | [b] | [b] | . | . | 0% | UNSELECTED |
 | De Cuyper | DEF | Brighton | 5.7 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Vuskovic | DEF | Brighton | 5.4 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
-| Gabriel | DEF | Arsenal | 8.2 | [X]* | [X]* | [X]* | [X]* | . | 80% | PUNT |
-| Van Hecke | DEF | Spurs | 5.3 | [X]* | [X]* | [X]* | . | . | 60% | PUNT |
-| Hall | DEF | Newcastle | 5.2 | [X]* | . | . | . | . | 20% | PUNT |
-| Ajer | DEF | Brentford | 4.6 | . | . | . | . | [X]* | 20% | HORIZON |
-| Thomas | DEF | Coventry City | 4.0 | . | . | [b] | [b] | [b] | 0% | UNSELECTED |
-| Egan | DEF | Hull City | 3.9 | . | [b] | . | [b] | [b] | 0% | UNSELECTED |
+| Hall | DEF | Newcastle | 5.2 | [X]* | [X]* | [X]* | . | . | 60% | PUNT |
+| Ajer | DEF | Brentford | 4.6 | . | . | . | [X]* | [X]* | 40% | HORIZON |
+| B.Fernandes | MID | Man Utd | 11.6 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Wirtz | MID | Liverpool | 8.0 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
+| Gibbs-White | MID | Nott'm Forest | 7.9 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
+| Tavernier | MID | Bournemouth | 7.0 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | Barnes | MID | Newcastle | 6.4 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
-| Gibbs-White | MID | Nott'm Forest | 7.9 | . | [X]* | [X]* | [X]* | [X]* | 80% | HORIZON |
-| Tavernier | MID | Bournemouth | 7.0 | . | [X]* | [X]* | [X]* | [X]* | 80% | HORIZON |
-| Rudoni | MID | Coventry City | 5.1 | [X]* | . | . | . | . | 20% | PUNT |
-| Belloumi | MID | Hull City | 5.1 | [b] | . | . | . | . | 0% | UNSELECTED |
 | Haaland | FWD | Man City | 15.8 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
 | McBurnie | FWD | Hull City | 5.6 | [X] | [X] | [X] | [X] | [X] | 100% | IMMORTAL |
-| Evanilson | FWD | Bournemouth | 6.8 | . | . | . | [X]* | [X]* | 40% | HORIZON |
-| Kusi-Asare | FWD | Fulham | 4.2 | [b] | [b] | [b] | . | . | 0% | UNSELECTED |
 
 *Legend:* `[X]` = Unanimous Starter | `[X]*` = Starting Alteration | `[b]` = Bench | `.` = Unselected
 
-*Diff-First Noise Suppression:* Filtered 2 static bench players (Kinsky, Slater).
+*Diff-First Noise Suppression:* Filtered 3 static bench players (Egan, Kusi-Asare, O'Shea).
 
 ## Strategic Asset Classification
 
-- **The Immortals (7 Locks):** Barnes, De Cuyper, Haaland, McBurnie, Verbruggen, Vuskovic, Wirtz
-- **The Horizon-Dependents (4 Assets):** Ajer, Evanilson, Gibbs-White, Tavernier
-- **The Pure Punts (4 Assets):** Gabriel, Hall, Rudoni, Van Hecke
+- **The Immortals (10 Locks):** B.Fernandes, Barnes, De Cuyper, Gibbs-White, Haaland, McBurnie, Tavernier, Verbruggen, Vuskovic, Wirtz
+- **The Horizon-Dependents (1 Assets):** Ajer
+- **The Pure Punts (1 Assets):** Hall
 - **The Fringe / Volatile (0 Assets):** None
 
 ## Weight Registry (Source of Truth)

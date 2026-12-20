@@ -13,29 +13,29 @@
 
 --- STARTING XI (Final Score Maximized) ---
     Surname          Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
- Verbruggen      Brighton      GKP    4.8   120.323263                1108.620378
-  De Cuyper      Brighton      DEF    5.7   131.900058                1108.620378
-   Vuskovic      Brighton      DEF    5.4   121.426467                1108.620378
-  Van Hecke         Spurs      DEF    5.3   101.095254                1131.025243
-    Gabriel       Arsenal      DEF    8.2    98.752908                1185.596715
-     Barnes     Newcastle      MID    6.4   117.908707                1141.465008
-      Wirtz     Liverpool      MID    8.0   111.899271                1192.970735
-  Tavernier   Bournemouth      MID    7.0   104.277935                1284.326462
-Gibbs-White Nott'm Forest      MID    7.9    97.717734                1267.255769
-    Haaland      Man City      FWD   15.8   155.088704                1122.860466
-   McBurnie     Hull City      FWD    5.6   106.266382                1178.466815
+ Verbruggen      Brighton      GKP    4.8     8.401818                1108.620378
+  De Cuyper      Brighton      DEF    5.7     9.559448                1108.620378
+   Vuskovic      Brighton      DEF    5.4     8.285231                1108.620378
+       Hall     Newcastle      DEF    5.2     7.244871                1184.430792
+     Barnes     Newcastle      MID    6.4     8.593380                1141.465008
+      Wirtz     Liverpool      MID    8.0     8.282718                1192.970735
+  Tavernier   Bournemouth      MID    7.0     8.278577                1284.326462
+Gibbs-White Nott'm Forest      MID    7.9     7.998071                1267.255769
+B.Fernandes       Man Utd      MID   11.6     7.815531                1226.605202
+    Haaland      Man City      FWD   15.8    11.709717                1122.860466
+   McBurnie     Hull City      FWD    5.6     8.463361                1178.466815
 
 --- BENCH (Potency & Cost Optimized) ---
-   Surname      Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
-    Kinsky     Spurs      GKP    4.5    86.056722                1131.025243
-      Egan Hull City      DEF    3.9    53.419284                1205.395186
-    Slater Hull City      MID    4.5    56.046039                1178.466815
-Kusi-Asare    Fulham      FWD    4.2     0.000000                1207.951646
+   Surname         Team Position  Price  Final_Score  Effective_FDR_Horizon_5GW
+   Forster  Bournemouth      GKP    3.9     0.000000                1243.113209
+      Egan    Hull City      DEF    3.9     3.561286                1205.395186
+    O'Shea Ipswich Town      DEF    3.9     3.456677                1244.910690
+Kusi-Asare       Fulham      FWD    4.2     0.000000                1207.951646
 
 -------------------------------------------
-Total Squad Cost:          £97.2m
-Projected Starting Score:    1266.66
-Money in the Bank:         £2.8m
+Total Squad Cost:          £99.3m
+Projected Starting Score:    94.63
+Money in the Bank:         £0.7m
 -------------------------------------------
 
 ```

@@ -310,6 +310,10 @@ def synthesize_omniscient_data(
 
     # 3. Merge prophetic and temporal realities
     omniscient_df = pd.merge(p_df, fdr_horizon, on="Team_TLA", how="left")
+    if min_gw is not None:
+        omniscient_df["Current_GW"] = int(min_gw)
+    elif not f_df.empty and "GW_Num" in f_df.columns:
+        omniscient_df["Current_GW"] = int(f_df["GW_Num"].min())
 
     # 4. Positional bifurcation (ranked effective + raw audit)
     is_defensive = omniscient_df["Position"].isin(["GKP", "DEF"])
