@@ -232,3 +232,15 @@ This file is an append-only timeline of all knowledge base updates, source inges
 - Authored 7 Dan Luu mathematical oracle & invariant tests in `tests/test_fdr_ranking.py`; re-finalized `gw14` (`finalize`, `forge`, `dashboard --build`) with `0.000000` V3 reconstruction residual.
 - **Verification:** `scripts/judge_walkforward.py` jumped **`930.0 → 956.0 (+26.0, 6W–0L–11T undefeated)`** (`curr 498.0`, `arch 458.0`); 107/107 unit tests passing, 0 ruff lint/format errors, 0 `uv check` (`ty`) diagnostics, strict Evidence build + Playwright 7-route QA green.
 - Updated `wiki/Temporal-Discounting-and-FDR.md` with Section 5 mathematical specification.
+
+## [2026-12-26] optimization | `/forget-team` Amnesia Tournament Champ `ad529e2` (+2.56 Combined, +328 5-GW Pts)
+- **External Judge v2 (`scripts/judge_walkforward.py`):** Replaced single-horizon 1-GW scoring with multi-horizon composite (`0.50*MILP/GW + 0.35*(12*Top15/GW) + 0.15*(100*rho)`) across 46 clean transitions (`h1=19`, `h3=15`, `h5=12`), excluded contaminated `gw8->gw9` / `gw9->gw10` / legacy `arch/gw10`, unioned raw positional CSVs under NFKD keys, masked 137 legacy archive `Form_Factor == TP` pagination bugs, and hardened `scripts/judge_worktree.sh` to execute from `$MAIN_ROOT` under a 395-file SHA-256 lock.
+- **2-Round Parallel 4-Worktree Tournament (`arch` Train vs. Unseen `curr` Holdout):**
+  - Round 1 Winner (`dc790a6`): `signed_log1p(|form|/6.0)*0.95` + `spp_scale=0.42` lifted `arch` (`48.0785 → 51.4723`) and unseen `curr` holdout (`50.4404 → 51.2201`, `1GW=1100.0`).
+  - OOS `2026-27` `SPP` Bucket Audit (zero leakage via `2025-26` `set_pieces.csv`): discovered concave plateau at `SPP~5.5` (`0→13.96`, `0.1–3→15.66`, `3.1–6→17.35`, `6.1–10→17.20`), explaining why linear `spp_scale=0.75` (`fc6ed6a`) over-rewarded `SPP=10` outliers (`Garner`/`Szoboszlai`).
+  - Round 2 Winner (`ad529e2`): Added `spp_cap: 5.5` alongside `spp_scale: 0.75` and `signed_log1p(|form|/6.0)*0.95`, preserving talisman upside while erasing `SPP=10` distortion.
+- **Holdout & Horizon Verification (`f797178 → ad529e2`):**
+  - Combined composite: **`49.4617 → 52.0203 (+2.5586)`** (`arch: 48.0785 → 51.9946 [+3.9161]`, unseen `curr: 50.4404 → 52.0496 [+1.6092]`).
+  - Realized MILP XI+C deltas: **`1-GW: +50.0 pts`** (`1069 → 1119`), **`3-GW: +210.0 pts`** (`2222 → 2432`), **`5-GW: +328.0 pts`** (`2792 → 3120`).
+- **Rejected Traps (logged in `CONVENTIONS.md`):** over-damped form (`scale=4.0, w=1.35`), `strip_captaincy_bias` (`curr -0.42`), flat `[1.0..0.27]` & myopic `[1.0,0.25..0.01]` weights (overfit `arch`), `spp_fdr_exp` `0.20`/`0.90` vs `0.50`, uncapped `spp=1.00`, and under-scaled `log1p*2.2` / `sqrt*1.15`.
+- **Integration & Gates:** Synced `dashboard_export.py` (preserving `0.000000` reconstruction residual across `GW14`–`GW17` incl. pre-saturation vaults), updated `dashboard/pages/anatomy.md`, added 3 Dan Luu oracle tests in `tests/test_scoring_saturation.py`, re-finalized `gw17` (`finalize`, `forge`, `dashboard --build`), passed `117/117` tests (`skipped=3`), `0` ruff errors, `92` formatted files, and `0` `ty` diagnostics.

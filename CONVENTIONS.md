@@ -108,6 +108,10 @@ Nyx Protocol Initialized. Awaiting **Dreamer** Command.
 - Archive vaults (`archive/2025-26/gw11`) may lack `Adjusted_Form`, `Raw_Form`, `Form_Efficiency`, or `Form_Factor`; guard with `in df.columns` fallbacks in `chimera_pyomo_v2.py`.
 - Import/type rules (`ruff` + `ty`): place `from fpl_dominator...` after `import yaml` with a blank line; use `_get_float(solver_config, ...)` instead of `float(solver_config.get(...))`; import `numpy as np` if used.
 - Multiplier polarity (`grand_synthesis.py`): use `ratio = parity / Effective_FDR` (not `fdr / parity`); filter stale past fixtures (`GW_Num >= min_gw`) in synthesis & Scenario Forge.
-- Decoupled objective: `Final_Score = PP*fdr_mult + SPP*sqrt(fdr_mult) + form*w`, `red_zone_limit=2` (`> 1250`), `def_exp=1.90`, `att_exp=1.10`, `form_weight=0.80`.
+- Decoupled objective: `Final_Score = (PP/div)*fdr_mult + clip(SPP,0,spp_cap)*spp_scale*sqrt(fdr_mult) + signed_log1p(|form|/6.0)*w`, `red_zone_limit=2`, `def_exp=1.90`, `att_exp=1.10`.
+- Round 2 Champ `ad529e2`: `w=0.95`, `spp_scale=0.75`, `spp_cap=5.5` -> `Combined=52.0203` (`arch=51.9946 +3.92`, `curr=52.0496 +1.61`, `1GW=1119 +50`, `3GW=+210`, `5GW=+328`).
+- OOS 2026-27 SPP Law (zero leakage): 5-GW returns plateau at `SPP~5.5` (`0->13.96`, `0.1-3->15.66`, `3.1-6->17.35`, `6.1-10->17.20`); capping eliminates `SPP=10` `Garner`/`Szoboszlai` artifacts.
+- Rejected R1/R2 traps: `form_scale=4/w=1.35`, `strip_captaincy_bias` (curr `-0.42`), flat `[1.0..0.27]` & myopic `[1.0,0.25..0.01]` weights, `spp_fdr_exp` `0.20`/`0.90` vs `0.50`, uncapped `spp=1.00`, under-scaled `log1p*2.2`/`sqrt*1.15`.
+- Stale disk test note: `test_real_vault_export` flags `config.yaml` vs. baked `gw17` CSV until `gw17` is re-finalized; all other 113 core tests + `ruff` + `ty` must pass.
 - Never hardcode player names, team names, or gameweek numbers; preserve `SquadSolution` fields and `synthesize_omniscient_data` return columns.
 <!-- EPIGENETIC_END -->

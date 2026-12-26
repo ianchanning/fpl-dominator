@@ -35,12 +35,21 @@ pyomo_solver:
   # doesn't override starting XI optimization.
   bench_potency_epsilon: 1.0e-05
 
-  # Multiplier on player form in Final_Score = (PP_rate * fdr) + (SPP * spp_scale * sqrt(fdr)) + (form * weight).
+  # Multiplier on transformed player form in Final_Score.
   # Higher = chases hot-form players more aggressively; 0.0 = ignores form completely.
-  form_factor_weight: 0.08
+  form_factor_weight: 0.95
+
+  # Concave form transformation to reward sustained hot streaks while damping freak hauls:
+  # - "signed_log1p": sign(f) * log1p(|f| / form_saturation_scale)
+  # - "linear": raw un-damped form metric
+  form_transform: "signed_log1p"
+  form_saturation_scale: 6.0
 
   # Scale factor applied to Set-Piece Potency (SPP) when PP is normalized to per-GW rate.
-  spp_scale: 0.20
+  spp_scale: 0.75
+
+  # Hard cap on raw SPP before scaling, matching the primary-duty plateau (~5.5).
+  spp_cap: 5.5
 
   # Baseline PP normalization mode:
   # - "deann_div_gw": divides Bayesian-annualized PP (gw < 6) by 38.0, and in-season PP (gw >= 6) by current_gw.

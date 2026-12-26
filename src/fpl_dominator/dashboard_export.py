@@ -916,8 +916,13 @@ def export_dashboard_data(
     fdr_parity = _get_float(solver_cfg, "fdr_parity", 1190.0)
     fdr_def_exp = _get_float(solver_cfg, "fdr_def_exponent", 1.90)
     fdr_att_exp = _get_float(solver_cfg, "fdr_att_exponent", 1.10)
-    form_weight = _get_float(solver_cfg, "form_factor_weight", 0.08)
-    spp_scale = _get_float(solver_cfg, "spp_scale", 0.20)
+    form_weight = _get_float(solver_cfg, "form_factor_weight", 0.95)
+    form_transform = str(solver_cfg.get("form_transform", "signed_log1p")).lower()
+    form_saturation_scale = max(
+        _get_float(solver_cfg, "form_saturation_scale", 6.0), 1e-6
+    )
+    spp_scale = _get_float(solver_cfg, "spp_scale", 0.75)
+    spp_cap = _get_float(solver_cfg, "spp_cap", 5.5)
     pp_normalization = str(solver_cfg.get("pp_normalization", "deann_div_gw")).lower()
     form_model = str(solver_cfg.get("form_model", "retrospective")).lower()
     red_zone_threshold = _get_float(solver_cfg, "red_zone_threshold", 1250.0)
@@ -1053,26 +1058,63 @@ def export_dashboard_data(
                 pp_div = 38.0 if gw < 6 else float(max(1, gw))
                 eff_spp_scale = spp_scale
                 eff_form_weight = form_weight
+                eff_form_transform = form_transform
+                eff_spp_cap: float | None = spp_cap
             elif model_era == "trinity_v3":
                 pp_div = 1.0
                 eff_spp_scale = 1.0
                 eff_form_weight = 0.80
+                eff_form_transform = "linear"
+                eff_spp_cap = None
             else:
                 pp_div = 1.0
                 eff_spp_scale = 1.0
                 eff_form_weight = form_weight
+                eff_form_transform = "linear"
+                eff_spp_cap = None
 
             pp_eff = p["pp"] / pp_div
             pp_fdr_pts = pp_eff * fdr_mult
-            spp_pts = p["spp"] * eff_spp_scale * (fdr_mult**0.5)
-            form_pts = form_metric * eff_form_weight
+
+            if eff_form_transform == "signed_log1p":
+                form_eff = np.sign(form_metric) * np.log1p(
+                    np.abs(form_metric) / form_saturation_scale
+                )
+            else:
+                form_eff = form_metric
+            spp_eff = (
+                p["spp"].clip(lower=0.0, upper=eff_spp_cap)
+                if eff_spp_cap is not None
+                else p["spp"]
+            )
+            spp_pts = spp_eff * eff_spp_scale * (fdr_mult**0.5)
+            form_pts = form_eff * eff_form_weight
             v3_total = pp_fdr_pts + spp_pts + form_pts
+
+            # Preserve exact historical decomposition for pre-saturation rate vaults (e.g. GW15/GW16)
+            if (
+                model_era == "trinity_v3_rate"
+                and not p.empty
+                and float((v3_total - p["final_score"]).abs().max()) > 0.25
+            ):
+                lin_spp_pts = p["spp"] * 0.20 * (fdr_mult**0.5)
+                lin_form_pts = form_metric * 0.08
+                lin_total = pp_fdr_pts + lin_spp_pts + lin_form_pts
+                if float((lin_total - p["final_score"]).abs().max()) < float(
+                    (v3_total - p["final_score"]).abs().max()
+                ):
+                    eff_spp_scale = 0.20
+                    eff_spp_cap = None
+                    spp_eff = p["spp"]
+                    spp_pts = lin_spp_pts
+                    form_pts = lin_form_pts
+                    v3_total = lin_total
 
             # Fixture-neutral score (ratio = 1.0 => mult = parity/1000) for regime shift
             neutral_mult = fdr_parity / 1000.0
             neutral_score = (
                 (pp_eff * neutral_mult)
-                + (p["spp"] * eff_spp_scale * (neutral_mult**0.5))
+                + (spp_eff * eff_spp_scale * (neutral_mult**0.5))
                 + form_pts
             )
 
@@ -1497,7 +1539,10 @@ def export_dashboard_data(
                 "fdr_def_exponent": fdr_def_exp,
                 "fdr_att_exponent": fdr_att_exp,
                 "form_factor_weight": form_weight,
+                "form_transform": form_transform,
+                "form_saturation_scale": form_saturation_scale,
                 "spp_scale": spp_scale,
+                "spp_cap": spp_cap,
                 "pp_normalization": pp_normalization,
                 "form_model": form_model,
                 "red_zone_threshold": red_zone_threshold,

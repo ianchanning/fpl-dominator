@@ -217,12 +217,18 @@ class TestDashboardExportInvariants(unittest.TestCase):
             def_exp = float(cfg["fdr_def_exponent"])
             att_exp = float(cfg["fdr_att_exponent"])
             form_w = float(cfg["form_factor_weight"])
+            form_transform = str(cfg.get("form_transform", "signed_log1p")).lower()
+            form_sat_scale = max(float(cfg.get("form_saturation_scale", 6.0)), 1e-6)
             spp_scale = float(cfg["spp_scale"])
+            spp_cap = float(cfg.get("spp_cap", 5.5))
             pp_norm = str(cfg["pp_normalization"]).lower()
 
             config_meta = pd.read_csv(out_dir / "config_meta.csv")
             self.assertAlmostEqual(
                 float(config_meta["spp_scale"].iloc[0]), spp_scale, places=4
+            )
+            self.assertAlmostEqual(
+                float(config_meta["spp_cap"].iloc[0]), spp_cap, places=4
             )
             self.assertEqual(str(config_meta["pp_normalization"].iloc[0]), pp_norm)
 
@@ -278,16 +284,32 @@ class TestDashboardExportInvariants(unittest.TestCase):
                     delta=0.02,
                     msg=f"pp_fdr_pts oracle drift for {r['surname']}",
                 )
+                oracle_spp_eff = (
+                    max(0.0, min(float(r["spp"]), spp_cap))
+                    if (pp_norm == "deann_div_gw" and era == "trinity_v3_rate")
+                    else float(r["spp"])
+                )
                 self.assertAlmostEqual(
                     float(r["spp_pts"]),
-                    float(r["spp"]) * oracle_spp_scale * (oracle_mult**0.5),
+                    oracle_spp_eff * oracle_spp_scale * (oracle_mult**0.5),
                     delta=0.02,
                     msg=f"spp_pts oracle drift for {r['surname']}",
                 )
+                adj_f = float(r["adjusted_form"])
+                if form_transform == "signed_log1p" and era == "trinity_v3_rate":
+                    import math
+
+                    oracle_form_eff = (
+                        math.copysign(math.log1p(abs(adj_f) / form_sat_scale), adj_f)
+                        if adj_f != 0.0
+                        else 0.0
+                    )
+                else:
+                    oracle_form_eff = adj_f
                 self.assertAlmostEqual(
                     float(r["form_pts"]),
-                    float(r["adjusted_form"]) * form_w,
-                    places=1,
+                    oracle_form_eff * form_w,
+                    delta=0.02,
                 )
 
             # 4. XI Matchup must have exactly 11 slots for every GW with squad + prophecy

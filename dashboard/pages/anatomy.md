@@ -106,7 +106,7 @@ Every Chimera V3 `Final_Score` is 100% transparent — zero black-box magic. Eac
 
 <div class="rounded-xl border border-base-300 bg-base-200 p-4 mb-5 text-sm leading-relaxed">
   <strong>Exact Chimera V3 Sovereign Trinity Equation:</strong><br/>
-  <code>Final_Score = [ Base_TP + Captaincy_Boost + Positional_FDR_Swing ] + [ SPP × √fdr_mult ] + [ {meta[0]?.form_factor_weight} × Adjusted_Form ]</code><br/>
+  <code>Final_Score = [ Base_TP_rate + Captaincy_rate + Positional_FDR_Swing ] + [ clip(SPP, 0, {meta[0]?.spp_cap}) × {meta[0]?.spp_scale} × √fdr_mult ] + [ {meta[0]?.form_factor_weight} × signed_log1p(|Adjusted_Form| / {meta[0]?.form_saturation_scale}) ]</code><br/>
   <span class="text-base-content-muted text-xs">
     Where <code>fdr_mult = ({meta[0]?.fdr_parity} / 1000) × ({meta[0]?.fdr_parity} / Effective_FDR_5GW)^exp</code> —
     steeper <code>exp = {meta[0]?.fdr_def_exponent}</code> for GKP/DEF (clean-sheet volatility) vs <code>exp = {meta[0]?.fdr_att_exponent}</code> for MID/FWD (goal/assist resilience).

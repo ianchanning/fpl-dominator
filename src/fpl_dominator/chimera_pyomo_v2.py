@@ -3,6 +3,7 @@ import re
 from dataclasses import dataclass
 from typing import Dict, List, Literal, Mapping, Optional, Tuple, overload
 
+import numpy as np
 import pandas as pd
 import pyomo.environ as pyo
 import yaml
@@ -246,8 +247,13 @@ def solve_chimera_squad(
 
     thrift_factor = _get_float(solver_config, "thrift_factor", 0.001)
     bench_potency_epsilon = _get_float(solver_config, "bench_potency_epsilon", 0.00001)
-    form_factor_weight = _get_float(solver_config, "form_factor_weight", 0.08)
+    form_factor_weight = _get_float(solver_config, "form_factor_weight", 0.95)
+    form_transform = str(solver_config.get("form_transform", "signed_log1p")).lower()
+    form_saturation_scale = max(
+        _get_float(solver_config, "form_saturation_scale", 6.0), 1e-6
+    )
     spp_scale = _get_float(solver_config, "spp_scale", 0.20)
+    spp_cap = _get_float(solver_config, "spp_cap", 5.5)
     pp_normalization = str(
         solver_config.get("pp_normalization", "deann_div_gw")
     ).lower()
@@ -275,12 +281,22 @@ def solve_chimera_squad(
     if "SPP" not in df.columns:
         df = enrich_with_set_pieces(df, set_pieces_path, spp_scores)
 
-    # Form Metric Selection (RFC-011 Retrospective Lens)
+    # Form Metric Selection (RFC-011 Retrospective Lens) with archive column guards
     form_model = str(solver_config.get("form_model", "retrospective")).lower()
     if form_model == "retrospective" and "Adjusted_Form" in df.columns:
         form_metric = pd.to_numeric(df["Adjusted_Form"], errors="coerce").fillna(0.0)
-    else:
+    elif "Form_Factor" in df.columns:
         form_metric = pd.to_numeric(df["Form_Factor"], errors="coerce").fillna(0.0)
+    else:
+        form_metric = pd.Series(0.0, index=df.index, dtype=float)
+
+    # Apply concave saturation to reward genuine hot streaks while damping one-off spikes
+    if form_transform == "signed_log1p":
+        form_effective = np.sign(form_metric) * np.log1p(
+            np.abs(form_metric) / form_saturation_scale
+        )
+    else:
+        form_effective = form_metric
 
     # Compute Final_Score with asymmetric positional FDR elasticity
     fdr_parity = _get_float(solver_config, "fdr_parity", 1190.0)
@@ -304,12 +320,17 @@ def solve_chimera_squad(
         eff_spp_scale = 1.0
 
     # Decouple forward-looking PP (full FDR elasticity) from structural SPP
-    # (mild sqrt FDR scaling) and past-looking form_metric (unmultiplied).
+    # (mild sqrt FDR scaling, capped at primary-duty plateau) and past-looking form_metric.
+    spp_effective = (
+        pd.to_numeric(df["SPP"], errors="coerce")
+        .fillna(0.0)
+        .clip(lower=0.0, upper=spp_cap)
+    )
     spp_fdr_scale = fdr_multiplier**0.5
     df["Final_Score"] = (
         (pp_effective * fdr_multiplier)
-        + (df["SPP"] * eff_spp_scale * spp_fdr_scale)
-        + (form_metric * form_factor_weight)
+        + (spp_effective * eff_spp_scale * spp_fdr_scale)
+        + (form_effective * form_factor_weight)
     )
 
     # --- 1. Pyomo Model Construction ---
