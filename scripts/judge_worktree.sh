@@ -2,17 +2,18 @@
 set -euo pipefail
 
 if [ "$#" -lt 2 ]; then
-  echo '{"valid":false,"score":0.0,"error":"usage: judge_worktree.sh <worktree> <sha256_file>"}'
+  echo '{"valid":false,"score":0.0,"error":"usage: judge_worktree.sh <worktree> <sha256_file> [combined|curr|arch]"}'
   exit 1
 fi
 
 MAIN_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WT="$(cd "$1" && pwd)"
-LOCK_FILE="$2"
+LOCK_FILE="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
+SPLIT="${3:-combined}"
 VENV_BIN="$MAIN_ROOT/.venv/bin"
 
 if ! (cd "$WT" && sha256sum -c "$LOCK_FILE" >/dev/null 2>&1); then
-  echo '{"valid":false,"score":0.0,"error":"anti-goodhart sha256 fixture lock mismatch"}'
+  echo '{"valid":false,"score":0.0,"error":"anti-goodhart sha256 lock mismatch (tests/scripts/fixtures modified)"}'
   exit 0
 fi
 
@@ -36,4 +37,5 @@ if ! (cd "$WT" && "$VENV_BIN/ty" check >/tmp/judge_ty.log 2>&1); then
   exit 0
 fi
 
-PYTHONPATH="$WT/src" "$VENV_BIN/python" "$WT/scripts/judge_walkforward.py" --repo "$WT"
+# Always invoke the trusted judge script from MAIN_ROOT, never the worker worktree.
+PYTHONPATH="$WT/src" "$VENV_BIN/python" "$MAIN_ROOT/scripts/judge_walkforward.py" --repo "$WT" --split "$SPLIT"
